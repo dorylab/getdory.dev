@@ -241,8 +241,8 @@
   "positiveAssociation": "Create positive associations with alone time",
   "landing": {
     "heroTagline": "AI-native workflow",
-    "heroTitle": "<brand>AI-native</brand> Data Studio",
-    "heroDescription": "Connect databases and use SQL, AI, and visualization to explore, analyze, and reuse.",
+    "heroTitle": "<brand>Dory</brand> Data Studio",
+    "heroDescription": "Explore databases with SQL, visualize results and use AI to explain them. Connect Google Drive to keep selected documents in sync with your team’s knowledge base.",
     "heroSubtitle": "Query databases, understand tables, and talk to data - <brand>All in One</brand> modern workspace.",
     "heroExperienceTitle": "No download needed, experience Dory in 30 seconds",
     "heroExperienceDescription": "Use a public dataset to experience SQL + AI",
@@ -407,7 +407,7 @@
       "features": {
         "secure": {
           "title": "Local-first security",
-          "description": "Queries, personal settings, and workflows stay on your computer so privacy and control never leave your hands."
+          "description": "In the desktop app, you can keep workspace data on your device. The hosted app stores the documents you sync in your workspace."
         },
         "connectivity": {
           "title": "SSH Tunneling",

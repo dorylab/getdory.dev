@@ -1,8 +1,8 @@
 {
   "landing": {
     "heroTagline": "AI ネイティブのワークフロー",
-    "heroTitle": "<brand>AI ネイティブ</brand>データスタジオ",
-    "heroDescription": "データベースに接続し、SQL、AI、視覚化を使用して探索、分析、再利用します。",
+    "heroTitle": "<brand>Dory</brand> データスタジオ",
+    "heroDescription": "SQL でデータベースを調べ、結果をグラフにして AI と一緒に読み解けます。Google Drive を接続すると、選んだ文書をチームのナレッジベースと同期できます。",
     "heroSubtitle": "データベースのクエリ、テーブルの理解、データの操作 - One</brand>モダン ワークスペースの<brand>All。",
     "heroExperienceTitle": "ダウンロード不要、30 秒で Dory を体験",
     "heroExperienceDescription": "公開データセットを使用してSQL+ AI を体験する",
@@ -167,7 +167,7 @@
       "features": {
         "secure": {
           "title": "ローカルファーストのセキュリティ",
-          "description": "クエリ、個人設定、ワークフローはコンピュータ上に残るため、プライバシーと制御があなたの手を離れることはありません。"
+          "description": "デスクトップ版では、ワークスペースのデータを端末に保存できます。ホスティング版では、同期した文書はワークスペースに保存されます。"
         },
         "connectivity": {
           "title": "SSHトンネリング",

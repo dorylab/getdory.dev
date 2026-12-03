@@ -79,7 +79,7 @@ export const policies = [
     title: "Privacy Policy",
     description:
       "How DoryLab collects, uses, stores, and protects information when you use Dory websites, products, and services.",
-    lastUpdated,
+    lastUpdated: "December 3, 2026",
     sections: [
       {
         heading: "Overview",
@@ -113,6 +113,16 @@ export const policies = [
         paragraphs: [
           "We may use cookies, local storage, analytics tools, and similar technologies to keep the website working, remember preferences, understand usage, and improve the product. For example, the website may use Vercel Analytics, PostHog, and local browser storage for events such as downloads, language changes, and feedback state.",
           "You can control cookies through your browser settings. Disabling cookies or local storage may affect some website or product features.",
+        ],
+      },
+      {
+        heading: "Connecting Google Drive to a Knowledge Base",
+        paragraphs: [
+          "When you connect Google Drive, Google asks you to let Dory view and download files in your Drive. Dory uses file and folder IDs, names, types, sizes and parent relationships to show the folder tree and follow the selection you save. You can select individual documents or a folder, including future documents in that folder, and exclude specific items.",
+          "Dory exports selected Google Docs as Markdown and reads selected Markdown files. It stores read-only copies and links to the originals in the chosen Dory knowledge base. Anyone with read access to that knowledge base can read the copies, including people who do not have access to the originals in Drive. On app.getdory.dev, these copies are stored on Dory’s hosting infrastructure. Dory stores an encrypted refresh token so it can update them while you are signed out.",
+          "Dory will use and transfer data obtained from Google Drive in accordance with the Google API Services User Data Policy, including its Limited Use requirements.",
+          "If a user invokes an AI feature that retrieves a synced document, relevant text can be sent to the AI provider configured for that workspace as context for the response. Dory does not use Google Drive data to train or improve general-purpose AI models, target advertising or build advertising profiles. Dory employees do not read synced Drive documents as part of routine operations.",
+          "You can change the sync selection in Dory. A successful sync removes copies of deselected files from that knowledge base. Disconnecting the source removes its managed copies from the knowledge base. Dory can remember the Google authorization for the same Dory user, workspace and browser. To revoke Dory’s future access to Drive, remove Dory from the third-party connections in your Google Account. To request deletion of retained account data, email contact@getdory.dev.",
         ],
       },
       {
