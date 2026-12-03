@@ -1,8 +1,8 @@
 {
   "landing": {
     "heroTagline": "AI 原生工作流",
-    "heroTitle": "<brand>AI 原生</brand>数据工作室",
-    "heroDescription": "连接数据库，用 SQL、AI 与可视化完成探索、分析与复用。",
+    "heroTitle": "<brand>Dory</brand> 数据工作室",
+    "heroDescription": "用 SQL 探索数据库，把结果绘成图表，让 AI 协助解读。连接 Google Drive 后，可以把选定的文档同步到团队知识库。",
     "heroSubtitle": "查询数据库、理解表格并与数据对话——都在<brand>一个</brand>现代化工作空间中。",
     "heroExperienceTitle": "无需下载，30 秒体验 Dory",
     "heroExperienceDescription": "使用公开数据集体验 SQL + AI",
@@ -167,7 +167,7 @@
       "features": {
         "secure": {
           "title": "本地优先",
-          "description": "你的数据查询、个人设置与工作流都保存在本地，确保隐私与安全。"
+          "description": "使用桌面版时，工作区数据可以保存在你的设备上。使用托管版时，同步的文档会保存在该工作区。"
         },
         "connectivity": {
           "title": "SSH Tunnel",

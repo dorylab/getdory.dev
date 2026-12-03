@@ -1,8 +1,8 @@
 {
   "landing": {
     "heroTagline": "Flujo de trabajo nativo de IA",
-    "heroTitle": "<brand>Estudio de datos</brand> nativo de IA",
-    "heroDescription": "Conecte bases de datos y utiliceSQL, IA y visualización para explorar, analizar y reutilizar.",
+    "heroTitle": "<brand>Dory</brand> Estudio de datos",
+    "heroDescription": "Explora bases de datos con SQL, visualiza los resultados y usa la IA para interpretarlos. Conecta Google Drive para sincronizar los documentos que elijas con la base de conocimiento de tu equipo.",
     "heroSubtitle": "Consultar bases de datos, comprender tablas y hablar con datos:<brand>Todo en el espacio de trabajo moderno One</brand>.",
     "heroExperienceTitle": "No es necesario descargarlo, experimenta Dory en 30 segundos",
     "heroExperienceDescription": "Utilice un conjunto de datos público para experimentarSQL+ AI",
@@ -167,7 +167,7 @@
       "features": {
         "secure": {
           "title": "Seguridad local primero",
-          "description": "Las consultas, la configuración personal y los flujos de trabajo permanecen en su computadora para que la privacidad y el control nunca abandonen sus manos."
+          "description": "En la aplicación de escritorio puedes guardar los datos del espacio de trabajo en tu equipo. En la versión alojada, los documentos sincronizados se guardan en tu espacio de trabajo."
         },
         "connectivity": {
           "title": "SSHtunelización",
