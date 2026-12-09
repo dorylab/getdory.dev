@@ -51,6 +51,7 @@ const databases = [
 export default async function Page({ params }: PageProps) {
   const { lang } = await params;
   const t = await getTranslations({ locale: lang, namespace: 'landing.handoffHome' });
+  const faq = await getTranslations({ locale: lang, namespace: 'landing.faq' });
   const actions = (
     <div className="handoff-actions">
       <Link className="handoff-primary" href="/download">
@@ -64,7 +65,7 @@ export default async function Page({ params }: PageProps) {
     </div>
   );
   return (
-    <MarketingLayout lang={lang} homepage>
+    <MarketingLayout lang={lang}>
       <div className="handoff-home" lang={lang}>
         <section className="handoff-hero">
           <div className="handoff-intro">
@@ -168,22 +169,23 @@ export default async function Page({ params }: PageProps) {
             ))}
           </div>
         </section>
-        <section className="handoff-section handoff-split handoff-end">
-          <div>
-            <h2>{t('start')}</h2>
-            {actions}
-          </div>
+        <section id="faq" aria-labelledby="faq-title" className="handoff-section handoff-split handoff-faq">
+          <h2 id="faq-title">{faq('headerLabel')}</h2>
           <div>
             {[1, 2, 3].map((i) => (
               <details key={i}>
                 <summary>
                   {t(`q${i}`)}
-                  <Plus size={17} />
+                  <Plus size={17} aria-hidden />
                 </summary>
                 <p>{t(`a${i}`)}</p>
               </details>
             ))}
           </div>
+        </section>
+        <section aria-labelledby="start-title" className="handoff-section handoff-cta">
+          <h2 id="start-title">{t('start')}</h2>
+          {actions}
         </section>
       </div>
       <FooterSection locale={lang} />

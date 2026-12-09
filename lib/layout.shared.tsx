@@ -51,7 +51,7 @@ export const i18nUI = defineI18nUI(i18n, {
   }
 });
 
-export function baseOptions(locale: string, homepage = false): BaseLayoutProps {
+export function baseOptions(locale: string): BaseLayoutProps {
   const localePrefix = locale === defaultLanguage ? '' : `/${locale}`;
   const navCopy = {
     en: {
@@ -127,12 +127,12 @@ export function baseOptions(locale: string, homepage = false): BaseLayoutProps {
         url: `${localePrefix}/docs`,
         active: 'nested-url'
       },
-      ...(homepage ? [] : [{
-        type: 'main' as const,
+      {
+        type: 'main',
         text: navCopy.blog,
         url: `${localePrefix}/blog`,
-        active: 'nested-url' as const
-      }]),
+        active: 'nested-url'
+      },
       {
         type: 'icon',
         text: 'GitHub',

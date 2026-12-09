@@ -4,7 +4,7 @@
   color: var(--dory-ink);
 }
 .handoff-hero {
-  padding: clamp(28px, 3vw, 44px) 0 56px;
+  padding: clamp(64px, 8vw, 112px) 0 clamp(64px, 7vw, 96px);
   text-align: center;
 }
 .handoff-intro {
@@ -18,7 +18,7 @@
   color: var(--dory-muted);
 }
 .handoff-intro h1 {
-  margin: 15px auto;
+  margin: 20px auto 24px;
   max-width: 940px;
   font-size: clamp(40px, 5.2vw, 74px);
   line-height: 1.03;
@@ -31,7 +31,7 @@
   margin: auto;
   color: var(--dory-muted);
   font-size: clamp(16px, 1.4vw, 20px);
-  line-height: 1.5;
+  line-height: 1.65;
   text-wrap: pretty;
 }
 .handoff-actions,
@@ -43,7 +43,7 @@
 }
 .handoff-actions {
   justify-content: center;
-  margin: 20px 0 26px;
+  margin-top: 28px;
 }
 .handoff-actions a {
   display: inline-flex;
@@ -67,6 +67,7 @@
   filter: brightness(0.95);
 }
 .handoff-demo {
+  margin-top: clamp(36px, 4vw, 56px);
   border: 1px solid var(--dory-line);
   border-radius: 16px;
   background: var(--dory-surface-strong);
@@ -80,14 +81,14 @@
   justify-content: space-between;
   align-items: center;
   gap: 14px;
-  padding: 13px 21px;
+  padding: 16px 24px;
 }
 .handoff-demo-bar {
   font-size: 15px;
 }
 .handoff-tabs {
   display: flex;
-  gap: 3px;
+  gap: 8px;
   align-items: stretch;
 }
 .handoff-tabs button {
@@ -132,14 +133,14 @@
   font-size: 14px;
 }
 .handoff-section {
-  padding: clamp(52px, 7.5vw, 100px) 0;
+  padding: clamp(64px, 9vw, 120px) 0;
   border-top: 1px solid var(--dory-line);
 }
 .handoff-section h2 {
   margin: 0;
-  font-size: clamp(32px, 3.7vw, 54px);
-  line-height: 1.09;
-  letter-spacing: -0.045em;
+  font-size: clamp(32px, 3.4vw, 48px);
+  line-height: 1.16;
+  letter-spacing: -0.035em;
   font-weight: 550;
   text-wrap: balance;
 }
@@ -156,12 +157,12 @@
 }
 .handoff-client {
   grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
-  gap: clamp(32px, 3.5vw, 56px);
+  gap: clamp(40px, 5vw, 72px);
 }
 .handoff-features {
   display: grid;
-  gap: 16px;
-  margin: 24px 0;
+  gap: 24px;
+  margin: 32px 0;
 }
 .handoff-features li {
   display: grid;
@@ -176,7 +177,8 @@
 }
 .handoff-features p {
   font-size: 14px;
-  margin-top: 3px;
+  margin-top: 6px;
+  line-height: 1.75;
 }
 .handoff-databases li {
   display: flex;
@@ -193,8 +195,8 @@
   scroll-margin-top: 4rem;
 }
 .handoff-knowledge p {
-  max-width: 72ch;
-  margin: 16px 0 24px;
+  max-width: 68ch;
+  margin: 20px 0 clamp(32px, 4vw, 56px);
   color: var(--dory-muted);
   line-height: 1.65;
 }
@@ -202,7 +204,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 26px 8px;
+  padding: 32px 8px;
   border-bottom: 1px solid var(--dory-line);
 }
 .handoff-agent-links a:first-child {
@@ -216,8 +218,8 @@
 .handoff-databases {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px 36px;
-  margin: 38px 0;
+  gap: 42px 40px;
+  margin: clamp(36px, 4vw, 56px) 0;
 }
 .handoff-databases li {
   gap: 14px;
@@ -233,15 +235,18 @@
 .handoff-links {
   gap: 12px 26px;
 }
-.handoff-end .handoff-actions {
-  justify-content: flex-start;
-  margin-bottom: 0;
+.handoff-cta {
+  text-align: center;
 }
-.handoff-end details {
+.handoff-faq {
+  align-items: start;
+  scroll-margin-top: 4rem;
+}
+.handoff-faq details {
   border-bottom: 1px solid var(--dory-line);
-  padding: 16px 0;
+  padding: 22px 0;
 }
-.handoff-end summary {
+.handoff-faq summary {
   display: flex;
   gap: 10px;
   justify-content: space-between;
@@ -249,13 +254,13 @@
   cursor: pointer;
   font-weight: 550;
 }
-.handoff-end summary::-webkit-details-marker {
+.handoff-faq summary::-webkit-details-marker {
   display: none;
 }
-.handoff-end summary svg {
+.handoff-faq summary svg {
   flex-shrink: 0;
 }
-.handoff-end [open] summary svg {
+.handoff-faq [open] summary svg {
   transform: rotate(45deg);
 }
 @media (min-width: 1100px) {
@@ -265,13 +270,14 @@
   }
 }
 @media (max-width: 870px) {
-  .handoff-client {
+  .handoff-split {
     grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
   }
   .handoff-demo-bar {
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
+    gap: 12px;
   }
   .handoff-databases {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -279,17 +285,13 @@
 }
 @media (max-width: 650px) {
   .handoff-home {
-    width: calc(100% - 28px);
-  }
-  .handoff-hero {
-    padding: 30px 0;
+    width: calc(100% - 32px);
   }
   .handoff-intro h1 {
     letter-spacing: -0.04em;
   }
   .handoff-actions {
-    gap: 8px;
-    margin: 20px 0 25px;
+    gap: 10px;
   }
   .handoff-actions a {
     font-size: 14px;
@@ -297,28 +299,26 @@
   }
   .handoff-demo-bar,
   .handoff-caption {
-    padding: 12px;
+    padding: 14px;
   }
   .handoff-tabs {
+    gap: 4px;
     width: 100%;
   }
   .handoff-tabs button {
     flex: 1;
     justify-content: center;
     white-space: normal;
+    min-height: 44px;
     padding: 8px 4px;
     font-size: 12px;
   }
   .handoff-tabs svg {
     flex-shrink: 0;
   }
-  .handoff-split {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .handoff-databases {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 20px;
-    margin: 30px 0;
+    gap: 30px 16px;
   }
   .handoff-databases li {
     gap: 10px;

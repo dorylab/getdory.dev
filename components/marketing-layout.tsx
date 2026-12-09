@@ -23,16 +23,14 @@ function MarketingContainer({
 
 export function MarketingLayout({
   children,
-  lang,
-  homepage = false
+  lang
 }: {
   children: ReactNode;
   lang: string;
-  homepage?: boolean;
 }) {
   return (
     <HomeLayout
-      {...baseOptions(lang, homepage)}
+      {...baseOptions(lang)}
       className="min-h-screen bg-transparent"
       slots={{ container: MarketingContainer }}
     >
