@@ -28,7 +28,7 @@ export async function GET(
   const logoSrc = await getOgLogoDataUrl();
 
   if (page === 'home') {
-    const screenshotSrc = await getHomeOgHeroDataUrl();
+    const screenshotSrc = await getHomeOgHeroDataUrl(lang);
 
     return new ImageResponse(
       (

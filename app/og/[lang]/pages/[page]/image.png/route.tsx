@@ -20,7 +20,8 @@ export async function GET(
 ) {
   const { lang, page } = await params;
 
-  if (!locales.includes(lang as (typeof locales)[number]) || !isMarketingOgPage(page)) {
+  const locale = locales.find((value) => value === lang);
+  if (!locale || !isMarketingOgPage(page)) {
     notFound();
   }
 
@@ -28,7 +29,7 @@ export async function GET(
   const logoSrc = await getOgLogoDataUrl();
 
   if (page === 'home') {
-    const screenshotSrc = await getHomeOgHeroDataUrl();
+    const screenshotSrc = await getHomeOgHeroDataUrl(locale);
 
     return new ImageResponse(
       (

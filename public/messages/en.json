@@ -258,6 +258,60 @@
     "downloadForWindows": "Download Windows version",
     "allPlatform": "All Platform",
     "viewOnGitHub": "View on GitHub",
+    "handoffHome": {
+      "category": "A SQL client for humans and agents",
+      "title": "Your agent runs the query. You take it from there.",
+      "lead": "Let your agent build a report in Work. Open the SQL behind a chart, edit the query, and create a new report version with the results.",
+      "download": "Download Dory",
+      "connect": "Connect my agent",
+      "demo": "Try Dory online",
+      "question": "June refunds and net revenue",
+      "inspect": "Work",
+      "sql": "Open SQL",
+      "rerun": "Edit and regenerate report",
+      "inspectNote": "Open the June refunds and net revenue report in Work to see the weekly trend.",
+      "sqlNote": "Change the SQL grouping from week to day and rerun the query. The result grows from 4 weekly rows to 28 daily rows.",
+      "rerunNote": "Change the SQL in the agent’s weekly report to group orders by day, then regenerate the report to see refunds and net revenue for each day.",
+      "human": "Your everyday SQL workspace.",
+      "workspaceAlt": "SQL editor with several query tabs, the database tables on the left, and results below the active query.",
+      "humanLink": "Explore the SQL client",
+      "clientFeatures": {
+        "ai": {
+          "title": "An AI-powered SQL client",
+          "detail": "Describe what you want to find. Ask AI to draft SQL, explain a query, or fix an error."
+        },
+        "completion": {
+          "title": "A context-aware SQL editor",
+          "detail": "Get table and column suggestions that match the cursor position, SQL dialect, and aliases in your query."
+        },
+        "largeResults": {
+          "title": "Explore millions of rows",
+          "detail": "Scroll, search, and sort a million-row result set without running the query again."
+        },
+        "results": {
+          "title": "Filter and chart your results",
+          "detail": "Filter the rows you want to inspect, then switch to a chart to compare values or spot trends."
+        }
+      },
+      "knowledge": {
+        "title": "Team knowledge base",
+        "description": "Bring metric definitions exported from Notion, reviews from Google Drive, and a data dictionary from GitHub into one knowledge base. Link your data sources and save verified SQL so your agent can use the team’s definitions in Work.",
+        "imageAlt": "Dory’s commerce knowledge base with GitHub, Google Drive, and Notion export folders open beside the net revenue definition and SQL."
+      },
+      "agent": "Bring the agent you already use.",
+      "agentText": "Connect through MCP to explore schemas and run read-only SQL. Open Agent Runs in Dory to review the queries, results, and execution history.",
+      "guide": "Set up MCP",
+      "stack": "Connect your database.",
+      "clickhouse": "Explore ClickHouse features",
+      "selfhost": "Self-host Dory Web",
+      "start": "Get started with Dory",
+      "q1": "Can I write my own SQL?",
+      "a1": "Yes. Open a connection, create a SQL tab, and run your query directly in Dory.",
+      "q2": "What can my agent do?",
+      "a2": "It can inspect schemas and run read-only queries against your database. Its Dory permissions determine which workspace resources it can create or change.",
+      "q3": "Should I download Desktop or self-host Web?",
+      "a3": "Choose Desktop for a workspace on your computer. Deploy Dory Web when your team needs a shared instance on your infrastructure."
+    },
     "agentHome": {
       "hero": {
         "kicker": "AI-native SQL client",
@@ -293,8 +347,8 @@
         ]
       },
       "humans": {
-        "label": "For Humans",
-        "title": "The next-generation SQL workspace, enhanced by AI",
+        "label": "SQL Client",
+        "title": "AI-enhanced SQL client",
         "description": "Browse databases, write SQL, manage query results, and use AI to explore data, optimize queries, and complete analyses.",
         "cta": {
           "label": "Ready for the next query?",
@@ -303,7 +357,7 @@
           "download": "Download Dory",
           "github": "View on GitHub"
         },
-        "metaTitle": "Dory for Humans — AI SQL Client and Database Workspace",
+        "metaTitle": "Dory SQL Client — AI-assisted database workspace",
         "metaDescription": "Browse databases, write and save SQL, reopen query history, inspect complete result sets, create charts, export data, and continue agent work in Dory.",
         "workspace": {
           "completionTitle": "A context-aware SQL editor",

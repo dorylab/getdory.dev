@@ -18,6 +18,60 @@
     "downloadForWindows": "下载 Windows 版",
     "allPlatform": "全平台",
     "viewOnGitHub": "在 GitHub 上查看",
+    "handoffHome": {
+      "category": "面向人和 Agent 的 SQL 客户端",
+      "title": "Agent 开始工作，你随时接手。",
+      "lead": "让 Agent 在 Work 中生成报告。打开图表背后的 SQL，调整查询，用新结果重新生成报告。",
+      "download": "下载 Dory",
+      "connect": "连接我的 Agent",
+      "demo": "在线体验 Dory",
+      "question": "六月退款与净收入",
+      "inspect": "Work",
+      "sql": "打开 SQL",
+      "rerun": "修改并重新生成报告",
+      "inspectNote": "从 Work 打开六月退款与净收入报告，查看按周汇总的趋势。",
+      "sqlNote": "将 SQL 从按周汇总改为按天汇总，重新运行后，结果从 4 行变为 28 行。",
+      "rerunNote": "你把 Agent 周报里的 SQL 改为按天汇总，再重新生成报告，就能看到每天的退款额和净收入。",
+      "human": "每天写 SQL，也在这里。",
+      "workspaceAlt": "SQL 编辑器中打开了多个查询标签，左侧是数据库表，当前查询的结果显示在编辑器下方。",
+      "humanLink": "探索 SQL 客户端",
+      "clientFeatures": {
+        "ai": {
+          "title": "AI 增强的 SQL 客户端",
+          "detail": "用自然语言描述想查什么，让 AI 起草 SQL、解释查询或修复报错。"
+        },
+        "completion": {
+          "title": "感知上下文的 SQL 编辑器",
+          "detail": "输入时，根据光标位置、当前数据库方言和表别名，补全表名与字段名。"
+        },
+        "largeResults": {
+          "title": "百万行数据，依然流畅探索",
+          "detail": "在已返回的百万行结果中滚动、搜索和排序，无需重新执行 SQL。"
+        },
+        "results": {
+          "title": "在结果中筛选和绘图",
+          "detail": "筛选要看的记录，再切换到图表，对比数值或查看趋势。"
+        }
+      },
+      "knowledge": {
+        "title": "团队知识库",
+        "description": "把 Notion 导出的指标口径、Google Drive 里的复盘文档和 GitHub 仓库中的数据字典放进同一个知识库。关联数据源并保存验证过的 SQL，Agent 在 Work 中就能参考团队的口径做分析。",
+        "imageAlt": "Dory 电商分析知识库中展开了 GitHub、Google Drive 和 Notion 导出目录，右侧是净收入的定义和计算 SQL。"
+      },
+      "agent": "用你熟悉的 Agent 连接数据库。",
+      "agentText": "通过 MCP 探索表结构、执行只读 SQL。在 Dory 的 Agent Runs 中查看查询、结果和执行记录。",
+      "guide": "配置 MCP",
+      "stack": "连接你的数据库。",
+      "clickhouse": "探索 ClickHouse 功能",
+      "selfhost": "自托管 Dory Web",
+      "start": "开始使用 Dory",
+      "q1": "可以直接手写 SQL 吗？",
+      "a1": "可以。打开数据库连接，新建 SQL 标签页，即可自行编写并运行查询。",
+      "q2": "Agent 可以执行哪些操作？",
+      "a2": "Agent 可以查看表结构并对数据库执行只读查询。它在 Dory 中的权限决定了可以创建或修改哪些工作区资源。",
+      "q3": "桌面版和自托管 Web 版怎么选？",
+      "a3": "个人电脑上使用可下载桌面版。团队需要在自己的基础设施上共享实例时可部署 Dory Web。"
+    },
     "agentHome": {
       "hero": {
         "kicker": "AI 原生 SQL 客户端",
@@ -53,8 +107,8 @@
         ]
       },
       "humans": {
-        "label": "人类用户",
-        "title": "AI 增强的新一代 SQL 工作台",
+        "label": "SQL 客户端",
+        "title": "AI 增强的 SQL 客户端",
         "description": "浏览数据库、编写 SQL、管理查询结果，并使用 AI 探索数据、优化查询和完成分析。",
         "cta": {
           "label": "准备好开始下一次查询",
@@ -63,7 +117,7 @@
           "download": "下载 Dory",
           "github": "在 GitHub 上查看"
         },
-        "metaTitle": "Dory 人类用户版 — AI SQL Client 与数据库工作台",
+        "metaTitle": "Dory SQL 客户端 — AI 数据库工作台",
         "metaDescription": "使用 Dory 浏览数据库、编写和保存 SQL、重开查询历史、检查完整 ResultSet、创建图表、导出数据，并继续 Agent 的工作。",
         "workspace": {
           "completionTitle": "智能感知上下文的 SQL Editor",

@@ -51,39 +51,39 @@ export const i18nUI = defineI18nUI(i18n, {
   }
 });
 
-export function baseOptions(locale: string): BaseLayoutProps {
+export function baseOptions(locale: string, homepage = false): BaseLayoutProps {
   const localePrefix = locale === defaultLanguage ? '' : `/${locale}`;
   const navCopy = {
     en: {
-      forHumans: 'For Humans',
+      sqlClient: 'SQL Client',
       forAgents: 'For Agents',
       docs: 'Docs',
       blog: 'Blog',
       download: 'Download'
     },
     zh: {
-      forHumans: '人类用户',
+      sqlClient: 'SQL 客户端',
       forAgents: 'For Agents',
       docs: '文档',
       blog: '博客',
       download: '下载'
     },
     ja: {
-      forHumans: '人向け',
+      sqlClient: 'SQL クライアント',
       forAgents: 'For Agents',
       docs: 'ドキュメント',
       blog: 'ブログ',
       download: 'ダウンロード'
     },
     es: {
-      forHumans: 'Para personas',
+      sqlClient: 'Cliente SQL',
       forAgents: 'For Agents',
       docs: 'Documentación',
       blog: 'Blog',
       download: 'Descargar'
     }
   }[locale] ?? {
-    forHumans: 'For Humans',
+    sqlClient: 'SQL Client',
     forAgents: 'For Agents',
     docs: 'Docs',
     blog: 'Blog',
@@ -111,8 +111,8 @@ export function baseOptions(locale: string): BaseLayoutProps {
     links: [
       {
         type: 'main',
-        text: navCopy.forHumans,
-        url: `${localePrefix}/for-humans`,
+        text: navCopy.sqlClient,
+        url: `${localePrefix}/sql-client`,
         active: 'nested-url'
       },
       {
@@ -127,12 +127,12 @@ export function baseOptions(locale: string): BaseLayoutProps {
         url: `${localePrefix}/docs`,
         active: 'nested-url'
       },
-      {
-        type: 'main',
+      ...(homepage ? [] : [{
+        type: 'main' as const,
         text: navCopy.blog,
         url: `${localePrefix}/blog`,
-        active: 'nested-url'
-      },
+        active: 'nested-url' as const
+      }]),
       {
         type: 'icon',
         text: 'GitHub',

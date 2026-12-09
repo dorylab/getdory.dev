@@ -6,7 +6,7 @@ import { defaultLanguage, type Language } from '@/lib/i18n';
 export type MarketingOgPage = 'home' | 'blog' | 'download' | 'for-agents';
 
 const siteName = 'Dory';
-const homeOgImageVersion = '20260901-hero-dark-3x';
+const homeOgImageVersion = 'work-report-localized-v3';
 const forAgentsOgImageVersion = '20260807-agent-workspace';
 export const homeOgImageSize = { width: 3600, height: 1890 };
 const homeTitles: Partial<Record<Language, string>> = {
@@ -78,8 +78,8 @@ export async function getMarketingOgContent(
 
   return {
     title: homeTitles[locale] ?? homeTitles[defaultLanguage] ?? siteName,
-    description: t('heroDescription'),
-    tagline: t('heroTitle'),
+    description: t('handoffHome.lead'),
+    tagline: t('handoffHome.title'),
     site: siteName,
     label: 'SQL Workspace',
     tone: 'default' as const

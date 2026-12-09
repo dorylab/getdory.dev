@@ -18,6 +18,60 @@
     "downloadForWindows": "Windows版をダウンロード",
     "allPlatform": "すべてのプラットフォーム",
     "viewOnGitHub": "GitHub で見る",
+    "handoffHome": {
+      "category": "人とエージェントのための SQL クライアント",
+      "title": "エージェントが実行した SQL を、そのまま引き継ぐ。",
+      "lead": "Work でエージェントにレポートを作成してもらいましょう。グラフの元になった SQL を開いて編集し、新しい結果でレポートを再生成できます。",
+      "download": "Dory をダウンロード",
+      "connect": "エージェントを接続",
+      "demo": "オンラインで試す",
+      "question": "6 月の返金額と純収益",
+      "inspect": "Work",
+      "sql": "SQL を開く",
+      "rerun": "編集してレポートを再生成",
+      "inspectNote": "Work で 6 月のレポートを開き、週ごとの返金額と純収益を確認します。",
+      "sqlNote": "SQL の集計単位を週別から日別に変更して再実行すると、結果は 4 週分の 4 行から 28 日分の 28 行に変わります。",
+      "rerunNote": "Agent が作成した週次レポートの SQL を日別集計に変更してレポートを再生成すると、各日の返金額と純収益を確認できます。",
+      "human": "日々の SQL もこのワークスペースで。",
+      "workspaceAlt": "複数のクエリタブを開いた SQL エディター。左にテーブル一覧、編集中のクエリの下に実行結果が表示されています。",
+      "humanLink": "SQL クライアントを見る",
+      "clientFeatures": {
+        "ai": {
+          "title": "AI 搭載の SQL クライアント",
+          "detail": "調べたいことを伝えると、AI が SQL の下書きやクエリの解説、エラーの修正を手伝います。"
+        },
+        "completion": {
+          "title": "文脈に応じて補完する SQL エディター",
+          "detail": "カーソル位置や接続先の SQL 方言、クエリ内のエイリアスに合わせて、テーブル名や列名を補完します。"
+        },
+        "largeResults": {
+          "title": "数百万行の結果もスムーズに探索",
+          "detail": "SQL を再実行せずに、取得済みの結果をスクロール、検索、並べ替えできます。"
+        },
+        "results": {
+          "title": "結果を絞り込み、グラフで比較",
+          "detail": "調べたい行を絞り込み、グラフに切り替えて数値の差や推移を確認できます。"
+        }
+      },
+      "knowledge": {
+        "title": "チームのナレッジベース",
+        "description": "Notion から書き出した指標の定義、Google Drive の月次レビュー、GitHub のデータ辞書をひとつのナレッジベースにまとめます。データソースを関連付けて検証済みの SQL を保存すると、Agent は Work でチームの定義を参照して分析できます。",
+        "imageAlt": "Dory のコマース分析用ナレッジ。GitHub、Google Drive、Notion エクスポートの各フォルダーと、純収益の定義および計算用 SQL が表示されています。"
+      },
+      "agent": "いつものエージェントを接続。",
+      "agentText": "MCP でスキーマを調べ、読み取り専用の SQL を実行できます。クエリや結果、実行履歴は Dory の Agent Runs で確認できます。",
+      "guide": "MCP を設定",
+      "stack": "データベースを接続。",
+      "clickhouse": "ClickHouse の機能を見る",
+      "selfhost": "Dory Web をセルフホスト",
+      "start": "Dory を使い始める",
+      "q1": "自分で SQL を書けますか？",
+      "a1": "はい。データベースに接続し、新しい SQL タブでクエリを書いて実行できます。",
+      "q2": "エージェントは何ができますか？",
+      "a2": "スキーマを参照し、データベースに対して読み取り専用クエリを実行できます。作成・変更できるワークスペースのリソースは Dory の権限で決まります。",
+      "q3": "Desktop とセルフホストの Web 版はどう選びますか？",
+      "a3": "自分のパソコンで作業するなら Desktop、自社の環境でチームと共有するなら Dory Web を選んでください。"
+    },
     "agentHome": {
       "hero": {
         "kicker": "AI ネイティブ SQL クライアント",
@@ -53,8 +107,8 @@
         ]
       },
       "humans": {
-        "label": "人向け",
-        "title": "AI で強化された次世代の SQL ワークスペース",
+        "label": "SQL クライアント",
+        "title": "AI 搭載の SQL クライアント",
         "description": "データベースの閲覧、SQL の作成、クエリ結果の管理に加え、AI を使ってデータを探索し、クエリを最適化して分析を完了できます。",
         "cta": {
           "label": "次のクエリを始める準備はできましたか？",
@@ -63,7 +117,7 @@
           "download": "Dory をダウンロード",
           "github": "GitHub で見る"
         },
-        "metaTitle": "Dory for Humans — AI SQL クライアントとデータベースワークスペース",
+        "metaTitle": "Dory SQL クライアント — AI 搭載のデータベースワークスペース",
         "metaDescription": "Dory でデータベースを参照し、SQL を作成・保存し、クエリ履歴を開き直し、完全な ResultSet の確認、チャート作成、エクスポート、Agent との引き継ぎを行えます。",
         "workspace": {
           "completionTitle": "コンテキストを理解する SQL エディター",

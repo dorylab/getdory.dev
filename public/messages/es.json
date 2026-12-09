@@ -18,6 +18,60 @@
     "downloadForWindows": "Descargar la versión de Windows",
     "allPlatform": "Toda la plataforma",
     "viewOnGitHub": "Ver en GitHub",
+    "handoffHome": {
+      "category": "Un cliente SQL para personas y agentes",
+      "title": "Tu agente ejecuta la consulta. Tú continúas desde ahí.",
+      "lead": "Deja que tu agente cree un informe en Work. Abre el SQL del gráfico, modifica la consulta y genera una nueva versión del informe con los resultados.",
+      "download": "Descargar Dory",
+      "connect": "Conectar mi agente",
+      "demo": "Probar Dory en línea",
+      "question": "Reembolsos e ingresos netos de junio",
+      "inspect": "Work",
+      "sql": "Abrir SQL",
+      "rerun": "Editar y regenerar el informe",
+      "inspectNote": "Abre en Work el informe de junio para ver la tendencia semanal.",
+      "sqlNote": "Cambia la agrupación de semanal a diaria y vuelve a ejecutar la consulta. El resultado pasa de 4 filas semanales a 28 filas diarias.",
+      "rerunNote": "Cambia el SQL del informe semanal del agente para agrupar los pedidos por día. Al regenerar el informe, verás los reembolsos y los ingresos netos de cada día.",
+      "human": "Tu espacio SQL de cada día.",
+      "workspaceAlt": "Editor SQL con varias pestañas, las tablas de la base de datos a la izquierda y los resultados debajo de la consulta activa.",
+      "humanLink": "Explorar el cliente SQL",
+      "clientFeatures": {
+        "ai": {
+          "title": "Un cliente SQL con IA",
+          "detail": "Describe qué quieres averiguar y pide a la IA que redacte el SQL, explique una consulta o corrija un error."
+        },
+        "completion": {
+          "title": "Un editor SQL que entiende el contexto",
+          "detail": "Recibe sugerencias de tablas y columnas según la posición del cursor, el dialecto SQL y los alias de la consulta."
+        },
+        "largeResults": {
+          "title": "Explora millones de filas",
+          "detail": "Recorre, busca y ordena millones de filas en los resultados sin volver a ejecutar la consulta."
+        },
+        "results": {
+          "title": "Filtra y visualiza los resultados",
+          "detail": "Filtra las filas que te interesan y cambia a un gráfico para comparar valores o ver tendencias."
+        }
+      },
+      "knowledge": {
+        "title": "Base de conocimiento del equipo",
+        "description": "Reúne las definiciones de métricas exportadas de Notion, los informes de Google Drive y el diccionario de datos de GitHub. Vincula tus fuentes de datos y guarda las consultas SQL verificadas para que el agente pueda usar las definiciones del equipo en Work.",
+        "imageAlt": "Base de conocimiento de ventas de Dory con las carpetas de GitHub, Google Drive y la exportación de Notion abiertas junto a la definición de ingresos netos y su consulta SQL."
+      },
+      "agent": "Conecta el agente que ya utilizas.",
+      "agentText": "Usa MCP para explorar esquemas y ejecutar SQL de solo lectura. En Agent Runs puedes revisar las consultas, los resultados y el historial.",
+      "guide": "Configurar MCP",
+      "stack": "Conecta tu base de datos.",
+      "clickhouse": "Explorar funciones de ClickHouse",
+      "selfhost": "Alojar Dory Web",
+      "start": "Primeros pasos con Dory",
+      "q1": "¿Puedo escribir mis propias consultas?",
+      "a1": "Sí. Abre una conexión, crea una pestaña SQL y ejecuta tu consulta.",
+      "q2": "¿Qué puede hacer mi agente?",
+      "a2": "Puede examinar esquemas y ejecutar consultas de solo lectura. Sus permisos en Dory determinan qué recursos puede crear o modificar.",
+      "q3": "¿Es mejor Desktop o Web para mi caso?",
+      "a3": "Elige Desktop para trabajar en tu equipo. Despliega Dory Web para compartir una instancia en tu propia infraestructura."
+    },
     "agentHome": {
       "hero": {
         "kicker": "Cliente SQL nativo de IA",
@@ -53,8 +107,8 @@
         ]
       },
       "humans": {
-        "label": "Para personas",
-        "title": "El espacio de trabajo SQL de nueva generación, potenciado por IA",
+        "label": "Cliente SQL",
+        "title": "Cliente SQL con IA",
         "description": "Explora bases de datos, escribe SQL, gestiona los resultados de las consultas y usa la IA para explorar datos, optimizar consultas y completar análisis.",
         "cta": {
           "label": "¿Listo para tu próxima consulta?",
@@ -63,7 +117,7 @@
           "download": "Descargar Dory",
           "github": "Ver en GitHub"
         },
-        "metaTitle": "Dory para personas — Cliente SQL con IA y espacio de bases de datos",
+        "metaTitle": "Cliente SQL de Dory — Espacio de trabajo con IA para bases de datos",
         "metaDescription": "Explora bases de datos, escribe y guarda SQL, reabre el historial, revisa ResultSets completos, crea gráficos, exporta datos y continúa el trabajo de agentes en Dory.",
         "workspace": {
           "completionTitle": "Un editor SQL que entiende el contexto",

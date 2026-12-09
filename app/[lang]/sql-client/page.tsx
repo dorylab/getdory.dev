@@ -83,7 +83,7 @@ function ProductFrame({
   );
 }
 
-export default async function ForHumansPage({ params }: PageProps) {
+export default async function SqlClientPage({ params }: PageProps) {
   const { lang } = await params;
   const t = await getTranslations({ locale: lang, namespace: "landing" });
   const isCjk = lang === "zh" || lang === "ja";

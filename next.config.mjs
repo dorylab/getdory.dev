@@ -7,6 +7,16 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/for-humans',
+        destination: '/sql-client',
+        permanent: true
+      },
+      {
+        source: '/:lang(en|zh|ja|es)/for-humans',
+        destination: '/:lang/sql-client',
+        permanent: true
+      },
+      {
         source: '/blog/sqlserver-support-branch-blog',
         destination: '/blog/sqlserver-support',
         permanent: true

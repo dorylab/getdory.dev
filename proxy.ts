@@ -17,7 +17,7 @@ const { rewrite: rewriteLocalizedDocsToMarkdown } = rewritePath(
 const defaultLanguagePaths = [
   '/',
   '/docs',
-  '/for-humans',
+  '/sql-client',
   '/for-agents',
   '/download',
   '/download/redirect',
