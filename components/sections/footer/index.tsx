@@ -131,6 +131,9 @@ export default async function FooterSection({ className, locale: localeProp }: F
           </div>
 
           <div className="flex flex-wrap items-center gap-2 sm:justify-end">
+            <a href="https://siftfox.com/tool/dory" target="_blank">
+              <img src="https://siftfox.com/badges/live-light.svg" alt="Live on SiftFox" width="168" height="56" />
+            </a>
             {isI18nEnabled ? <LanguageSwitcher /> : null}
           </div>
         </div>
