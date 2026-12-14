@@ -7,6 +7,16 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/for-humans',
+        destination: '/sql-client',
+        permanent: true
+      },
+      {
+        source: '/:lang(en|zh|ja|es)/for-humans',
+        destination: '/:lang/sql-client',
+        permanent: true
+      },
+      {
         source: '/blog/sqlserver-support-branch-blog',
         destination: '/blog/sqlserver-support',
         permanent: true
@@ -14,6 +24,16 @@ const nextConfig = {
       {
         source: '/:lang/blog/sqlserver-support-branch-blog',
         destination: '/:lang/blog/sqlserver-support',
+        permanent: true
+      },
+      {
+        source: '/docs/reference/mcp',
+        destination: '/docs/agents/mcp-setup',
+        permanent: true
+      },
+      {
+        source: '/:lang/docs/reference/mcp',
+        destination: '/:lang/docs/agents/mcp-setup',
         permanent: true
       }
     ];

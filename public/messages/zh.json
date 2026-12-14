@@ -18,6 +18,616 @@
     "downloadForWindows": "下载 Windows 版",
     "allPlatform": "全平台",
     "viewOnGitHub": "在 GitHub 上查看",
+    "handoffHome": {
+      "trustHeading": "信赖 Dory 的人，也信赖这些品牌",
+      "category": "面向人和 Agent 的 SQL 客户端",
+      "title": "Agent 开始工作，你随时接手。",
+      "lead": "让 Agent 在 Work 中生成报告。打开图表背后的 SQL，调整查询，用新结果重新生成报告。",
+      "download": "下载 Dory",
+      "connect": "连接我的 Agent",
+      "demo": "在线体验 Dory",
+      "question": "六月退款与净收入",
+      "inspect": "Work",
+      "sql": "打开 SQL",
+      "rerun": "修改并重新生成报告",
+      "inspectNote": "从 Work 打开六月退款与净收入报告，查看按周汇总的趋势。",
+      "sqlNote": "将 SQL 从按周汇总改为按天汇总，重新运行后，结果从 4 行变为 28 行。",
+      "rerunNote": "你把 Agent 周报里的 SQL 改为按天汇总，再重新生成报告，就能看到每天的退款额和净收入。",
+      "human": "每天写 SQL，也在这里。",
+      "workspaceAlt": "SQL 编辑器中打开了多个查询标签，左侧是数据库表，当前查询的结果显示在编辑器下方。",
+      "humanLink": "探索 SQL 客户端",
+      "clientFeatures": {
+        "ai": {
+          "title": "AI 增强的 SQL 客户端",
+          "detail": "用自然语言描述想查什么，让 AI 起草 SQL、解释查询或修复报错。"
+        },
+        "completion": {
+          "title": "感知上下文的 SQL 编辑器",
+          "detail": "输入时，根据光标位置、当前数据库方言和表别名，补全表名与字段名。"
+        },
+        "largeResults": {
+          "title": "百万行数据，依然流畅探索",
+          "detail": "在已返回的百万行结果中滚动、搜索和排序，无需重新执行 SQL。"
+        },
+        "results": {
+          "title": "在结果中筛选和绘图",
+          "detail": "筛选要看的记录，再切换到图表，对比数值或查看趋势。"
+        }
+      },
+      "knowledge": {
+        "title": "团队知识库",
+        "description": "把 Notion 导出的指标口径、Google Drive 里的复盘文档和 GitHub 仓库中的数据字典放进同一个知识库。关联数据源并保存验证过的 SQL，Agent 在 Work 中就能参考团队的口径做分析。",
+        "imageAlt": "Dory 电商分析知识库中展开了 GitHub、Google Drive 和 Notion 导出目录，右侧是净收入的定义和计算 SQL。"
+      },
+      "agent": "用你熟悉的 Agent 连接数据库。",
+      "agentText": "通过 MCP 探索表结构、执行只读 SQL。在 Dory 的 Agent Runs 中查看查询、结果和执行记录。",
+      "guide": "配置 MCP",
+      "stack": "连接你的数据库。",
+      "clickhouse": "探索 ClickHouse 功能",
+      "selfhost": "自托管 Dory Web",
+      "start": "开始使用 Dory",
+      "q1": "可以直接手写 SQL 吗？",
+      "a1": "可以。打开数据库连接，新建 SQL 标签页，即可自行编写并运行查询。",
+      "q2": "Agent 可以执行哪些操作？",
+      "a2": "Agent 可以查看表结构并对数据库执行只读查询。它在 Dory 中的权限决定了可以创建或修改哪些工作区资源。",
+      "q3": "桌面版和自托管 Web 版怎么选？",
+      "a3": "个人电脑上使用可下载桌面版。团队需要在自己的基础设施上共享实例时可部署 Dory Web。"
+    },
+    "agentHome": {
+      "hero": {
+        "kicker": "AI 原生 SQL 客户端",
+        "title": "Agent 时代的 SQL 工作台",
+        "description": "Dory 让人类和 AI Agent 使用同一个数据库工作台：连接数据源、探索 Schema、运行 SQL，并把查询结果、图表和上下文沉淀为可检查、可编辑、可继续的工作现场。",
+        "agentCta": "用于 Codex / Claude Code",
+        "imageAlt": "Dory AI 原生 SQL 工作台",
+        "trailLabel": "Agent 工作轨迹",
+        "trail": [
+          "已检查 Schema",
+          "已执行只读 SQL",
+          "结果集已保存为标签页",
+          "人类可以编辑、制图并重新运行"
+        ]
+      },
+      "proof": {
+        "label": "为什么是 Dory",
+        "title": "AI 会写 SQL，但工作现场在哪里？",
+        "description": "真实数据工作不能只停在 Agent 的文本输出里。团队需要看到准确 SQL、真实结果集、图表、导出，以及人类可以信任的工作区历史。",
+        "items": [
+          {
+            "title": "不藏在聊天里",
+            "description": "Agent 生成的 SQL 和结果会成为真实工作区标签页，而不是一次性的终端文本。"
+          },
+          {
+            "title": "真实 SQL 工作面",
+            "description": "打开查询、检查行数据、修改 SQL、添加筛选、生成图表，然后自己重新运行。"
+          },
+          {
+            "title": "上下文会留下来",
+            "description": "连接、Schema 上下文、保存的查询和执行历史都会跟着这次工作保留下来。"
+          }
+        ]
+      },
+      "humans": {
+        "label": "SQL 客户端",
+        "title": "AI 增强的 SQL 客户端",
+        "description": "浏览数据库、编写 SQL、管理查询结果，并使用 AI 探索数据、优化查询和完成分析。",
+        "cta": {
+          "label": "准备好开始下一次查询",
+          "title": "用 Dory 开始你的下一次查询",
+          "description": "下载 Dory，连接真实数据库开始工作；也可以前往 GitHub 查看开源项目。",
+          "download": "下载 Dory",
+          "github": "在 GitHub 上查看"
+        },
+        "metaTitle": "Dory SQL 客户端 — AI 数据库工作台",
+        "metaDescription": "使用 Dory 浏览数据库、编写和保存 SQL、重开查询历史、检查完整 ResultSet、创建图表、导出数据，并继续 Agent 的工作。",
+        "workspace": {
+          "completionTitle": "智能感知上下文的 SQL Editor",
+          "completionDescription": "Dory 将 Monaco Editor、ANTLR4 驱动的解析器、实时连接元数据和方言感知的语言支持结合起来。建议会跟随你正在编写的语句变化，而不是来自一份固定词表。",
+          "completionFeatures": [
+            {
+              "title": "理解当前语法位置",
+              "description": "解析器会在光标位置判断这里应该出现关键字、表、数据库、Schema 还是字段，再给出对应建议。"
+            },
+            {
+              "title": "使用真实 Schema 上下文",
+              "description": "从当前连接补全真实的表和字段，也能识别 h.title 这类别名限定的字段。"
+            },
+            {
+              "title": "跟随连接切换 SQL 方言",
+              "description": "解析器、Monaco 语言和格式化规则都会随连接切换，覆盖 PostgreSQL、MySQL、ClickHouse、SQLite、DuckDB 等数据库。"
+            }
+          ],
+          "completionImageAlt": "Dory 在 ClickHouse Play 数据源中输入 FROM hack 后智能提示匹配的 Hacker News 表",
+          "capabilitiesTitle": "一个工作区，承载整个数据探索过程",
+          "capabilitiesDescription": "从 SQL 查询到结果分析，所有工作都保存在同一个 Workspace 中。",
+          "capabilities": [
+            {
+              "title": "多 Tab 查询，保持复杂探索流程",
+              "description": "同时打开多个 SQL、多个 Result Set，不需要在窗口之间切换。",
+              "highlights": ["多 Tab", "多 Result", "每个 Tab 独立上下文"]
+            },
+            {
+              "title": "查询结果持久保存，随时继续探索",
+              "description": "关闭窗口、重新打开历史记录，之前的数据结果依然可继续分析。",
+              "highlights": ["Artifact", "Parquet"]
+            },
+            {
+              "title": "从结果继续工作",
+              "description": "对查询结果进行筛选、排序、图表分析或导出，无需重新编写 SQL。",
+              "highlights": ["Data Browser", "Charts", "CSV Export"]
+            }
+          ],
+          "workspaceImageAlt": "Dory 工作区同时展示 SQL 查询、多个 Tab 和可继续分析的查询结果",
+          "connectionLabel": "连接日常使用的数据环境",
+          "connectionItems": [
+            "PostgreSQL、MySQL、ClickHouse、SQLite、DuckDB 等数据库",
+            "SSL",
+            "SSH Tunnel",
+            "本地 SQLite 与 DuckDB 文件",
+            "云数据库"
+          ],
+          "savedQueriesAlt": "Dory 使用 Play 数据源展示 Saved Queries",
+          "historyAlt": "Dory Query History 展示成功的 Play 查询和可恢复结果"
+        },
+        "results": {
+          "label": "Result Set Engine",
+          "title": "百万行数据，依然流畅探索",
+          "description": "查询数百万行数据后，依然可以快速筛选、排序、搜索和分析。Dory 使用 DuckDB 与 Parquet 构建高性能结果层，让大型 Result Set 像本地数据一样流畅浏览。",
+          "imageAlt": "Dory 中支持快速浏览、筛选和行操作的持久化大型 Result Set",
+          "features": [
+            {
+              "title": "大规模结果集浏览",
+              "description": "一次加载数百万行查询结果，保持流畅滚动和快速定位，无需等待完整数据渲染。"
+            },
+            {
+              "title": "全量筛选、搜索与排序",
+              "description": "直接在结果集上进行过滤、搜索、排序和进一步分析，无需重新执行 SQL。"
+            },
+            {
+              "title": "结果持久化，随时继续探索",
+              "description": "查询结果自动保存，即使关闭 Tab 或重新打开历史记录，也可以继续分析。"
+            }
+          ]
+        },
+        "editData": {
+          "label": "Data Editor",
+          "title": "直接编辑数据，每一步都清晰可控",
+          "description": "在表格中直接修改单元格，Dory 会把每一项变更集中起来。提交前查看原值、新值与对应 SQL，不确定时可以逐项撤销。",
+          "imageAlt": "Dory Data Editor 展示表格内编辑、行身份识别，以及可审阅和撤销的 Pending Changes",
+          "features": [
+            {
+              "title": "在表格里直接修改",
+              "description": "选中单元格即可编辑；Dory 根据行标识准确定位要更新的记录，无需手写 UPDATE。"
+            },
+            {
+              "title": "提交前集中审阅",
+              "description": "Pending Changes 汇总所有待提交修改，让你在写入数据库前清楚对比原值与新值。"
+            },
+            {
+              "title": "Visual 与 SQL 双视图",
+              "description": "用可视化方式确认变更，或切换到 SQL 检查实际语句；每项修改都可以单独撤销。"
+            }
+          ]
+        },
+        "importData": {
+          "label": "Data Import",
+          "title": "数据导入",
+          "description": "导入 CSV 或 TSV 数据。上传文件后先预览内容、选择目标表并确认字段映射；确认无误后再写入数据库，转换或写入失败时整次回滚。",
+          "imageAlt": "Dory Data Import 展示 CSV 字段顺序、源字段、目标字段和目标类型映射",
+          "features": [
+            {
+              "title": "先预览，再决定怎么导入",
+              "description": "检查数据样本、识别到的字段类型与空值情况，并确认分隔符、表头和编码。"
+            },
+            {
+              "title": "把源字段准确映射到目标",
+              "description": "重命名、忽略和重新排序列，为新表选择安全类型，或匹配已有表结构。"
+            },
+            {
+              "title": "一次提交，失败完整回滚",
+              "description": "通过原子事务写入全部批次，转换或数据库错误不会留下半完成的数据。"
+            }
+          ]
+        },
+        "erd": {
+          "label": "ERD",
+          "title": "可视化 Schema 浏览器",
+          "description": "用可视化关系图浏览数据库 Schema。查看表、主键、外键和连接路径，搜索或聚焦目标表，在写 JOIN 前确认表之间如何关联。",
+          "imageAlt": "Dory ERD 展示 Pagila 数据库中的表、主键、外键与连接关系",
+          "features": [
+            {
+              "title": "主外键关系一眼看清",
+              "description": "每张表集中展示关键字段、数据类型与关系数量，连线准确指向对应字段。"
+            },
+            {
+              "title": "聚焦真正需要的连接路径",
+              "description": "搜索或选中目标表，突出相邻表与关系，在复杂 Schema 中快速理清查询路径。"
+            },
+            {
+              "title": "按任务整理并导出关系图",
+              "description": "切换关键字段或全部字段，使用自动布局与全屏视图，并将结果导出为 PNG 或 SVG。"
+            }
+          ]
+        },
+        "dailyWorkflow": {
+          "label": "日常 SQL 工作流",
+          "title": "不止写 SQL。理解、可视化并保存整个探索过程。",
+          "description": "从陌生 Schema 到可复用分析，始终在同一个 Workspace 中推进。",
+          "docsLabel": "查看功能文档",
+          "explorer": {
+            "label": "Explorer",
+            "title": "先看懂数据库，再开始写 SQL",
+            "description": "浏览真实数据库对象、检查表详情，并在正式查询之前确认数据的结构与形态。",
+            "imageAlt": "Dory Explorer 展示 ClickHouse 表 Overview、Schema 导航与基于元数据生成的摘要",
+            "features": [
+              {
+                "title": "浏览真实数据库对象",
+                "description": "直接从当前连接查看数据库、Schema、表、View 和 Materialized View。"
+              },
+              {
+                "title": "快速理解一张表",
+                "description": "通过真实元数据生成的 Summary 与关键字段，先判断这张表应该如何查询。"
+              },
+              {
+                "title": "在预览、结构与统计间切换",
+                "description": "无需离开 Explorer，即可检查样例数据、字段类型、存储信息和表规模。"
+              }
+            ]
+          },
+          "charts": {
+            "label": "Charts",
+            "title": "从结果到图表，不离开当前工作区",
+            "description": "把刚刚验证过的查询结果直接转成图表，让 SQL、行数据和可视化始终保持在一起。",
+            "imageAlt": "Dory Charts 展示由查询结果生成的月份柱状图、图表配置和悬浮数值",
+            "features": [
+              {
+                "title": "在表格与图表之间切换",
+                "description": "同一份查询结果可以直接使用 Table 或 Charts 查看，不需要去其他工具重做分析。"
+              },
+              {
+                "title": "配置维度与指标",
+                "description": "根据结果选择图表类型、X 与 Y 字段、聚合方式和分组字段。"
+              },
+              {
+                "title": "让证据留在查询旁边",
+                "description": "图表始终关联生成它的 SQL 与 Result Set，方便检查、修改和继续分析。"
+              }
+            ]
+          },
+          "savedQueries": {
+            "label": "Saved Queries",
+            "title": "把验证过的查询，沉淀成可复用资产",
+            "description": "给有价值的 SQL 一个稳定位置，之后可以快速找到、重跑并继续完善。",
+            "imageAlt": "Dory Saved Queries 展示已整理的 SQL、查询结果和 AI Context",
+            "features": [
+              {
+                "title": "整理有价值的 SQL",
+                "description": "查询验证完成后，为它添加清晰的标题、描述与文件夹。"
+              },
+              {
+                "title": "快速搜索并重新打开",
+                "description": "从保存的查询集合中搜索，并把任意查询重新打开成完整 Workspace Tab。"
+              },
+              {
+                "title": "沿用同一份上下文",
+                "description": "直接修改、重跑、生成图表或继续询问 AI，无需重新拼接分析过程。"
+              }
+            ]
+          },
+          "queryHistory": {
+            "label": "Query History",
+            "title": "每一次执行都有记录，也能随时回来继续",
+            "description": "查看哪些查询成功、失败或被取消，以及哪些结果仍然可用，再从需要的那一次执行继续。",
+            "imageAlt": "Dory Query History 展示成功、取消和失败的查询及其持久化结果",
+            "features": [
+              {
+                "title": "自动记录每次执行",
+                "description": "无需手动保存，即可保留每次运行的 SQL、状态、时间与耗时。"
+              },
+              {
+                "title": "保留失败现场",
+                "description": "被取消和执行失败的查询会保留错误信息，方便继续定位问题。"
+              },
+              {
+                "title": "重开持久化结果",
+                "description": "重新打开仍可用的 Result Set，继续筛选、绘图或修改对应 SQL。"
+              }
+            ]
+          }
+        },
+        "handoff": {
+          "title": "不必从 Agent 的聊天记录重新开始。",
+          "description": "完成的 Agent Run 会以 SQL Tab、结果集、结论和 Activity 打开。你可以修改 SQL、补充分析，再把更新后的工作区交回 Agent。",
+          "features": [
+            "查看结构化 Findings 和完整执行 Activity",
+            "重新打开每一个持久化 SQL Tab 与 ResultSet",
+            "通过 Open Workspace 编辑、重跑并继续分析"
+          ],
+          "listAlt": "包含已完成数据库调查的 Dory Agent Runs 列表",
+          "detailAlt": "Dory Agent Run Summary 与结构化 Activity",
+          "workspaceAlt": "从 Agent Run 打开的可编辑 Dory 工作区"
+        },
+        "control": {
+          "title": "获得 AI 协助，但不交出控制权。",
+          "description": "Agent 通过 Dory 可检查的工作区和连接层执行任务。",
+          "items": [
+            "选择 Agent 可以访问哪些数据库连接",
+            "让数据库凭据留在 Dory 中",
+            "使用只读 SQL 工作流",
+            "继续之前检查生成的 SQL",
+            "通过 Dory Desktop 在本地运行"
+          ]
+        }
+      },
+      "workflow": {
+        "label": "共享工作流",
+        "title": "同一个工作区，持续推进。",
+        "description": "Dory 保存调查过程本身，让人和 Agent 可以轮流接手，而不会在交接中丢失工作。",
+        "steps": [
+          {
+            "title": "Agent 开始调查",
+            "description": "Agent 通过 Dory 探索 Schema 并运行 SQL。"
+          },
+          {
+            "title": "Dory 保存工作",
+            "description": "查询、结果集、结论和 Activity 都成为持久产物。"
+          },
+          {
+            "title": "人类检查和编辑",
+            "description": "把 Run 打开成真正的 SQL 工作区，修改其中任何内容。"
+          },
+          {
+            "title": "Agent 继续推进",
+            "description": "把更新后的工作区交给同一个或另一个 Agent。"
+          }
+        ],
+        "statement": "人类和 Agent 不需要交换截图、复制的 SQL 或聊天摘要。他们使用的是同一个底层工作区。"
+      },
+      "agents": {
+        "label": "For Agents",
+        "hero": {
+          "title": "为 AI Agent 打造的数据工作区",
+          "description": "为 AI Agent 提供持久数据库访问、结构化产物，以及真正用于理解和推理数据的空间。",
+          "primaryCta": "安装 Dory MCP",
+          "secondaryCta": "查看 Agent Runs",
+          "runBadge": "已完成的 Agent Run",
+          "imageAlt": "包含结论、执行步骤、ResultSet 和打开工作区操作的 Dory Agent Run 详情",
+          "imageCaption": "一次完成的 Agent Run 会把结论、SQL 和工作区保存在一起。"
+        },
+        "context": {
+          "eyebrow": "带工作区上下文的 MCP",
+          "title": "给 Agent 上下文，而不只是连接。",
+          "description": "数据库连接只是起点。Dory 为每个任务建立正在工作的上下文，把 Schema、SQL、结果和可复用的工作区状态保存在一起。",
+          "temporaryLabel": "临时数据库 MCP",
+          "temporaryResult": "数据行返回聊天，然后上下文终止。",
+          "doryLabel": "Dory Agent 工作流",
+          "items": [
+            { "title": "连接", "description": "可见的数据源和权限" },
+            { "title": "Schema 元数据", "description": "表、字段、类型与关系" },
+            { "title": "当前 Agent Run", "description": "一个任务对应一个持久上下文" },
+            { "title": "工作区 Tab", "description": "Run 过程中生成、可检查的 SQL" },
+            { "title": "已保存查询", "description": "Dory 中已经存在的可复用分析" },
+            { "title": "ResultSet 引用", "description": "带血缘信息的结构化产物" }
+          ]
+        },
+        "artifacts": {
+          "eyebrow": "一等数据产物",
+          "title": "ResultSet 是一等 AI 产物",
+          "description": "Agent 不只是返回答案。每条有价值的查询都能创建持久 ResultSet，并继续关联它的 SQL、执行上下文和工作区。",
+          "transientLabel": "普通 MCP 的响应",
+          "lostLabel": "聊天结束后丢失",
+          "files": [
+            { "title": "manifest.json", "description": "状态、来源、行数和文件映射" },
+            { "title": "schema.arrow", "description": "带类型的字段 Schema" },
+            { "title": "preview.json", "description": "快速、有边界的结果预览" },
+            { "title": "data/*.parquet", "description": "可用时保存列式完整数据分片" },
+            { "title": "metadata / lineage", "description": "SQL、执行者、连接与父级结果" }
+          ],
+          "createdBy": "由 Agent 创建",
+          "exampleMeta": "前 100 位客户 · 分析了 1000 万笔订单",
+          "actions": ["在 Dory 中打开", "筛选", "图表", "导出", "继续分析", "查看元数据"]
+        },
+        "runs": {
+          "eyebrow": "持久运行历史",
+          "title": "每次 Agent Run 都留下可检查的轨迹。",
+          "description": "查询、ResultSet 引用、结论、执行步骤和失败记录都保存在同一个可读 Run 中，而不是埋在 Agent 聊天记录里。",
+          "features": [
+            "检查每条查询、失败记录和中间尝试",
+            "打开生成的结论与 ResultSet 引用",
+            "查看连接、状态、耗时和生成的 Tab",
+            "从同一个持久工作上下文继续任务"
+          ],
+          "imageAlt": "包含 Run 状态、数据源、结论预览和打开工作区操作的 Dory Agent Runs 列表"
+        },
+        "handoff": {
+          "eyebrow": "交给人类继续",
+          "title": "从 Agent 推理到人类协作",
+          "description": "当人类能检查同一份上下文时，Agent 才能工作得更快。打开生成的工作区，验证 SQL、调整分析并交付结果。",
+          "steps": ["Agent 分析", "打开工作区", "人类检查", "编辑 SQL", "筛选或制图", "导出或继续"],
+          "imageAlt": "以可编辑 SQL 工作区打开的 Dory Agent Run，包含生成的 Tab 和交接控件"
+        },
+        "runtime": {
+          "eyebrow": "CLI 与 Headless Runtime",
+          "title": "Agent 在哪里运行，Dory 就在哪里运行",
+          "description": "无论是本地编程 Agent、长期运行的 HTTP 服务、CI，还是共享的自托管环境，都能使用同一套 Dory 工作流。",
+          "agents": ["Codex", "Claude Code", "Cursor", "自定义 Agent"],
+          "transports": ["stdio MCP", "HTTP MCP"],
+          "modes": [
+            {
+              "title": "standalone",
+              "description": "状态独立保存在 ~/.dory，适合 Headless Server、CI 和自动化。"
+            },
+            {
+              "title": "desktop",
+              "description": "通过本地 Runtime 复用 Dory Desktop 的连接和工作区状态。"
+            },
+            {
+              "title": "self-hosted",
+              "description": "与 Dory Web 共享应用数据库和加密连接状态。"
+            }
+          ]
+        },
+        "capabilities": {
+          "eyebrow": "为 AI 数据工作流而生",
+          "title": "从发现数据到交付结果，只用一层",
+          "description": "Dory 覆盖从 Agent 提问到产出可被人类信任、编辑和分享结果的完整路径。",
+          "taskLabel": "任务",
+          "detailLabel": "Dory 如何完成",
+          "supportLabel": "支持情况",
+          "supportedLabel": "支持",
+          "items": [
+            { "task": "探索未知数据库", "description": "先列出可见连接并搜索真实 Schema，再开始编写 SQL。" },
+            { "task": "理解 Schema", "description": "检查表、字段、类型、主键、Profile 和 DDL。" },
+            { "task": "生成 SQL", "description": "基于已验证的 Schema，在命名 Agent Run 中生成 SQL。" },
+            { "task": "执行分析", "description": "运行有边界的只读 SQL，并保留可审计的执行轨迹。" },
+            { "task": "保存结果", "description": "持久保存预览、元数据和 Parquet 支持的 ResultSet。" },
+            { "task": "可视化结论", "description": "在 Dory 中打开保存结果，继续筛选、Profile 和制图。" },
+            { "task": "与人类继续", "description": "在真实工作区打开同一份 SQL 和结果。" },
+            { "task": "导出产物", "description": "将可复用结果数据交付为 CSV 或 Parquet。" }
+          ]
+        },
+        "privacy": {
+          "eyebrow": "隐私与控制",
+          "title": "你的数据始终由你控制",
+          "description": "由你决定 Dory 在哪里运行、Agent 可以使用哪些凭据，以及哪个 AI Provider 会接收上下文。",
+          "items": [
+            { "title": "强制只读 SQL", "description": "Agent SQL 会经过只读校验；生产环境仍应使用数据库只读凭据作为最终边界。" },
+            { "title": "本地或自托管", "description": "可在 Agent 旁、Desktop、本地 Headless 容器或自己的 Dory Web 部署中运行。" },
+            { "title": "自带模型", "description": "选择组织级 AI Provider、模型、Endpoint，或自托管的兼容服务。" },
+            { "title": "分级权限与审计", "description": "分离 read、write 与 AI Scope，并保留 Agent Run 和 SQL 执行轨迹。" }
+          ],
+          "providerNote": "启用第三方 AI Provider 后，Prompt、Schema 上下文、SQL、结果或相关元数据可能会按照该 Provider 的条款与隐私政策进行处理。"
+        },
+        "cta": {
+          "eyebrow": "从真实工作流开始",
+          "title": "构建你的第一个数据 Agent",
+          "description": "连接一个数据库、检查 Schema、运行只读分析，然后在 Dory 中打开完成的工作。",
+          "primary": "开始使用",
+          "secondary": "查看 MCP 文档"
+        }
+      },
+      "workspace": {
+        "label": "共享工作台",
+        "title": "人类和 Agent 共用一个工作台",
+        "description": "Dory 把同一套底层数据库动作提供给 UI 和 MCP 客户端，所以 Agent 的工作会落在人类已经用于检查和继续 SQL 的地方。",
+        "columns": [
+          {
+            "title": "人类",
+            "description": "写 SQL、浏览 Schema、检查结果表、创建图表、保存有用查询，并组织日常分析。"
+          },
+          {
+            "title": "Agent",
+            "description": "通过 MCP 列出连接、探索 Schema、运行只读 SQL、创建分析标签页并收集上下文。"
+          },
+          {
+            "title": "共享工作台",
+            "description": "标签页、结果、图表、保存的查询和执行上下文都可以检查、编辑和复用。"
+          }
+        ]
+      },
+      "mcp": {
+        "label": "Desktop MCP",
+        "title": "从 Codex、Claude Code 和其他 MCP 客户端使用 Dory",
+        "description": "Dory 把桌面 SQL 客户端变成 Agent 的数据库执行层，同时不让普通用户手动管理 API Token。",
+        "codeLabel": "本地 MCP 端点",
+        "imageAlt": "Dory MCP 设置与 Agent 访问",
+        "steps": [
+          "Agent 可以安全探索 Schema 并运行只读 SQL。",
+          "结果可以写回 Dory，成为可编辑的工作区标签页。",
+          "Desktop MCP 授权由 Dory 管理，不需要手动复制粘贴 Token。"
+        ]
+      },
+      "classic": {
+        "label": "日常 SQL 客户端",
+        "title": "仍然是快速、熟悉的 SQL 客户端",
+        "description": "Dory 保留人类日常工作需要的核心能力：真实编辑器、Schema 浏览器、结果表格、图表、保存查询和查询历史。",
+        "imageAlt": "Dory SQL 编辑器和 Schema 浏览器",
+        "resultsAlt": "Dory 查询结果表格",
+        "chartsAlt": "Dory AI 表概览与图表上下文",
+        "features": [
+          {
+            "title": "SQL 编辑器",
+            "description": "多标签编辑，带 Schema 上下文和执行历史。"
+          },
+          {
+            "title": "Schema 浏览器",
+            "description": "在同一个工作台里浏览表、字段、类型和数据库对象。"
+          },
+          {
+            "title": "结果表格",
+            "description": "检查真实行数据、快速筛选，并让结果集始终关联到产生它的 SQL。"
+          },
+          {
+            "title": "筛选和搜索",
+            "description": "不用为了理解结果而先导出数据。"
+          },
+          {
+            "title": "图表",
+            "description": "直接在 SQL 工作台里把查询输出变成可视化证据。"
+          },
+          {
+            "title": "保存工作",
+            "description": "保存有用查询，并在人类和 Agent 工作流之间保留上下文。"
+          }
+        ]
+      },
+      "database": {
+        "label": "数据库支持",
+        "title": "连接你已经在使用的数据栈",
+        "description": "Dory 是多数据库 SQL 客户端，并在工作台能提供超过通用 SQL 执行能力的地方做更深集成。",
+        "clickhouseNote": "原生运维工作面",
+        "groups": [
+          {
+            "label": "深度支持",
+            "items": ["ClickHouse"]
+          },
+          {
+            "label": "已支持",
+            "items": [
+              "PostgreSQL",
+              "MySQL",
+              "MariaDB",
+              "SQLite",
+              "DuckDB",
+              "SQL Server",
+              "Oracle",
+              "Neon"
+            ]
+          },
+          {
+            "label": "计划中",
+            "items": ["Snowflake"]
+          }
+        ]
+      },
+      "faq": {
+        "label": "FAQ",
+        "title": "人类和 Agent 都会问的问题",
+        "items": {
+          "plainMcp": {
+            "question": "Dory 和普通数据库 MCP Server 有什么不同？",
+            "answer": "普通 MCP Server 可以把查询结果返回到聊天里。Dory 会把工作留在可编辑的 SQL 工作台中，包括标签页、结果集、图表、保存查询和执行上下文。"
+          },
+          "dailyClient": {
+            "question": "我能把 Dory 当普通 SQL 客户端用吗？",
+            "answer": "可以。Dory 包含日常 SQL 客户端需要的编辑器、Schema 浏览器、结果表、筛选、图表、保存查询和历史记录。"
+          },
+          "desktopMcp": {
+            "question": "哪些 Agent 客户端可以使用 Dory？",
+            "answer": "Desktop MCP 端点可用于支持 MCP 的客户端，例如 Codex CLI 和 Claude Code。"
+          },
+          "dataSafety": {
+            "question": "Agent 访问是否意味着可以写入我的数据？",
+            "answer": "首页强调的是安全的 Schema 探索和只读 SQL 执行。人类可以先检查生成的标签页，再决定是否继续工作。"
+          }
+        }
+      },
+      "cta": {
+        "label": "从真实工作台开始",
+        "title": "给 Agent 一个让人类可信任的 SQL 工作台",
+        "description": "下载 Dory，体验在线 Demo，或者在 GitHub 查看开源项目。"
+      }
+    },
     "heroCards": {
       "aiChat": {
         "title": "AI 副驾驶",
@@ -34,13 +644,14 @@
     },
     "aiNative": {
       "badge": "原生 AI 工作流",
-      "heading": "<ask>提问。</ask> <act>行动。</act> <stay>保持脚踏实地。</stay>",
-      "description": "无需切换上下文。没有杜撰字段。只有准确的 SQL 和真实结果。",
+      "heading": "<ask>提问。</ask> <act>行动。</act> <stay>始终有据可依。</stay>",
+      "description": "理解你的数据库、工作流和结果的 AI。",
       "tabs": {
         "ask": {
           "label": "提问",
-          "title": "提问任何问题。没有虚构的字段。",
-          "description": "模式感知的自动补全和 SQL 生成让 AI 保持真实 —— 每个建议都基于真实的表、字段与关联。",
+          "title": "结合数据库上下文提问。",
+          "description": "Dory 理解你的 Schema、SQL 和结果集，基于真实的数据库知识生成查询并探索数据。",
+          "imageAlt": "Dory Ask AI 将自然语言请求转成 SQL 与图表",
           "pills": {
             "pill1": "模式感知",
             "pill2": "无虚构字段",
@@ -49,8 +660,9 @@
         },
         "actions": {
           "label": "行动",
-          "title": "不仅仅对话 —— 直接执行操作。",
-          "description": "从工作流内运行转换、保存和分享查询，并触发常见分析任务 —— 无需复制粘贴、无需切换标签。",
+          "title": "从答案直接走向行动。",
+          "description": "直接在当前工作区修复 SQL、优化查询、创建图表并继续分析。",
+          "imageAlt": "Dory AI Actions 提供修复、优化、重写和聚合 SQL 操作",
           "pills": {
             "pill1": "不跳标签",
             "pill2": "保存与分享",
@@ -59,8 +671,9 @@
         },
         "context": {
           "label": "上下文",
-          "title": "保持掌控的上下文。",
-          "description": "Dory 跟踪你正在处理的表、关系和最近的查询，让 Ask、Action 和 Context 之间的结果保持一致。",
+          "title": "上下文始终伴随你的工作。",
+          "description": "当前 SQL、选中的数据、数据关系和最近查询会持续帮助 AI 与你的工作保持一致。",
+          "imageAlt": "Dory AI Context 展示当前编辑器 SQL 与选中内容",
           "pills": {
             "pill1": "表与关系",
             "pill2": "结果一致",

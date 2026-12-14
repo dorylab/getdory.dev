@@ -3,12 +3,13 @@ import { notFound } from 'next/navigation';
 
 import {
   getMarketingOgContent,
+  homeOgImageSize,
   type MarketingOgPage
 } from '@/lib/marketing-og';
 import { DoryOgImage, HomeOgImage } from '@/lib/og-image';
-import { getHomeOgScreenshotDataUrl, getOgLogoDataUrl } from '@/lib/og-logo';
+import { getHomeOgHeroDataUrl, getOgLogoDataUrl } from '@/lib/og-logo';
 
-const pages = ['home', 'blog', 'download'] satisfies MarketingOgPage[];
+const pages = ['home', 'blog', 'download', 'for-agents'] satisfies MarketingOgPage[];
 const lang = 'en';
 
 export const revalidate = false;
@@ -27,21 +28,17 @@ export async function GET(
   const logoSrc = await getOgLogoDataUrl();
 
   if (page === 'home') {
-    const screenshotSrc = await getHomeOgScreenshotDataUrl();
+    const screenshotSrc = await getHomeOgHeroDataUrl(lang);
 
     return new ImageResponse(
       (
         <HomeOgImage
-          title={content.title}
-          description={content.description}
           logoSrc={logoSrc}
           screenshotSrc={screenshotSrc}
+          tagline={content.tagline ?? content.title}
         />
       ),
-      {
-        width: 1200,
-        height: 630
-      }
+      homeOgImageSize
     );
   }
 

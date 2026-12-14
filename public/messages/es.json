@@ -18,6 +18,607 @@
     "downloadForWindows": "Descargar la versión de Windows",
     "allPlatform": "Toda la plataforma",
     "viewOnGitHub": "Ver en GitHub",
+    "handoffHome": {
+      "trustHeading": "Quienes confían en Dory también confían en",
+      "category": "Un cliente SQL para personas y agentes",
+      "title": "Tu agente ejecuta la consulta. Tú continúas desde ahí.",
+      "lead": "Deja que tu agente cree un informe en Work. Abre el SQL del gráfico, modifica la consulta y genera una nueva versión del informe con los resultados.",
+      "download": "Descargar Dory",
+      "connect": "Conectar mi agente",
+      "demo": "Probar Dory en línea",
+      "question": "Reembolsos e ingresos netos de junio",
+      "inspect": "Work",
+      "sql": "Abrir SQL",
+      "rerun": "Editar y regenerar el informe",
+      "inspectNote": "Abre en Work el informe de junio para ver la tendencia semanal.",
+      "sqlNote": "Cambia la agrupación de semanal a diaria y vuelve a ejecutar la consulta. El resultado pasa de 4 filas semanales a 28 filas diarias.",
+      "rerunNote": "Cambia el SQL del informe semanal del agente para agrupar los pedidos por día. Al regenerar el informe, verás los reembolsos y los ingresos netos de cada día.",
+      "human": "Tu espacio SQL de cada día.",
+      "workspaceAlt": "Editor SQL con varias pestañas, las tablas de la base de datos a la izquierda y los resultados debajo de la consulta activa.",
+      "humanLink": "Explorar el cliente SQL",
+      "clientFeatures": {
+        "ai": {
+          "title": "Un cliente SQL con IA",
+          "detail": "Describe qué quieres averiguar y pide a la IA que redacte el SQL, explique una consulta o corrija un error."
+        },
+        "completion": {
+          "title": "Un editor SQL que entiende el contexto",
+          "detail": "Recibe sugerencias de tablas y columnas según la posición del cursor, el dialecto SQL y los alias de la consulta."
+        },
+        "largeResults": {
+          "title": "Explora millones de filas",
+          "detail": "Recorre, busca y ordena millones de filas en los resultados sin volver a ejecutar la consulta."
+        },
+        "results": {
+          "title": "Filtra y visualiza los resultados",
+          "detail": "Filtra las filas que te interesan y cambia a un gráfico para comparar valores o ver tendencias."
+        }
+      },
+      "knowledge": {
+        "title": "Base de conocimiento del equipo",
+        "description": "Reúne las definiciones de métricas exportadas de Notion, los informes de Google Drive y el diccionario de datos de GitHub. Vincula tus fuentes de datos y guarda las consultas SQL verificadas para que el agente pueda usar las definiciones del equipo en Work.",
+        "imageAlt": "Base de conocimiento de ventas de Dory con las carpetas de GitHub, Google Drive y la exportación de Notion abiertas junto a la definición de ingresos netos y su consulta SQL."
+      },
+      "agent": "Conecta el agente que ya utilizas.",
+      "agentText": "Usa MCP para explorar esquemas y ejecutar SQL de solo lectura. En Agent Runs puedes revisar las consultas, los resultados y el historial.",
+      "guide": "Configurar MCP",
+      "stack": "Conecta tu base de datos.",
+      "clickhouse": "Explorar funciones de ClickHouse",
+      "selfhost": "Alojar Dory Web",
+      "start": "Primeros pasos con Dory",
+      "q1": "¿Puedo escribir mis propias consultas?",
+      "a1": "Sí. Abre una conexión, crea una pestaña SQL y ejecuta tu consulta.",
+      "q2": "¿Qué puede hacer mi agente?",
+      "a2": "Puede examinar esquemas y ejecutar consultas de solo lectura. Sus permisos en Dory determinan qué recursos puede crear o modificar.",
+      "q3": "¿Es mejor Desktop o Web para mi caso?",
+      "a3": "Elige Desktop para trabajar en tu equipo. Despliega Dory Web para compartir una instancia en tu propia infraestructura."
+    },
+    "agentHome": {
+      "hero": {
+        "kicker": "Cliente SQL nativo de IA",
+        "title": "Workspace SQL para la era de los agentes",
+        "description": "Dory da a humanos y agentes de IA el mismo workspace de base de datos: conectar fuentes de datos, explorar schemas, ejecutar SQL y conservar resultados, gráficos y contexto como trabajo que se puede revisar, editar y continuar.",
+        "agentCta": "Usar con Codex / Claude Code",
+        "imageAlt": "Espacio de trabajo SQL nativo de IA de Dory",
+        "trailLabel": "Rastro de trabajo del agente",
+        "trail": [
+          "Esquema inspeccionado",
+          "SQL de solo lectura ejecutado",
+          "Resultado guardado como pestaña",
+          "Un humano puede editar, graficar y volver a ejecutar"
+        ]
+      },
+      "proof": {
+        "label": "Por qué Dory",
+        "title": "La IA puede escribir SQL. ¿Pero dónde queda el trabajo?",
+        "description": "La salida cruda de un agente no basta para el trabajo real con datos. Los equipos necesitan SQL exacto, resultados reales, gráficos, exportaciones e historial de workspace que los humanos puedan confiar.",
+        "items": [
+          {
+            "title": "No queda oculto en el chat",
+            "description": "El SQL y los resultados generados por agentes se convierten en pestañas reales del workspace, no en texto temporal de una terminal."
+          },
+          {
+            "title": "Superficies SQL reales",
+            "description": "Abre la consulta, inspecciona filas, cambia el SQL, agrega filtros, grafica la salida y vuelve a ejecutarla."
+          },
+          {
+            "title": "Contexto que permanece",
+            "description": "Conexiones, contexto de esquema, consultas guardadas e historial de ejecución permanecen unidos al trabajo."
+          }
+        ]
+      },
+      "humans": {
+        "label": "Cliente SQL",
+        "title": "Cliente SQL con IA",
+        "description": "Explora bases de datos, escribe SQL, gestiona los resultados de las consultas y usa la IA para explorar datos, optimizar consultas y completar análisis.",
+        "cta": {
+          "label": "¿Listo para tu próxima consulta?",
+          "title": "Empieza tu próxima consulta con Dory.",
+          "description": "Descarga Dory para trabajar con tu base de datos real o explora el proyecto open source en GitHub.",
+          "download": "Descargar Dory",
+          "github": "Ver en GitHub"
+        },
+        "metaTitle": "Cliente SQL de Dory — Espacio de trabajo con IA para bases de datos",
+        "metaDescription": "Explora bases de datos, escribe y guarda SQL, reabre el historial, revisa ResultSets completos, crea gráficos, exporta datos y continúa el trabajo de agentes en Dory.",
+        "workspace": {
+          "completionTitle": "Un editor SQL que entiende el contexto",
+          "completionDescription": "Dory combina Monaco Editor con un analizador basado en ANTLR4, metadatos en vivo de la conexión y soporte consciente del dialecto. Las sugerencias se adaptan a la sentencia que estás escribiendo en lugar de venir de una lista estática.",
+          "completionFeatures": [
+            {
+              "title": "Sugerencias según la sintaxis",
+              "description": "En la posición actual del cursor, el analizador limita palabras clave, tablas, bases de datos, esquemas o columnas a lo que encaja en la sentencia."
+            },
+            {
+              "title": "Contexto del esquema en vivo",
+              "description": "Completa tablas y columnas reales de la conexión activa, incluidos campos con alias como h.title."
+            },
+            {
+              "title": "Edición consciente del dialecto",
+              "description": "El analizador, el lenguaje de Monaco y el formateador siguen la conexión: PostgreSQL, MySQL, ClickHouse, SQLite, DuckDB y más."
+            }
+          ],
+          "completionImageAlt": "Editor SQL de Dory con la fuente ClickHouse Play sugiriendo tablas de Hacker News después de FROM hack",
+          "capabilitiesTitle": "Un solo Workspace para todo el proceso de exploración",
+          "capabilitiesDescription": "Desde la consulta SQL hasta el análisis de resultados, todo el trabajo permanece en el mismo Workspace.",
+          "capabilities": [
+            {
+              "title": "Consultas en varias pestañas para conservar flujos complejos",
+              "description": "Mantén abiertos varios SQL y varios Result Sets sin cambiar de ventana.",
+              "highlights": ["Multi Tab", "Multi Result", "Contexto independiente por Tab"]
+            },
+            {
+              "title": "Resultados persistentes para continuar en cualquier momento",
+              "description": "Cierra la ventana o vuelve a abrir Query History: los resultados anteriores siguen disponibles para el análisis.",
+              "highlights": ["Artifact", "Parquet"]
+            },
+            {
+              "title": "Continúa trabajando desde el resultado",
+              "description": "Filtra, ordena, crea gráficos o exporta el resultado sin volver a escribir el SQL.",
+              "highlights": ["Data Browser", "Charts", "CSV Export"]
+            }
+          ],
+          "workspaceImageAlt": "Un Workspace de Dory con consultas SQL, varias pestañas y resultados listos para seguir analizándolos",
+          "connectionLabel": "Preparado para las conexiones que ya usas",
+          "connectionItems": [
+            "PostgreSQL, MySQL, ClickHouse, SQLite, DuckDB y más",
+            "SSL",
+            "SSH Tunnel",
+            "Archivos locales SQLite y DuckDB",
+            "Bases de datos en la nube"
+          ],
+          "savedQueriesAlt": "Saved Queries de Dory con la fuente de datos Play",
+          "historyAlt": "Query History de Dory con consultas Play correctas y resultados recuperables"
+        },
+        "results": {
+          "label": "Result Set Engine",
+          "title": "Millones de filas, todavía fluidas de explorar",
+          "description": "Después de consultar millones de filas, puedes seguir filtrando, ordenando, buscando y analizando con rapidez. Dory usa DuckDB y Parquet para construir una capa de resultados de alto rendimiento y hacer que los ResultSets grandes se exploren con la fluidez de los datos locales.",
+          "imageAlt": "ResultSet grande y persistente en Dory con exploración rápida, filtros y acciones de fila",
+          "features": [
+            {
+              "title": "Exploración de grandes resultados",
+              "description": "Carga millones de filas de resultados con desplazamiento fluido y navegación rápida, sin esperar a que se rendericen todos los datos."
+            },
+            {
+              "title": "Filtrado, búsqueda y ordenación completas",
+              "description": "Filtra, busca, ordena y sigue analizando directamente el ResultSet sin volver a ejecutar el SQL."
+            },
+            {
+              "title": "Resultados persistentes para continuar",
+              "description": "Los resultados se guardan automáticamente para seguir analizando después de cerrar la pestaña o reabrir el historial."
+            }
+          ]
+        },
+        "editData": {
+          "label": "Data Editor",
+          "title": "Edita datos directamente, con cada cambio bajo control",
+          "description": "Edita celdas directamente en la tabla y Dory reúne cada cambio en un solo lugar. Antes de aplicarlos, revisa los valores anteriores y nuevos, inspecciona el SQL o deshaz cambios individuales.",
+          "imageAlt": "Data Editor de Dory con edición dentro de la tabla, identidad de fila y Pending Changes listos para revisar o deshacer",
+          "features": [
+            {
+              "title": "Edita directamente en la tabla",
+              "description": "Selecciona una celda y actualízala en el momento. Dory usa la identidad de la fila para apuntar al registro correcto, sin que tengas que escribir sentencias UPDATE."
+            },
+            {
+              "title": "Revisa los cambios antes de aplicarlos",
+              "description": "Pending Changes reúne todas las modificaciones para que compares los valores originales y nuevos antes de escribirlos en la base de datos."
+            },
+            {
+              "title": "Vistas Visual y SQL",
+              "description": "Revisa los cambios visualmente o cambia a SQL para inspeccionar las sentencias exactas, con la opción de deshacer cada modificación por separado."
+            }
+          ]
+        },
+        "importData": {
+          "label": "Data Import",
+          "title": "Importación de datos",
+          "description": "Importa datos CSV o TSV en tu base de datos. Previsualiza el archivo, elige la tabla de destino y confirma el mapeo de columnas antes de escribir nada; si falla la conversión o la escritura, se revierte toda la importación.",
+          "imageAlt": "Data Import de Dory con el orden de columnas CSV, campos de origen, campos de destino y mapeo de tipos",
+          "features": [
+            {
+              "title": "Previsualiza antes de decidir cómo importar",
+              "description": "Revisa muestras de datos, tipos de columna detectados y tasas de valores nulos, y confirma el delimitador, la fila de encabezado y la codificación."
+            },
+            {
+              "title": "Mapea cada columna de origen a su destino",
+              "description": "Renombra, ignora y reordena columnas; elige tipos seguros para una tabla nueva o alinea los campos con un esquema existente."
+            },
+            {
+              "title": "Una transacción, reversión completa si falla",
+              "description": "Todos los lotes se escriben en una única transacción atómica, por lo que un error de conversión o de base de datos nunca deja una importación parcial."
+            }
+          ]
+        },
+        "erd": {
+          "label": "ERD",
+          "title": "Explorador visual de esquemas",
+          "description": "Explora el esquema de tu base de datos como un gráfico visual de relaciones. Consulta tablas, claves primarias, claves foráneas y rutas de unión, y busca o selecciona una tabla para entender cómo se conecta antes de escribir un JOIN.",
+          "imageAlt": "ERD de Dory con las tablas, claves primarias, claves foráneas y relaciones de la base de datos Pagila",
+          "features": [
+            {
+              "title": "Claves y relaciones de un vistazo",
+              "description": "Cada tabla muestra sus columnas clave, tipos de datos y número de relaciones, con enlaces que llegan a los campos correspondientes."
+            },
+            {
+              "title": "Céntrate en la ruta de unión relevante",
+              "description": "Busca o selecciona una tabla para resaltar las tablas y relaciones vecinas dentro de un esquema complejo."
+            },
+            {
+              "title": "Adapta y exporta el gráfico para cada tarea",
+              "description": "Alterna entre las columnas clave y todas las columnas, usa el diseño automático y la vista a pantalla completa, y exporta el resultado en PNG o SVG."
+            }
+          ]
+        },
+        "dailyWorkflow": {
+          "label": "Flujo SQL diario",
+          "title": "Más que escribir SQL. Comprende, visualiza y conserva todo el proceso de exploración.",
+          "description": "Pasa de un esquema desconocido a un análisis reutilizable sin salir del mismo Workspace.",
+          "docsLabel": "Explorar la documentación",
+          "explorer": {
+            "label": "Explorer",
+            "title": "Comprende la base de datos antes de escribir SQL",
+            "description": "Navega por objetos reales, revisa los detalles de las tablas y confirma la forma de los datos antes de crear una consulta.",
+            "imageAlt": "Dory Explorer con el Overview de una tabla de ClickHouse, navegación del Schema y un resumen basado en metadatos",
+            "features": [
+              {
+                "title": "Navega por objetos reales",
+                "description": "Explora bases de datos, esquemas, tablas, vistas y vistas materializadas desde la conexión activa."
+              },
+              {
+                "title": "Comprende una tabla de un vistazo",
+                "description": "Revisa un Summary y campos clave basados en metadatos reales antes de decidir cómo consultar la tabla."
+              },
+              {
+                "title": "Alterna entre Preview, Structure y Stats",
+                "description": "Comprueba filas de muestra, tipos de columnas, almacenamiento y escala sin salir de Explorer."
+              }
+            ]
+          },
+          "charts": {
+            "label": "Charts",
+            "title": "Pasa de los resultados a los gráficos sin salir del Workspace",
+            "description": "Convierte el resultado que acabas de validar en una visualización y conserva juntos el SQL, las filas y el gráfico.",
+            "imageAlt": "Dory Charts con un gráfico de barras mensual generado a partir de resultados, su configuración y un valor resaltado",
+            "features": [
+              {
+                "title": "Cambia de filas a una visualización",
+                "description": "Usa el mismo resultado en Table o Charts sin reconstruir el análisis en otra herramienta."
+              },
+              {
+                "title": "Configura dimensiones y métricas",
+                "description": "Elige el tipo de gráfico, los campos X e Y, la agregación y la agrupación que encajen con el resultado."
+              },
+              {
+                "title": "Mantén la evidencia junto a la consulta",
+                "description": "El gráfico permanece vinculado al SQL y al Result Set que lo generaron, listo para revisar e iterar."
+              }
+            ]
+          },
+          "savedQueries": {
+            "label": "Saved Queries",
+            "title": "Convierte consultas verificadas en recursos reutilizables",
+            "description": "Da a tu SQL útil un lugar permanente para encontrarlo, volver a ejecutarlo y seguir mejorándolo.",
+            "imageAlt": "Dory Saved Queries con SQL organizado, su resultado y el contexto de AI",
+            "features": [
+              {
+                "title": "Organiza el SQL útil",
+                "description": "Guarda una consulta verificada con un título, una descripción y una carpeta claros."
+              },
+              {
+                "title": "Encuéntrala y ábrela rápidamente",
+                "description": "Busca en la colección guardada y abre cualquier consulta como una pestaña completa del Workspace."
+              },
+              {
+                "title": "Continúa con el mismo contexto",
+                "description": "Edita, ejecuta, crea gráficos o pregunta a AI sobre el SQL guardado sin reconstruir el análisis."
+              }
+            ]
+          },
+          "queryHistory": {
+            "label": "Query History",
+            "title": "Cada ejecución queda registrada para cuando vuelvas",
+            "description": "Revisa qué se ejecutó, qué falló y qué resultados siguen disponibles, y continúa desde el intento que necesites.",
+            "imageAlt": "Dory Query History con consultas correctas, canceladas y fallidas, además de resultados persistidos",
+            "features": [
+              {
+                "title": "Registra cada ejecución",
+                "description": "Conserva el SQL, estado, fecha y duración de cada ejecución sin guardarla manualmente."
+              },
+              {
+                "title": "Mantén visibles los fallos",
+                "description": "Los intentos cancelados o fallidos conservan los detalles del error para facilitar la investigación."
+              },
+              {
+                "title": "Reabre resultados persistidos",
+                "description": "Vuelve a cualquier Result Set disponible y continúa filtrando, creando gráficos o editando el SQL."
+              }
+            ]
+          }
+        },
+        "handoff": {
+          "title": "No vuelvas a empezar desde una conversación del agente.",
+          "description": "Los Agent Runs terminados se abren como pestañas SQL, resultados, hallazgos y actividad. Edita el SQL, amplía el análisis y devuelve el espacio actualizado a un agente.",
+          "features": [
+            "Revisa Findings estructurados y toda la Activity de ejecución",
+            "Vuelve a abrir cada pestaña SQL y ResultSet persistido",
+            "Usa Open Workspace para editar, ejecutar y ampliar el trabajo"
+          ],
+          "listAlt": "Lista de Agent Runs de Dory con investigaciones de bases de datos terminadas",
+          "detailAlt": "Summary y Activity estructurada de un Agent Run en Dory",
+          "workspaceAlt": "Espacio editable de Dory abierto desde un Agent Run"
+        },
+        "control": {
+          "title": "Asistencia de IA sin renunciar al control.",
+          "description": "Los agentes trabajan a través del espacio y la capa de conexión inspeccionables de Dory.",
+          "items": [
+            "Elige a qué conexiones puede acceder cada agente",
+            "Mantén las credenciales de base de datos en Dory",
+            "Usa flujos SQL de solo lectura",
+            "Revisa el SQL generado antes de continuar",
+            "Ejecuta localmente con Dory Desktop"
+          ]
+        }
+      },
+      "workflow": {
+        "label": "Flujo compartido",
+        "title": "Un espacio. Trabajo continuo.",
+        "description": "Dory conserva la investigación, para que personas y agentes puedan alternarse sin perder el trabajo entre entregas.",
+        "steps": [
+          {
+            "title": "El agente investiga",
+            "description": "El agente explora esquemas y ejecuta SQL a través de Dory."
+          },
+          {
+            "title": "Dory conserva",
+            "description": "Consultas, resultados, hallazgos y actividad se vuelven artefactos duraderos."
+          },
+          {
+            "title": "La persona edita",
+            "description": "Abre el Run como un espacio SQL real y cambia cualquier elemento creado."
+          },
+          {
+            "title": "El agente continúa",
+            "description": "Devuelve el espacio actualizado al mismo agente o a uno diferente."
+          }
+        ],
+        "statement": "Personas y agentes no intercambian capturas, SQL copiado ni resúmenes del chat. Trabajan sobre el mismo espacio subyacente."
+      },
+      "agents": {
+        "label": "For Agents",
+        "hero": {
+          "title": "El workspace de datos creado para agentes de IA",
+          "description": "Ofrece a los agentes de IA acceso persistente a bases de datos, artefactos estructurados y un lugar para razonar sobre los datos.",
+          "primaryCta": "Instalar Dory MCP",
+          "secondaryCta": "Ver Agent Runs",
+          "runBadge": "Agent Run completado",
+          "imageAlt": "Detalle de un Agent Run de Dory con conexión, exploración de esquema, SQL, ResultSet y hallazgos",
+          "imageCaption": "Un Agent Run real de Dory. SQL, resultados y hallazgos quedan en un único rastro inspeccionable."
+        },
+        "context": {
+          "eyebrow": "MCP con contexto del workspace",
+          "title": "Dales contexto a los agentes, no solo conexiones.",
+          "description": "Un MCP convencional ejecuta SQL y devuelve filas. Dory mantiene el trabajo actual, el esquema, el conocimiento guardado y las referencias de resultados en el mismo workspace.",
+          "temporaryLabel": "MCP de base de datos temporal",
+          "temporaryResult": "Devuelve filas y pierde el contexto",
+          "doryLabel": "Dory Workspace Context",
+          "items": [
+            { "title": "Conexiones", "description": "Fuente de datos actual y límites seguros de ejecución." },
+            { "title": "Metadatos de esquema", "description": "Tablas, columnas, tipos y relaciones." },
+            { "title": "Agent Run actual", "description": "Objetivo, pasos, SQL y hallazgos del trabajo en curso." },
+            { "title": "Pestañas del workspace", "description": "Unidades de análisis que una persona puede abrir y editar." },
+            { "title": "Consultas guardadas", "description": "SQL validado que el equipo puede reutilizar." },
+            { "title": "Referencias a Result Sets", "description": "Enlaces persistentes a resultados reutilizables." }
+          ]
+        },
+        "artifacts": {
+          "eyebrow": "Resultados de primera clase",
+          "title": "Los Result Sets son artefactos de IA de primera clase",
+          "description": "Los agentes no solo devuelven respuestas. Crean artefactos de datos estructurados que se pueden inspeccionar, reutilizar, visualizar y exportar.",
+          "transientLabel": "MCP convencional",
+          "lostLabel": "se pierde",
+          "files": [
+            { "title": "manifest.json", "description": "Identidad, estado e información de almacenamiento del artefacto." },
+            { "title": "schema.arrow", "description": "Esquema legible por máquinas con nombres y tipos de columnas." },
+            { "title": "preview.json", "description": "Vista previa acotada para inspección rápida." },
+            { "title": "data/*.parquet", "description": "Datos columnares eficientes para resultados grandes." },
+            { "title": "metadata / lineage", "description": "Trazabilidad hasta el SQL, la conexión y el Run de origen." }
+          ],
+          "createdBy": "Creado por Agent",
+          "exampleMeta": "Top 100 clientes · 10 M de pedidos analizados",
+          "actions": ["Abrir en Dory", "Filtrar", "Gráfico", "Exportar", "Continuar análisis"]
+        },
+        "runs": {
+          "eyebrow": "Historial persistente",
+          "title": "Cada Agent Run deja un rastro que puedes inspeccionar.",
+          "description": "Un Run reúne pasos de ejecución, fallos e intentos intermedios, SQL generado, referencias a Result Sets y hallazgos finales en un único registro legible.",
+          "features": [
+            "Sigue la exploración del esquema y las llamadas a herramientas",
+            "Revisa fallos e intentos intermedios de SQL",
+            "Traza cada hallazgo hasta el resultado que lo respalda",
+            "Abre el workspace desde el mismo Run"
+          ],
+          "imageAlt": "Lista de Agent Runs de Dory con estado, fuente de datos y artefactos"
+        },
+        "handoff": {
+          "eyebrow": "Continuidad con humanos",
+          "title": "Del razonamiento del Agent a la colaboración humana",
+          "description": "El Agent y la persona abren el mismo SQL, ResultSet y contexto del Run. La persona puede revisar el razonamiento, editar la consulta y continuar el análisis.",
+          "steps": ["Análisis del Agent", "Abrir workspace", "Revisión humana", "Editar SQL", "Ajustar filtros / gráfico", "Exportar o continuar"],
+          "imageAlt": "Workspace de Dory donde una persona revisa el SQL y ResultSet creados por un Agent"
+        },
+        "runtime": {
+          "eyebrow": "CLI y ejecución headless",
+          "title": "Ejecuta Dory donde se ejecuten tus agentes",
+          "description": "Conecta el workspace de Dory a agentes de código y automatizaciones propias mediante MCP por stdio o HTTP.",
+          "agents": ["Codex", "Claude Code", "Cursor", "Custom Agent"],
+          "transports": ["stdio MCP", "HTTP MCP"],
+          "modes": [
+            { "title": "standalone", "description": "Ejecución totalmente headless junto al agente." },
+            { "title": "desktop", "description": "Reutiliza conexiones y workspaces de Dory Desktop." },
+            { "title": "self-hosted", "description": "Conecta con una instalación de Dory gestionada por tu equipo." }
+          ]
+        },
+        "capabilities": {
+          "eyebrow": "Flujo completo",
+          "title": "Creado para flujos de datos con IA",
+          "description": "Desde explorar una base desconocida hasta entregar artefactos inspeccionables a una persona.",
+          "taskLabel": "Tarea",
+          "detailLabel": "Qué aporta Dory",
+          "supportLabel": "Soporte",
+          "supportedLabel": "Compatible",
+          "items": [
+            { "task": "Explorar una base desconocida", "description": "Investiga conexiones, esquema y datos de muestra paso a paso." },
+            { "task": "Entender el esquema", "description": "Mantiene tablas, columnas, tipos y relaciones en el contexto actual." },
+            { "task": "Generar SQL", "description": "Crea SQL inspeccionable basado en el esquema real." },
+            { "task": "Ejecutar análisis", "description": "Usa ejecución acotada y de solo lectura con resultados y errores trazables." },
+            { "task": "Guardar resultados", "description": "Conserva la salida como un artefacto ResultSet persistente." },
+            { "task": "Visualizar hallazgos", "description": "Continúa con filtros y gráficos desde el mismo resultado." },
+            { "task": "Entregar a una persona", "description": "Abre SQL, resultados y contexto del Run en el workspace." },
+            { "task": "Exportar artefactos", "description": "Entrega salidas reutilizables a otras herramientas y equipos." }
+          ]
+        },
+        "privacy": {
+          "eyebrow": "Privacidad y control",
+          "title": "Tus datos permanecen bajo tu control",
+          "description": "Elige cómo acceden los agentes a los datos, qué proveedor de modelos usas y dónde se ejecuta Dory, dentro de límites explícitos.",
+          "items": [
+            { "title": "SQL de solo lectura", "description": "El SQL del Agent se valida como solo lectura y se ejecuta con límites. También recomendamos cuentas de base de datos de solo lectura." },
+            { "title": "Local o headless", "description": "Ejecuta junto a Dory Desktop, en la CLI standalone o en un entorno gestionado por ti." },
+            { "title": "Tu proveedor de IA", "description": "Usa tu propio proveedor y modelo de IA para ajustarte a los requisitos de tu organización." },
+            { "title": "Límites de control independientes", "description": "Gestiona permisos de base de datos, ejecución de Dory y auditoría del proveedor de IA como capas separadas." }
+          ],
+          "providerNote": "Cuando habilitas un proveedor de IA externo, se aplican sus políticas de tratamiento, retención y entrenamiento de datos."
+        },
+        "cta": {
+          "eyebrow": "Tu primer flujo",
+          "title": "Crea tu primer agente de datos",
+          "description": "Conecta Dory MCP y deja que tu agente explore la base, ejecute análisis y conserve trabajo inspeccionable.",
+          "primary": "Empezar",
+          "secondary": "Ver documentación MCP"
+        }
+      },
+      "workspace": {
+        "label": "Workspace compartido",
+        "title": "Un workspace para humanos y agentes",
+        "description": "Dory expone las mismas acciones de base de datos a la UI y a clientes MCP, para que el trabajo del agente llegue al lugar donde los humanos revisan y continúan SQL.",
+        "columns": [
+          {
+            "title": "Humanos",
+            "description": "Escriben SQL, exploran esquemas, revisan tablas de resultados, crean gráficos, guardan consultas útiles y organizan el análisis diario."
+          },
+          {
+            "title": "Agentes",
+            "description": "Listan conexiones, exploran esquemas, ejecutan SQL de solo lectura, crean pestañas de análisis y reúnen contexto mediante MCP."
+          },
+          {
+            "title": "Workspace compartido",
+            "description": "Pestañas, resultados, gráficos, consultas guardadas y contexto de ejecución quedan visibles, editables y reutilizables."
+          }
+        ]
+      },
+      "mcp": {
+        "label": "Desktop MCP",
+        "title": "Usa Dory desde Codex, Claude Code y otros clientes MCP",
+        "description": "Dory convierte tu cliente SQL de escritorio en una capa de ejecución de bases de datos para agentes, sin pedir a usuarios normales que gestionen tokens de API.",
+        "codeLabel": "Endpoint MCP local",
+        "imageAlt": "Configuración MCP y acceso de agentes en Dory",
+        "steps": [
+          "Los agentes pueden explorar esquemas de forma segura y ejecutar SQL de solo lectura.",
+          "Los resultados pueden volver a Dory como pestañas editables del workspace.",
+          "Dory gestiona los permisos de Desktop MCP sin copiar y pegar tokens manualmente."
+        ]
+      },
+      "classic": {
+        "label": "Cliente SQL diario",
+        "title": "Sigue siendo un cliente SQL rápido y familiar",
+        "description": "Dory mantiene lo esencial para humanos: editor real, explorador de esquemas, grilla de resultados, gráficos, consultas guardadas e historial.",
+        "imageAlt": "Editor SQL y explorador de esquemas de Dory",
+        "resultsAlt": "Tabla de resultados de Dory",
+        "chartsAlt": "Resumen de tabla con IA y contexto de gráficos en Dory",
+        "features": [
+          {
+            "title": "Editor SQL",
+            "description": "Edición con múltiples pestañas, contexto de esquema e historial de ejecución."
+          },
+          {
+            "title": "Explorador de esquemas",
+            "description": "Explora tablas, columnas, tipos y objetos de base de datos sin salir del workspace."
+          },
+          {
+            "title": "Tabla de resultados",
+            "description": "Inspecciona filas reales, filtra rápido y mantiene los resultados unidos al SQL que los produjo."
+          },
+          {
+            "title": "Filtros y búsqueda",
+            "description": "Revisa los datos devueltos sin exportar solo para entender qué ocurrió."
+          },
+          {
+            "title": "Gráficos",
+            "description": "Convierte la salida de una consulta en evidencia visual dentro del workspace SQL."
+          },
+          {
+            "title": "Trabajo guardado",
+            "description": "Guarda consultas útiles y preserva contexto entre flujos humanos y de agentes."
+          }
+        ]
+      },
+      "database": {
+        "label": "Bases de datos",
+        "title": "Conecta la pila de datos que ya usas",
+        "description": "Dory es un cliente SQL multi-base de datos, con integraciones más profundas cuando el workspace puede aportar más que ejecución SQL genérica.",
+        "clickhouseNote": "Superficies operativas nativas",
+        "groups": [
+          {
+            "label": "Soporte profundo",
+            "items": ["ClickHouse"]
+          },
+          {
+            "label": "Compatible",
+            "items": [
+              "PostgreSQL",
+              "MySQL",
+              "MariaDB",
+              "SQLite",
+              "DuckDB",
+              "SQL Server",
+              "Oracle",
+              "Neon"
+            ]
+          },
+          {
+            "label": "Planeado",
+            "items": ["Snowflake"]
+          }
+        ]
+      },
+      "faq": {
+        "label": "FAQ",
+        "title": "Preguntas que hacen agentes y humanos",
+        "items": {
+          "plainMcp": {
+            "question": "¿En qué se diferencia Dory de un servidor MCP de base de datos común?",
+            "answer": "Un servidor MCP común puede devolver resultados de consulta a un chat. Dory conserva el trabajo en un workspace SQL editable con pestañas, resultados, gráficos, consultas guardadas y contexto de ejecución."
+          },
+          "dailyClient": {
+            "question": "¿Puedo usar Dory como mi cliente SQL normal?",
+            "answer": "Sí. Dory incluye las superficies diarias de un cliente SQL: editor, explorador de esquemas, tabla de resultados, filtros, gráficos, consultas guardadas e historial."
+          },
+          "desktopMcp": {
+            "question": "¿Qué clientes de agentes pueden usar Dory?",
+            "answer": "El endpoint Desktop MCP funciona con clientes compatibles con MCP, como Codex CLI y Claude Code."
+          },
+          "dataSafety": {
+            "question": "¿El acceso de agentes significa acceso de escritura a mis datos?",
+            "answer": "El flujo de la página enfatiza exploración segura de esquemas y ejecución SQL de solo lectura. Los humanos pueden inspeccionar las pestañas generadas antes de continuar el trabajo."
+          }
+        }
+      },
+      "cta": {
+        "label": "Empieza con un workspace real",
+        "title": "Dale a los agentes un workspace SQL en el que los humanos puedan confiar",
+        "description": "Descarga Dory, prueba la demo en vivo o revisa el proyecto open source en GitHub."
+      }
+    },
     "heroCards": {
       "aiChat": {
         "title": "copiloto de IA",
@@ -34,13 +635,14 @@
     },
     "aiNative": {
       "badge": "Flujo de trabajo nativo de IA",
-      "heading": "<ask>Ask.</ask><act>Act.</act><stay>Mantente conectado a tierra.</stay>",
-      "description": "Sin cambio de contexto. Sin campos alucinados. SimplementeSQLpreciso y resultados reales.",
+      "heading": "<ask>Pregunta.</ask> <act>Actúa.</act> <stay>Siempre con fundamento.</stay>",
+      "description": "Una IA que entiende tu base de datos, tu flujo de trabajo y tus resultados.",
       "tabs": {
         "ask": {
-          "label": "Preguntar",
-          "title": "Pregunta cualquier cosa. Sin columnas inventadas.",
-          "description": "El autocompletado con reconocimiento de esquemas y la generaciónSQLmantienen la IA honesta: cada sugerencia se basa en tablas reales, campos reales y uniones reales.",
+          "label": "Pregunta",
+          "title": "Pregunta con el contexto de tu base de datos.",
+          "description": "Dory entiende tu esquema, tu SQL y tus conjuntos de resultados. Genera consultas y explora datos basándose en el conocimiento real de tu base de datos.",
+          "imageAlt": "Dory Ask AI convierte una solicitud en lenguaje natural en SQL y un gráfico",
           "pills": {
             "pill1": "Consciente de esquemas",
             "pill2": "Sin campos inventados",
@@ -48,9 +650,10 @@
           }
         },
         "actions": {
-          "label": "Comportamiento",
-          "title": "Haga más que chatear: actúe.",
-          "description": "Ejecute transformaciones, guarde y comparta consultas y active tareas de análisis comunes directamente desde el flujo de trabajo, sin copiar y pegar ni saltar entre pestañas.",
+          "label": "Acción",
+          "title": "Pasa de las respuestas a la acción.",
+          "description": "Corrige SQL, optimiza consultas, crea gráficos y continúa el análisis directamente en tu espacio de trabajo.",
+          "imageAlt": "Acciones de IA de Dory para corregir, optimizar, reescribir y agregar SQL",
           "pills": {
             "pill1": "Sin saltos de pestañas",
             "pill2": "Guardar y compartir",
@@ -59,8 +662,9 @@
         },
         "context": {
           "label": "Contexto",
-          "title": "Contexto que te mantiene en control.",
-          "description": "Dory realiza un seguimiento de en qué estás trabajando (tablas, relaciones y consultas recientes) para que los resultados se mantengan consistentes en Pregunta, Acción y Contexto.",
+          "title": "Tu contexto te acompaña.",
+          "description": "El SQL actual, los datos seleccionados, las relaciones y las consultas recientes mantienen a la IA alineada con tu trabajo.",
+          "imageAlt": "Contexto de IA de Dory con el SQL del editor y la selección actuales",
           "pills": {
             "pill1": "Tablas y relaciones",
             "pill2": "Resultados consistentes",

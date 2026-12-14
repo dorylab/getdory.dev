@@ -18,6 +18,607 @@
     "downloadForWindows": "Windows版をダウンロード",
     "allPlatform": "すべてのプラットフォーム",
     "viewOnGitHub": "GitHub で見る",
+    "handoffHome": {
+      "trustHeading": "Dory ユーザーが信頼するブランド",
+      "category": "人とエージェントのための SQL クライアント",
+      "title": "エージェントが実行した SQL を、そのまま引き継ぐ。",
+      "lead": "Work でエージェントにレポートを作成してもらいましょう。グラフの元になった SQL を開いて編集し、新しい結果でレポートを再生成できます。",
+      "download": "Dory をダウンロード",
+      "connect": "エージェントを接続",
+      "demo": "オンラインで試す",
+      "question": "6 月の返金額と純収益",
+      "inspect": "Work",
+      "sql": "SQL を開く",
+      "rerun": "編集してレポートを再生成",
+      "inspectNote": "Work で 6 月のレポートを開き、週ごとの返金額と純収益を確認します。",
+      "sqlNote": "SQL の集計単位を週別から日別に変更して再実行すると、結果は 4 週分の 4 行から 28 日分の 28 行に変わります。",
+      "rerunNote": "Agent が作成した週次レポートの SQL を日別集計に変更してレポートを再生成すると、各日の返金額と純収益を確認できます。",
+      "human": "日々の SQL もこのワークスペースで。",
+      "workspaceAlt": "複数のクエリタブを開いた SQL エディター。左にテーブル一覧、編集中のクエリの下に実行結果が表示されています。",
+      "humanLink": "SQL クライアントを見る",
+      "clientFeatures": {
+        "ai": {
+          "title": "AI 搭載の SQL クライアント",
+          "detail": "調べたいことを伝えると、AI が SQL の下書きやクエリの解説、エラーの修正を手伝います。"
+        },
+        "completion": {
+          "title": "文脈に応じて補完する SQL エディター",
+          "detail": "カーソル位置や接続先の SQL 方言、クエリ内のエイリアスに合わせて、テーブル名や列名を補完します。"
+        },
+        "largeResults": {
+          "title": "数百万行の結果もスムーズに探索",
+          "detail": "SQL を再実行せずに、取得済みの結果をスクロール、検索、並べ替えできます。"
+        },
+        "results": {
+          "title": "結果を絞り込み、グラフで比較",
+          "detail": "調べたい行を絞り込み、グラフに切り替えて数値の差や推移を確認できます。"
+        }
+      },
+      "knowledge": {
+        "title": "チームのナレッジベース",
+        "description": "Notion から書き出した指標の定義、Google Drive の月次レビュー、GitHub のデータ辞書をひとつのナレッジベースにまとめます。データソースを関連付けて検証済みの SQL を保存すると、Agent は Work でチームの定義を参照して分析できます。",
+        "imageAlt": "Dory のコマース分析用ナレッジ。GitHub、Google Drive、Notion エクスポートの各フォルダーと、純収益の定義および計算用 SQL が表示されています。"
+      },
+      "agent": "いつものエージェントを接続。",
+      "agentText": "MCP でスキーマを調べ、読み取り専用の SQL を実行できます。クエリや結果、実行履歴は Dory の Agent Runs で確認できます。",
+      "guide": "MCP を設定",
+      "stack": "データベースを接続。",
+      "clickhouse": "ClickHouse の機能を見る",
+      "selfhost": "Dory Web をセルフホスト",
+      "start": "Dory を使い始める",
+      "q1": "自分で SQL を書けますか？",
+      "a1": "はい。データベースに接続し、新しい SQL タブでクエリを書いて実行できます。",
+      "q2": "エージェントは何ができますか？",
+      "a2": "スキーマを参照し、データベースに対して読み取り専用クエリを実行できます。作成・変更できるワークスペースのリソースは Dory の権限で決まります。",
+      "q3": "Desktop とセルフホストの Web 版はどう選びますか？",
+      "a3": "自分のパソコンで作業するなら Desktop、自社の環境でチームと共有するなら Dory Web を選んでください。"
+    },
+    "agentHome": {
+      "hero": {
+        "kicker": "AI ネイティブ SQL クライアント",
+        "title": "エージェント時代の SQL ワークスペース",
+        "description": "Dory は、人間と AI エージェントが同じデータベースワークスペースを使えるようにします。データソースへ接続し、スキーマを探索し、SQL を実行し、クエリ結果、チャート、コンテキストを確認・編集・継続できる作業現場として残します。",
+        "agentCta": "Codex / Claude Code で使う",
+        "imageAlt": "Dory の AI ネイティブ SQL ワークスペース",
+        "trailLabel": "エージェントのワークスペース履歴",
+        "trail": [
+          "スキーマを確認",
+          "読み取り専用 SQL を実行",
+          "結果セットをタブとして保存",
+          "人間が編集、チャート化、再実行できる"
+        ]
+      },
+      "proof": {
+        "label": "Why Dory",
+        "title": "AI は SQL を書けます。その作業はどこに残りますか？",
+        "description": "実際のデータ作業には、エージェントの生の出力だけでは不十分です。チームには正確な SQL、実際の結果セット、チャート、エクスポート、人間が信頼できるワークスペース履歴が必要です。",
+        "items": [
+          {
+            "title": "チャット内に隠れない",
+            "description": "エージェントが生成した SQL と結果は、一回限りの端末出力ではなく、実際のワークスペースタブになります。"
+          },
+          {
+            "title": "本物の SQL 作業画面",
+            "description": "クエリを開き、行を確認し、SQL を変更し、フィルターを追加し、チャートを作成して再実行できます。"
+          },
+          {
+            "title": "コンテキストが残る",
+            "description": "接続、スキーマコンテキスト、保存済みクエリ、実行履歴が作業に紐づいて残ります。"
+          }
+        ]
+      },
+      "humans": {
+        "label": "SQL クライアント",
+        "title": "AI 搭載の SQL クライアント",
+        "description": "データベースの閲覧、SQL の作成、クエリ結果の管理に加え、AI を使ってデータを探索し、クエリを最適化して分析を完了できます。",
+        "cta": {
+          "label": "次のクエリを始める準備はできましたか？",
+          "title": "次のクエリを Dory で始めよう。",
+          "description": "Dory をダウンロードして実際のデータベースで作業するか、GitHub でオープンソースプロジェクトをご覧ください。",
+          "download": "Dory をダウンロード",
+          "github": "GitHub で見る"
+        },
+        "metaTitle": "Dory SQL クライアント — AI 搭載のデータベースワークスペース",
+        "metaDescription": "Dory でデータベースを参照し、SQL を作成・保存し、クエリ履歴を開き直し、完全な ResultSet の確認、チャート作成、エクスポート、Agent との引き継ぎを行えます。",
+        "workspace": {
+          "completionTitle": "コンテキストを理解する SQL エディター",
+          "completionDescription": "Dory は Monaco Editor、ANTLR4 ベースのパーサー、接続先のライブメタデータ、方言を意識した言語サポートを組み合わせています。固定の単語リストではなく、記述中のステートメントに合わせて候補が変化します。",
+          "completionFeatures": [
+            {
+              "title": "構文を理解した候補",
+              "description": "現在のカーソル位置に応じて、キーワード、テーブル、データベース、スキーマ、カラムの候補を適切なものに絞り込みます。"
+            },
+            {
+              "title": "ライブスキーマのコンテキスト",
+              "description": "現在の接続先にある実際のテーブルやカラムを補完し、h.title のようなエイリアス付きフィールドも認識します。"
+            },
+            {
+              "title": "SQL 方言に合わせた編集",
+              "description": "パーサー、Monaco の言語、フォーマッター設定が接続先に追従し、PostgreSQL、MySQL、ClickHouse、SQLite、DuckDB などに対応します。"
+            }
+          ],
+          "completionImageAlt": "ClickHouse Play データソースで FROM hack と入力した後、Hacker News テーブル候補を表示する Dory SQL エディター",
+          "capabilitiesTitle": "ひとつのワークスペースで、データ探索の全工程を",
+          "capabilitiesDescription": "SQL クエリから結果分析まで、すべての作業を同じ Workspace に保存します。",
+          "capabilities": [
+            {
+              "title": "複数 Tab で、複雑な探索フローを維持",
+              "description": "複数の SQL と複数の Result Set を同時に開き、ウィンドウを切り替えずに作業できます。",
+              "highlights": ["複数 Tab", "複数 Result", "Tab ごとに独立したコンテキスト"]
+            },
+            {
+              "title": "クエリ結果を永続化し、いつでも探索を再開",
+              "description": "ウィンドウを閉じたり Query History を開き直したりしても、以前のデータ結果をそのまま分析できます。",
+              "highlights": ["Artifact", "Parquet"]
+            },
+            {
+              "title": "結果から、そのまま次の作業へ",
+              "description": "クエリ結果をフィルター、並べ替え、チャート分析、エクスポートし、SQL を書き直さずに作業を続けられます。",
+              "highlights": ["Data Browser", "Charts", "CSV Export"]
+            }
+          ],
+          "workspaceImageAlt": "SQL クエリ、複数の Tab、さらに分析できるクエリ結果を表示した Dory Workspace",
+          "connectionLabel": "いつもの接続環境に対応",
+          "connectionItems": [
+            "PostgreSQL、MySQL、ClickHouse、SQLite、DuckDB など",
+            "SSL",
+            "SSH Tunnel",
+            "ローカル SQLite / DuckDB ファイル",
+            "クラウドデータベース"
+          ],
+          "savedQueriesAlt": "Play データソースを使った Dory の Saved Queries",
+          "historyAlt": "成功した Play クエリと復元可能な結果を表示する Dory Query History"
+        },
+        "results": {
+          "label": "Result Set Engine",
+          "title": "数百万行でも、滑らかに探索",
+          "description": "数百万行をクエリした後も、高速なフィルター、並べ替え、検索、分析を続けられます。Dory は DuckDB と Parquet で高性能な結果レイヤーを構築し、大規模な ResultSet をローカルデータのように滑らかに閲覧できます。",
+          "imageAlt": "高速な閲覧、フィルター、行操作に対応した Dory の永続的な大規模 ResultSet",
+          "features": [
+            {
+              "title": "大規模な結果セットの閲覧",
+              "description": "数百万行のクエリ結果を読み込み、全データの描画を待たずに滑らかなスクロールと素早い移動を維持します。"
+            },
+            {
+              "title": "結果全体のフィルター、検索、並べ替え",
+              "description": "SQL を再実行せず、結果セット上で直接フィルター、検索、並べ替え、追加分析を行えます。"
+            },
+            {
+              "title": "結果を永続化し、いつでも再開",
+              "description": "クエリ結果は自動保存され、タブを閉じたり履歴を開き直したりしても分析を続けられます。"
+            }
+          ]
+        },
+        "editData": {
+          "label": "Data Editor",
+          "title": "データを直接編集。すべての変更を確実に管理",
+          "description": "テーブルのセルを直接編集すると、Dory がすべての変更をひとつにまとめます。適用前に変更前後の値や SQL を確認し、必要に応じて変更を個別に取り消せます。",
+          "imageAlt": "テーブル内編集、行の識別、確認や取り消しが可能な Pending Changes を表示する Dory Data Editor",
+          "features": [
+            {
+              "title": "テーブル上で直接編集",
+              "description": "セルを選択してその場で更新できます。Dory が行識別子から対象レコードを正確に特定するため、UPDATE 文を手書きする必要はありません。"
+            },
+            {
+              "title": "適用前に変更をまとめて確認",
+              "description": "Pending Changes にすべての編集を集約し、データベースへ書き込む前に変更前と変更後の値を比較できます。"
+            },
+            {
+              "title": "Visual と SQL の両方で確認",
+              "description": "変更を視覚的に確認するか、SQL に切り替えて実際の文を検証できます。各変更は個別に取り消せます。"
+            }
+          ]
+        },
+        "importData": {
+          "label": "Data Import",
+          "title": "データインポート",
+          "description": "CSV または TSV のデータをデータベースへ取り込みます。ファイルをプレビューし、対象テーブルとカラムのマッピングを確認してから書き込みを実行します。変換または書き込みに失敗した場合は、インポート全体をロールバックします。",
+          "imageAlt": "CSV のカラム順序、ソースフィールド、対象フィールド、対象型のマッピングを表示する Dory Data Import",
+          "features": [
+            {
+              "title": "インポート方法を決める前にプレビュー",
+              "description": "データのサンプル、検出されたカラム型、NULL 率を確認し、区切り文字、ヘッダー行、文字コードを確定します。"
+            },
+            {
+              "title": "ソースの各カラムを正確にマッピング",
+              "description": "カラムの名前変更、除外、並べ替えが可能です。新しいテーブルでは安全な型を選択し、既存テーブルではスキーマにフィールドを合わせます。"
+            },
+            {
+              "title": "一度のコミット、失敗時は完全にロールバック",
+              "description": "すべてのバッチを単一のアトミックなトランザクションで書き込むため、変換やデータベースのエラーで途中までのデータが残りません。"
+            }
+          ]
+        },
+        "erd": {
+          "label": "ERD",
+          "title": "ビジュアルスキーマエクスプローラー",
+          "description": "データベースの Schema を視覚的なリレーションシップグラフで探索できます。テーブル、主キー、外部キー、結合経路を確認し、テーブルを検索または選択して、JOIN を書く前につながりを把握できます。",
+          "imageAlt": "Pagila データベースのテーブル、主キー、外部キー、リレーションを表示する Dory ERD",
+          "features": [
+            {
+              "title": "キーとリレーションをひと目で把握",
+              "description": "各テーブルにキー列、データ型、リレーション数をまとめ、対応するフィールド同士を線で結びます。"
+            },
+            {
+              "title": "必要な結合経路にフォーカス",
+              "description": "テーブルを検索または選択すると、複雑な Schema の中から隣接するテーブルとリレーションを強調表示します。"
+            },
+            {
+              "title": "目的に合わせて整理し、書き出す",
+              "description": "キー列と全列の表示を切り替え、自動レイアウトや全画面表示を使い、PNG または SVG で書き出せます。"
+            }
+          ]
+        },
+        "dailyWorkflow": {
+          "label": "日常の SQL ワークフロー",
+          "title": "SQL だけではありません。理解し、可視化し、探索の全工程を保存します。",
+          "description": "未知のスキーマの確認から再利用できる分析まで、同じ Workspace で進められます。",
+          "docsLabel": "機能ドキュメントを見る",
+          "explorer": {
+            "label": "Explorer",
+            "title": "SQL を書く前に、まずデータベースを理解する",
+            "description": "実際のデータベースオブジェクトをたどり、テーブルの詳細を確認してから、クエリするデータの形を判断できます。",
+            "imageAlt": "ClickHouse テーブルの Overview、Schema ナビゲーション、メタデータに基づく要約を表示する Dory Explorer",
+            "features": [
+              {
+                "title": "実際のデータベースオブジェクトを移動",
+                "description": "現在の接続からデータベース、Schema、テーブル、View、Materialized View を直接参照できます。"
+              },
+              {
+                "title": "テーブルをひと目で理解",
+                "description": "実際のメタデータに基づく Summary と主要フィールドを確認し、クエリ方法を判断できます。"
+              },
+              {
+                "title": "Preview、Structure、Stats を切り替え",
+                "description": "Explorer を離れずにサンプル行、カラム型、ストレージ情報、テーブル規模を確認できます。"
+              }
+            ]
+          },
+          "charts": {
+            "label": "Charts",
+            "title": "結果からチャートまで、Workspace を離れずに",
+            "description": "確認したクエリ結果をそのまま可視化し、SQL、行データ、チャートを同じ場所に保ちます。",
+            "imageAlt": "クエリ結果から生成した月別の棒グラフ、チャート設定、ホバーした値を表示する Dory Charts",
+            "features": [
+              {
+                "title": "行データとチャートを切り替え",
+                "description": "同じクエリ結果を Table または Charts で表示し、別のツールで分析を作り直す必要がありません。"
+              },
+              {
+                "title": "ディメンションと指標を設定",
+                "description": "結果に合うチャート形式、X・Y フィールド、集計方法、グループを選択できます。"
+              },
+              {
+                "title": "根拠をクエリと一緒に保持",
+                "description": "チャートは生成元の SQL と Result Set に結び付き、確認や修正を続けられます。"
+              }
+            ]
+          },
+          "savedQueries": {
+            "label": "Saved Queries",
+            "title": "検証済みクエリを再利用できる資産に",
+            "description": "有用な SQL を整理して保存し、後からすぐに見つけて再実行し、改善を続けられます。",
+            "imageAlt": "整理された SQL、クエリ結果、AI Context を表示する Dory Saved Queries",
+            "features": [
+              {
+                "title": "有用な SQL を整理",
+                "description": "検証済みのクエリにわかりやすいタイトル、説明、フォルダーを設定して保存します。"
+              },
+              {
+                "title": "すばやく検索して開き直す",
+                "description": "保存済みコレクションを検索し、任意のクエリを完全な Workspace Tab として開けます。"
+              },
+              {
+                "title": "同じコンテキストから続ける",
+                "description": "分析を組み直さず、保存した SQL を編集、再実行、チャート化、AI への質問に利用できます。"
+              }
+            ]
+          },
+          "queryHistory": {
+            "label": "Query History",
+            "title": "すべての実行を記録し、いつでも続きから",
+            "description": "成功、失敗、キャンセルされたクエリと利用可能な結果を確認し、必要な実行から作業を再開できます。",
+            "imageAlt": "成功、キャンセル、失敗したクエリと永続化された結果を表示する Dory Query History",
+            "features": [
+              {
+                "title": "すべての実行を自動記録",
+                "description": "手動で保存しなくても、各実行の SQL、ステータス、時刻、所要時間が残ります。"
+              },
+              {
+                "title": "失敗時の情報を保持",
+                "description": "キャンセルや失敗したクエリにもエラー詳細が残り、原因の調査を続けられます。"
+              },
+              {
+                "title": "永続化された結果を開き直す",
+                "description": "利用可能な Result Set に戻り、フィルター、チャート、SQL の編集を続けられます。"
+              }
+            ]
+          }
+        },
+        "handoff": {
+          "title": "Agent の会話ログからやり直す必要はありません。",
+          "description": "完了した Agent Run は、SQL タブ、結果セット、知見、アクティビティとして開きます。SQL を編集し、分析を追加して、更新したワークスペースを Agent に戻せます。",
+          "features": [
+            "構造化された Findings と実行 Activity を確認",
+            "永続化されたすべての SQL タブと ResultSet を再び開く",
+            "Open Workspace で編集、再実行、分析の継続が可能"
+          ],
+          "listAlt": "完了したデータベース調査を表示する Dory Agent Runs 一覧",
+          "detailAlt": "Dory Agent Run の Summary と構造化された Activity",
+          "workspaceAlt": "Agent Run から開いた編集可能な Dory ワークスペース"
+        },
+        "control": {
+          "title": "コントロールを手放さずに AI を活用。",
+          "description": "Agent は Dory の確認可能なワークスペースと接続レイヤーを通じて作業します。",
+          "items": [
+            "Agent がアクセスできるデータベース接続を選択",
+            "データベース認証情報を Dory 内に保持",
+            "読み取り専用 SQL ワークフローを使用",
+            "続行前に生成された SQL を確認",
+            "Dory Desktop でローカル実行"
+          ]
+        }
+      },
+      "workflow": {
+        "label": "共有ワークフロー",
+        "title": "ひとつのワークスペース。途切れない作業。",
+        "description": "Dory は調査そのものを保存するため、人と Agent が交代しても作業が失われません。",
+        "steps": [
+          {
+            "title": "Agent が調査",
+            "description": "Agent が Dory 経由でスキーマを探索し、SQL を実行します。"
+          },
+          {
+            "title": "Dory が保存",
+            "description": "クエリ、結果セット、知見、アクティビティが永続的な成果物になります。"
+          },
+          {
+            "title": "人が確認・編集",
+            "description": "Run を本物の SQL ワークスペースとして開き、作成内容を変更します。"
+          },
+          {
+            "title": "Agent が継続",
+            "description": "更新したワークスペースを同じ Agent または別の Agent に戻します。"
+          }
+        ],
+        "statement": "人と Agent が交換するのは、スクリーンショットやコピーした SQL、チャット要約ではありません。同じ基盤ワークスペースで作業します。"
+      },
+      "agents": {
+        "label": "For Agents",
+        "hero": {
+          "title": "AI エージェントのために作られたデータワークスペース",
+          "description": "AI エージェントに、永続的なデータベースアクセス、構造化された成果物、そしてデータを考察する場所を提供します。",
+          "primaryCta": "Dory MCP をインストール",
+          "secondaryCta": "Agent Runs を見る",
+          "runBadge": "完了した Agent Run",
+          "imageAlt": "接続、スキーマ探索、SQL、ResultSet、知見を表示する Dory Agent Run の詳細画面",
+          "imageCaption": "実際の Dory Agent Run。SQL、結果、知見がひとつの確認可能な履歴として残ります。"
+        },
+        "context": {
+          "eyebrow": "ワークスペース文脈を持つ MCP",
+          "title": "接続だけでなく、文脈をエージェントへ。",
+          "description": "一般的な MCP は SQL を実行して行を返します。Dory は現在の作業、スキーマ、保存済みの知識、結果の参照を同じワークスペースに保ちます。",
+          "temporaryLabel": "一時的なデータベース MCP",
+          "temporaryResult": "行を返して文脈を失う",
+          "doryLabel": "Dory Workspace Context",
+          "items": [
+            { "title": "接続", "description": "現在のデータソースと安全な実行境界。" },
+            { "title": "スキーマメタデータ", "description": "テーブル、列、型、リレーション。" },
+            { "title": "現在の Agent Run", "description": "現在の目標、手順、SQL、知見。" },
+            { "title": "ワークスペースタブ", "description": "人が開いて編集できる分析単位。" },
+            { "title": "保存済みクエリ", "description": "チームが再利用できる検証済み SQL。" },
+            { "title": "ResultSet 参照", "description": "再利用可能な結果への永続的なリンク。" }
+          ]
+        },
+        "artifacts": {
+          "eyebrow": "第一級の出力",
+          "title": "ResultSet は第一級の AI 成果物です",
+          "description": "エージェントは答えを返すだけではありません。確認、再利用、可視化、エクスポートができる構造化されたデータ成果物を作成します。",
+          "transientLabel": "一般的な MCP",
+          "lostLabel": "失われる",
+          "files": [
+            { "title": "manifest.json", "description": "成果物の識別子、状態、保存情報。" },
+            { "title": "schema.arrow", "description": "列名と型の機械可読なスキーマ。" },
+            { "title": "preview.json", "description": "すばやい確認のための有界プレビュー。" },
+            { "title": "data/*.parquet", "description": "大きな結果を効率よく扱う列指向データ。" },
+            { "title": "metadata / lineage", "description": "生成元の SQL、接続、Run への追跡情報。" }
+          ],
+          "createdBy": "Agent が作成",
+          "exampleMeta": "上位 100 顧客 · 1,000 万件の注文を分析",
+          "actions": ["Dory で開く", "フィルター", "チャート", "エクスポート", "分析を継続"]
+        },
+        "runs": {
+          "eyebrow": "永続的な Run 履歴",
+          "title": "すべての Agent Run に、確認可能な履歴が残ります。",
+          "description": "Run は実行ステップ、失敗や中間の試行、生成 SQL、ResultSet 参照、最終的な知見をひとつの読みやすい記録にまとめます。",
+          "features": [
+            "スキーマ探索とツール呼び出しを追跡",
+            "失敗と中間の SQL 試行を確認",
+            "知見を生成元の結果までたどる",
+            "同じ Run からワークスペースを開く"
+          ],
+          "imageAlt": "状態、データソース、成果物を表示する Dory Agent Runs 一覧"
+        },
+        "handoff": {
+          "eyebrow": "人との引き継ぎ",
+          "title": "Agent の推論から、人との共同作業へ",
+          "description": "Agent と人が、同じ SQL、ResultSet、Run の文脈を開きます。人は推論を確認し、クエリを編集し、次の分析を続けられます。",
+          "steps": ["Agent の分析", "ワークスペースを開く", "人が確認", "SQL を編集", "フィルター / チャートを調整", "エクスポートまたは継続"],
+          "imageAlt": "Agent が生成した SQL と ResultSet を人が確認できる Dory ワークスペース"
+        },
+        "runtime": {
+          "eyebrow": "CLI とヘッドレス実行",
+          "title": "エージェントが動く場所なら、どこでも Dory を実行",
+          "description": "コーディングエージェントや独自の自動化に、Dory のワークスペースを stdio または HTTP MCP で接続します。",
+          "agents": ["Codex", "Claude Code", "Cursor", "Custom Agent"],
+          "transports": ["stdio MCP", "HTTP MCP"],
+          "modes": [
+            { "title": "standalone", "description": "エージェントのそばで完全にヘッドレスで実行。" },
+            { "title": "desktop", "description": "Dory Desktop の接続とワークスペースを再利用。" },
+            { "title": "self-hosted", "description": "チーム管理の Dory 環境に接続。" }
+          ]
+        },
+        "capabilities": {
+          "eyebrow": "ワークフロー全体",
+          "title": "AI データワークフローのために設計",
+          "description": "データベースの探索から、確認可能な成果物と人への引き継ぎまで。",
+          "taskLabel": "タスク",
+          "detailLabel": "Dory の役割",
+          "supportLabel": "対応",
+          "supportedLabel": "対応済み",
+          "items": [
+            { "task": "未知のデータベースを探索", "description": "接続、スキーマ、サンプルデータを段階的に調査。" },
+            { "task": "スキーマを理解", "description": "テーブル、列、型、リレーションを現在の文脈に保持。" },
+            { "task": "SQL を生成", "description": "実際のスキーマに基づき、確認可能な SQL を作成。" },
+            { "task": "分析を実行", "description": "読み取り専用の有界実行で結果とエラーを追跡。" },
+            { "task": "結果を保存", "description": "出力を永続的な ResultSet 成果物として保存。" },
+            { "task": "知見を可視化", "description": "同じ結果からフィルターやチャートを継続。" },
+            { "task": "人に引き継ぐ", "description": "SQL、結果、Run の文脈をワークスペースで開く。" },
+            { "task": "成果物をエクスポート", "description": "再利用可能な出力を下流のツールやチームへ渡す。" }
+          ]
+        },
+        "privacy": {
+          "eyebrow": "プライバシーと制御",
+          "title": "データはあなたの管理下に",
+          "description": "エージェントのデータアクセス、モデルプロバイダー、実行環境を、明確な境界の中で選択できます。",
+          "items": [
+            { "title": "読み取り専用 SQL の強制", "description": "Agent の SQL は読み取り専用として検証され、実行は有界です。データベース側でも読み取り専用アカウントを推奨します。" },
+            { "title": "ローカルまたはヘッドレス", "description": "Dory Desktop の近く、スタンドアロン CLI、または自分で管理する環境で実行できます。" },
+            { "title": "AI プロバイダーを選択", "description": "自分の AI プロバイダーとモデルを使い、組織の要件に合わせられます。" },
+            { "title": "独立した制御境界", "description": "データベース権限、Dory の実行、AI プロバイダーの監査を別々のレイヤーとして管理できます。" }
+          ],
+          "providerNote": "第三者の AI プロバイダーを有効にした場合、そのプロバイダーのデータ処理、保持、トレーニングに関するポリシーが適用されます。"
+        },
+        "cta": {
+          "eyebrow": "最初のワークフロー",
+          "title": "最初のデータエージェントを作る",
+          "description": "Dory MCP を接続し、エージェントにデータベース探索、分析、確認可能な作業の保存を任せましょう。",
+          "primary": "始める",
+          "secondary": "MCP ドキュメントを見る"
+        }
+      },
+      "workspace": {
+        "label": "共有ワークスペース",
+        "title": "人間とエージェントのための一つのワークスペース",
+        "description": "Dory は UI と MCP クライアントに同じデータベース操作を提供するため、エージェントの作業は人間が SQL を確認し、継続できる場所に残ります。",
+        "columns": [
+          {
+            "title": "人間",
+            "description": "SQL を書き、スキーマを閲覧し、結果テーブルを確認し、チャートを作り、有用なクエリを保存して日々の分析を整理します。"
+          },
+          {
+            "title": "エージェント",
+            "description": "MCP 経由で接続を一覧し、スキーマを探索し、読み取り専用 SQL を実行し、分析タブを作成してコンテキストを集めます。"
+          },
+          {
+            "title": "共有ワークスペース",
+            "description": "タブ、結果、チャート、保存済みクエリ、実行コンテキストを確認、編集、再利用できます。"
+          }
+        ]
+      },
+      "mcp": {
+        "label": "Desktop MCP",
+        "title": "Codex、Claude Code、その他の MCP クライアントから Dory を使う",
+        "description": "Dory はデスクトップ SQL クライアントをエージェント向けのデータベース実行レイヤーにします。通常のユーザーに API トークン管理を求めません。",
+        "codeLabel": "ローカル MCP エンドポイント",
+        "imageAlt": "Dory の MCP 設定とエージェントアクセス",
+        "steps": [
+          "エージェントは安全にスキーマを探索し、読み取り専用 SQL を実行できます。",
+          "結果は編集可能なワークスペースタブとして Dory に書き戻せます。",
+          "Desktop MCP の許可は Dory が管理し、手動のトークンコピーは不要です。"
+        ]
+      },
+      "classic": {
+        "label": "日常の SQL クライアント",
+        "title": "高速で使い慣れた SQL クライアントでもあります",
+        "description": "Dory は人間のための基本機能を保ちます。実際のエディター、スキーマエクスプローラー、結果グリッド、チャート、保存済みクエリ、クエリ履歴です。",
+        "imageAlt": "Dory の SQL エディターとスキーマエクスプローラー",
+        "resultsAlt": "Dory の結果テーブル",
+        "chartsAlt": "Dory の AI テーブル概要とチャートコンテキスト",
+        "features": [
+          {
+            "title": "SQL エディター",
+            "description": "スキーマコンテキストと実行履歴を備えたマルチタブ編集。"
+          },
+          {
+            "title": "スキーマエクスプローラー",
+            "description": "ワークスペースを離れずに、テーブル、列、型、データベースオブジェクトを閲覧できます。"
+          },
+          {
+            "title": "結果テーブル",
+            "description": "実際の行を確認し、素早くフィルターし、結果セットを生成元の SQL に紐づけたままにします。"
+          },
+          {
+            "title": "フィルターと検索",
+            "description": "結果を理解するためだけにエクスポートする必要はありません。"
+          },
+          {
+            "title": "チャート",
+            "description": "クエリ出力を SQL ワークスペース内で直接ビジュアルな証拠に変換します。"
+          },
+          {
+            "title": "保存済み作業",
+            "description": "有用なクエリを保存し、人間とエージェントのワークフローをまたいでコンテキストを保ちます。"
+          }
+        ]
+      },
+      "database": {
+        "label": "データベース対応",
+        "title": "すでに使っているデータスタックに接続",
+        "description": "Dory はマルチデータベース SQL クライアントです。ワークスペースが汎用 SQL 実行以上の価値を出せる領域では、より深い統合を提供します。",
+        "clickhouseNote": "ネイティブ運用画面",
+        "groups": [
+          {
+            "label": "深く対応",
+            "items": ["ClickHouse"]
+          },
+          {
+            "label": "対応済み",
+            "items": [
+              "PostgreSQL",
+              "MySQL",
+              "MariaDB",
+              "SQLite",
+              "DuckDB",
+              "SQL Server",
+              "Oracle",
+              "Neon"
+            ]
+          },
+          {
+            "label": "予定",
+            "items": ["Snowflake"]
+          }
+        ]
+      },
+      "faq": {
+        "label": "FAQ",
+        "title": "エージェントと人間がどちらも尋ねること",
+        "items": {
+          "plainMcp": {
+            "question": "Dory は通常のデータベース MCP サーバーと何が違いますか？",
+            "answer": "通常の MCP サーバーはクエリ結果をチャットに返せます。Dory はタブ、結果セット、チャート、保存済みクエリ、実行コンテキストを編集可能な SQL ワークスペースに残します。"
+          },
+          "dailyClient": {
+            "question": "Dory を通常の SQL クライアントとして使えますか？",
+            "answer": "はい。Dory にはエディター、スキーマエクスプローラー、結果テーブル、フィルター、チャート、保存済みクエリ、履歴など、日常の SQL クライアント機能があります。"
+          },
+          "desktopMcp": {
+            "question": "どのエージェントクライアントで Dory を使えますか？",
+            "answer": "Desktop MCP エンドポイントは、Codex CLI や Claude Code などの MCP 対応クライアントで使えます。"
+          },
+          "dataSafety": {
+            "question": "エージェントアクセスはデータへの書き込み権限を意味しますか？",
+            "answer": "ホームページの流れでは、安全なスキーマ探索と読み取り専用 SQL 実行を強調しています。人間は生成されたタブを確認してから作業を続けられます。"
+          }
+        }
+      },
+      "cta": {
+        "label": "本物のワークスペースから始める",
+        "title": "人間が信頼できる SQL ワークスペースをエージェントに",
+        "description": "Dory をダウンロードするか、ライブデモを試すか、GitHub でオープンソースプロジェクトを確認してください。"
+      }
+    },
     "heroCards": {
       "aiChat": {
         "title": "AI副操縦士",
@@ -34,13 +635,14 @@
     },
     "aiNative": {
       "badge": "AI ネイティブのワークフロー",
-      "heading": "<ask>質問してください。</ask><act>行動してください。</act><stay>接地してください。</stay>",
-      "description": "コンテキストの切り替えはありません。幻覚フィールドはありません。正確なSQLと実際の結果だけです。",
+      "heading": "<ask>質問する。</ask> <act>行動する。</act> <stay>常に根拠に基づく。</stay>",
+      "description": "データベース、ワークフロー、結果を理解する AI。",
       "tabs": {
         "ask": {
-          "label": "聞く",
-          "title": "何でも聞いてください。作られたコラムはありません。",
-          "description": "スキーマ対応のオートコンプリートとSQLの生成により、AI は正直に保たれます。すべての提案は実際のテーブル、実際のフィールド、実際の結合に基づいています。",
+          "label": "質問",
+          "title": "データベースのコンテキストを踏まえて質問。",
+          "description": "Dory はスキーマ、SQL、結果セットを理解します。実際のデータベース知識に基づいてクエリを生成し、データを探索できます。",
+          "imageAlt": "自然言語の依頼を SQL とチャートに変換する Dory Ask AI",
           "pills": {
             "pill1": "スキーマ対応",
             "pill2": "作成されたフィールドはありません",
@@ -49,8 +651,9 @@
         },
         "actions": {
           "label": "アクション",
-          "title": "チャットだけでなく、行動を起こしましょう。",
-          "description": "変換を実行し、クエリを保存して共有し、ワークフローから直接一般的な分析タスクをトリガーします。コピー＆ペーストやタブの移動は必要ありません。",
+          "title": "答えを、そのままアクションへ。",
+          "description": "SQL の修正、クエリの最適化、チャートの作成、その先の分析まで、ワークスペース内で直接進められます。",
+          "imageAlt": "SQL の修正、最適化、書き換え、集計を行う Dory AI Actions",
           "pills": {
             "pill1": "タブホッピングなし",
             "pill2": "保存して共有する",
@@ -58,9 +661,10 @@
           }
         },
         "context": {
-          "label": "コンテクスト",
-          "title": "ユーザーを制御し続けるコンテキスト。",
-          "description": "Dory は、テーブル、リレーションシップ、最近のクエリなど、作業中の内容を追跡するため、Ask、Action、Context 全体で結果の一貫性が保たれます。",
+          "label": "コンテキスト",
+          "title": "作業のコンテキストを引き継ぐ。",
+          "description": "現在の SQL、選択中のデータ、リレーション、最近のクエリを引き継ぎ、AI が作業内容を正しく捉え続けます。",
+          "imageAlt": "現在のエディター SQL と選択範囲を表示する Dory AI Context",
           "pills": {
             "pill1": "テーブルとリレーションシップ",
             "pill2": "一貫した結果",

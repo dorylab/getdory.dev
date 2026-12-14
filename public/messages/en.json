@@ -258,6 +258,685 @@
     "downloadForWindows": "Download Windows version",
     "allPlatform": "All Platform",
     "viewOnGitHub": "View on GitHub",
+    "handoffHome": {
+      "trustHeading": "Trusted by people who trust",
+      "category": "A SQL client for humans and agents",
+      "title": "Your agent runs the query. You take it from there.",
+      "lead": "Let your agent build a report in Work. Open the SQL behind a chart, edit the query, and create a new report version with the results.",
+      "download": "Download Dory",
+      "connect": "Connect my agent",
+      "demo": "Try Dory online",
+      "question": "June refunds and net revenue",
+      "inspect": "Work",
+      "sql": "Open SQL",
+      "rerun": "Edit and regenerate report",
+      "inspectNote": "Open the June refunds and net revenue report in Work to see the weekly trend.",
+      "sqlNote": "Change the SQL grouping from week to day and rerun the query. The result grows from 4 weekly rows to 28 daily rows.",
+      "rerunNote": "Change the SQL in the agent’s weekly report to group orders by day, then regenerate the report to see refunds and net revenue for each day.",
+      "human": "Your everyday SQL workspace.",
+      "workspaceAlt": "SQL editor with several query tabs, the database tables on the left, and results below the active query.",
+      "humanLink": "Explore the SQL client",
+      "clientFeatures": {
+        "ai": {
+          "title": "An AI-powered SQL client",
+          "detail": "Describe what you want to find. Ask AI to draft SQL, explain a query, or fix an error."
+        },
+        "completion": {
+          "title": "A context-aware SQL editor",
+          "detail": "Get table and column suggestions that match the cursor position, SQL dialect, and aliases in your query."
+        },
+        "largeResults": {
+          "title": "Explore millions of rows",
+          "detail": "Scroll, search, and sort a million-row result set without running the query again."
+        },
+        "results": {
+          "title": "Filter and chart your results",
+          "detail": "Filter the rows you want to inspect, then switch to a chart to compare values or spot trends."
+        }
+      },
+      "knowledge": {
+        "title": "Team knowledge base",
+        "description": "Bring metric definitions exported from Notion, reviews from Google Drive, and a data dictionary from GitHub into one knowledge base. Link your data sources and save verified SQL so your agent can use the team’s definitions in Work.",
+        "imageAlt": "Dory’s commerce knowledge base with GitHub, Google Drive, and Notion export folders open beside the net revenue definition and SQL."
+      },
+      "agent": "Bring the agent you already use.",
+      "agentText": "Connect through MCP to explore schemas and run read-only SQL. Open Agent Runs in Dory to review the queries, results, and execution history.",
+      "guide": "Set up MCP",
+      "stack": "Connect your database.",
+      "clickhouse": "Explore ClickHouse features",
+      "selfhost": "Self-host Dory Web",
+      "start": "Get started with Dory",
+      "q1": "Can I write my own SQL?",
+      "a1": "Yes. Open a connection, create a SQL tab, and run your query directly in Dory.",
+      "q2": "What can my agent do?",
+      "a2": "It can inspect schemas and run read-only queries against your database. Its Dory permissions determine which workspace resources it can create or change.",
+      "q3": "Should I download Desktop or self-host Web?",
+      "a3": "Choose Desktop for a workspace on your computer. Deploy Dory Web when your team needs a shared instance on your infrastructure."
+    },
+    "agentHome": {
+      "hero": {
+        "kicker": "AI-native SQL client",
+        "title": "Agent-era SQL Workspace",
+        "description": "Dory gives humans and AI agents the same database workspace: connect data sources, explore schemas, run SQL, and preserve query results, charts, and context as inspectable, editable work that can be continued.",
+        "agentCta": "Use with Codex / Claude Code",
+        "imageAlt": "Dory AI-native SQL workspace",
+        "trailLabel": "Agent workspace trail",
+        "trail": [
+          "Schema inspected",
+          "Read-only SQL executed",
+          "Result set saved as a tab",
+          "Human can edit, chart, and rerun"
+        ]
+      },
+      "proof": {
+        "label": "Why Dory",
+        "title": "AI can write SQL. But where does the work go?",
+        "description": "Raw agent output is not enough for real data work. Teams need exact SQL, real result sets, charts, exports, and a workspace history humans can trust.",
+        "items": [
+          {
+            "title": "Not hidden in chat",
+            "description": "Agent-generated SQL and results become real workspace tabs, not one-off terminal text."
+          },
+          {
+            "title": "Real SQL surfaces",
+            "description": "Open the query, inspect rows, change the SQL, add filters, chart the output, and run it again."
+          },
+          {
+            "title": "Context that survives",
+            "description": "Connections, schema context, saved queries, and execution history stay attached to the work."
+          }
+        ]
+      },
+      "humans": {
+        "label": "SQL Client",
+        "title": "AI-enhanced SQL client",
+        "description": "Browse databases, write SQL, manage query results, and use AI to explore data, optimize queries, and complete analyses.",
+        "cta": {
+          "label": "Ready for the next query?",
+          "title": "Start your next query with Dory.",
+          "description": "Download Dory to work with your real database, or explore the open-source project on GitHub.",
+          "download": "Download Dory",
+          "github": "View on GitHub"
+        },
+        "metaTitle": "Dory SQL Client — AI-assisted database workspace",
+        "metaDescription": "Browse databases, write and save SQL, reopen query history, inspect complete result sets, create charts, export data, and continue agent work in Dory.",
+        "workspace": {
+          "completionTitle": "A context-aware SQL editor",
+          "completionDescription": "Dory combines Monaco Editor with an ANTLR4-powered parser, live connection metadata, and dialect-aware language support. Suggestions adapt to the statement you are writing instead of coming from a static keyword list.",
+          "completionFeatures": [
+            {
+              "title": "Syntax-aware suggestions",
+              "description": "At the current caret position, the parser narrows keywords, tables, databases, schemas, or columns to what fits the statement."
+            },
+            {
+              "title": "Live schema context",
+              "description": "Complete real tables and columns from the active connection, including alias-qualified fields such as h.title."
+            },
+            {
+              "title": "Dialect-aware editing",
+              "description": "Parser, Monaco language, and formatter settings follow the connection—from PostgreSQL and MySQL to ClickHouse, SQLite, DuckDB, and more."
+            }
+          ],
+          "completionImageAlt": "Dory SQL editor on the ClickHouse Play data source suggesting matching Hacker News tables after FROM hack",
+          "capabilitiesTitle": "One workspace for the entire data exploration process",
+          "capabilitiesDescription": "From SQL queries to result analysis, all your work stays in the same Workspace.",
+          "capabilities": [
+            {
+              "title": "Multi-tab queries for complex exploration",
+              "description": "Keep multiple SQL queries and Result Sets open at once, without switching between windows.",
+              "highlights": ["Multi Tab", "Multi Result", "Independent context per Tab"]
+            },
+            {
+              "title": "Persist query results and continue anytime",
+              "description": "Close the window or reopen Query History—the previous results are still available for analysis.",
+              "highlights": ["Artifact", "Parquet"]
+            },
+            {
+              "title": "Keep working from the result",
+              "description": "Filter, sort, chart, or export a query result without rewriting the SQL.",
+              "highlights": ["Data Browser", "Charts", "CSV Export"]
+            }
+          ],
+          "workspaceImageAlt": "A Dory workspace with SQL queries, multiple tabs, and query results ready for further analysis",
+          "connectionLabel": "Ready for the connections you already use",
+          "connectionItems": [
+            "PostgreSQL, MySQL, ClickHouse, SQLite, DuckDB, and more",
+            "SSL",
+            "SSH Tunnel",
+            "Local SQLite and DuckDB files",
+            "Cloud databases"
+          ],
+          "savedQueriesAlt": "Saved Queries in Dory using the Play data source",
+          "historyAlt": "Dory Query History showing successful Play queries and restorable results"
+        },
+        "results": {
+          "label": "Result Set Engine",
+          "title": "Millions of rows, still smooth to explore",
+          "description": "After querying millions of rows, you can still filter, sort, search, and analyze quickly. Dory uses DuckDB and Parquet to build a high-performance results layer, making large Result Sets feel as fluid to browse as local data.",
+          "imageAlt": "A persistent large Result Set in Dory with fast browsing, filtering, and row actions",
+          "features": [
+            {
+              "title": "Browse large result sets",
+              "description": "Load millions of query-result rows with smooth scrolling and fast navigation, without waiting for the full dataset to render."
+            },
+            {
+              "title": "Filter, search, and sort the full result",
+              "description": "Work directly on the result set to filter, search, sort, and continue analyzing without rerunning SQL."
+            },
+            {
+              "title": "Persistent results, ready to resume",
+              "description": "Query results are saved automatically, so you can close the tab or reopen history and continue analyzing."
+            }
+          ]
+        },
+        "editData": {
+          "label": "Data Editor",
+          "title": "Edit data directly, with every change under control",
+          "description": "Edit cells directly in the table, and Dory gathers every change in one place. Before applying anything, review the old and new values, inspect the SQL, or undo individual changes.",
+          "imageAlt": "Dory Data Editor showing in-table editing, row identity, and Pending Changes ready to review or undo",
+          "features": [
+            {
+              "title": "Edit directly in the table",
+              "description": "Select a cell and update it in place. Dory uses the row identity to target the correct record, without requiring you to write UPDATE statements."
+            },
+            {
+              "title": "Review changes before applying them",
+              "description": "Pending Changes brings every edit together so you can compare the original and updated values before they reach the database."
+            },
+            {
+              "title": "Visual and SQL views",
+              "description": "Review changes visually or switch to SQL to inspect the exact statements, with the option to undo each edit individually."
+            }
+          ]
+        },
+        "importData": {
+          "label": "Data Import",
+          "title": "Data Import",
+          "description": "Import CSV or TSV data into your database. Preview the file, choose the target table, and confirm the column mapping before anything is written; conversion or write errors roll back the entire import.",
+          "imageAlt": "Dory Data Import showing CSV column order, source fields, target fields, and target type mapping",
+          "features": [
+            {
+              "title": "Preview before choosing how to import",
+              "description": "Review data samples, detected column types, and null rates, then confirm the delimiter, header row, and encoding."
+            },
+            {
+              "title": "Map every source column to its destination",
+              "description": "Rename, ignore, and reorder columns; choose safe types for a new table or align fields with an existing schema."
+            },
+            {
+              "title": "One commit, complete rollback on failure",
+              "description": "All batches are written in a single atomic transaction, so conversion or database errors never leave a partial import."
+            }
+          ]
+        },
+        "erd": {
+          "label": "ERD",
+          "title": "Visual Schema Explorer",
+          "description": "Explore your database schema as a visual relationship graph. See tables, primary keys, foreign keys, and join paths, then search for or focus on a table to understand how it connects before writing a JOIN.",
+          "imageAlt": "Dory ERD showing tables, primary keys, foreign keys, and relationships in the Pagila database",
+          "features": [
+            {
+              "title": "See keys and relationships at a glance",
+              "description": "Each table shows its key columns, data types, and relationship count, with links connected to the exact fields."
+            },
+            {
+              "title": "Focus on the join path that matters",
+              "description": "Search for or select a table to highlight its neighboring tables and relationships within a complex schema."
+            },
+            {
+              "title": "Shape and export the graph for the task",
+              "description": "Switch between key columns and all columns, use automatic layout and fullscreen view, then export the result as PNG or SVG."
+            }
+          ]
+        },
+        "dailyWorkflow": {
+          "label": "Daily SQL workflow",
+          "title": "More than writing SQL. Understand, visualize, and preserve the entire exploration.",
+          "description": "Move from an unfamiliar schema to reusable analysis without leaving the same workspace.",
+          "docsLabel": "Explore the documentation",
+          "explorer": {
+            "label": "Explorer",
+            "title": "Understand the database before you write SQL",
+            "description": "Navigate real database objects, inspect table details, and confirm the shape of the data before committing to a query.",
+            "imageAlt": "Dory Explorer showing a ClickHouse table overview, schema navigation, and metadata-backed summary",
+            "features": [
+              {
+                "title": "Navigate real database objects",
+                "description": "Browse databases, schemas, tables, views, and materialized views directly from the active connection."
+              },
+              {
+                "title": "Understand a table at a glance",
+                "description": "Review a metadata-backed summary and key fields before deciding how to query the table."
+              },
+              {
+                "title": "Move between preview, structure, and stats",
+                "description": "Check sample rows, column types, storage details, and table scale without leaving Explorer."
+              }
+            ]
+          },
+          "charts": {
+            "label": "Charts",
+            "title": "Move from results to charts without leaving the workspace",
+            "description": "Turn the result you just verified into a visual, while keeping the SQL, rows, and chart together.",
+            "imageAlt": "Dory Charts showing a monthly bar chart generated from query results, its chart configuration, and a hovered value",
+            "features": [
+              {
+                "title": "Switch from rows to a visual",
+                "description": "Use the same query result in Table or Charts view instead of rebuilding the analysis elsewhere."
+              },
+              {
+                "title": "Map dimensions and metrics",
+                "description": "Choose the chart type, X and Y fields, aggregation, and grouping that fit the result."
+              },
+              {
+                "title": "Keep the evidence with the query",
+                "description": "The chart stays attached to the SQL and Result Set that produced it, ready for review and iteration."
+              }
+            ]
+          },
+          "savedQueries": {
+            "label": "Saved Queries",
+            "title": "Turn verified queries into reusable assets",
+            "description": "Give useful SQL a durable home so you can find it, rerun it, and continue refining it later.",
+            "imageAlt": "Dory Saved Queries showing organized SQL alongside its result and AI context",
+            "features": [
+              {
+                "title": "Organize useful SQL",
+                "description": "Save a query with a clear title, description, and folder once it has been verified."
+              },
+              {
+                "title": "Find and reopen it quickly",
+                "description": "Search the saved collection and open any query back into a full workspace tab."
+              },
+              {
+                "title": "Continue from the same context",
+                "description": "Edit, rerun, chart, or ask AI about the saved SQL without reconstructing the analysis."
+              }
+            ]
+          },
+          "queryHistory": {
+            "label": "Query History",
+            "title": "Every execution is recorded, ready when you return",
+            "description": "Review what ran, what failed, and which results are still available—then continue from the exact attempt you need.",
+            "imageAlt": "Dory Query History showing successful, canceled, and failed queries with persisted results",
+            "features": [
+              {
+                "title": "Capture every execution",
+                "description": "Keep the SQL, status, timestamp, and duration of each run without saving it manually."
+              },
+              {
+                "title": "Keep failures visible",
+                "description": "Canceled and failed attempts retain their error details, making investigation easier."
+              },
+              {
+                "title": "Reopen persisted results",
+                "description": "Return to any available Result Set and continue filtering, charting, or editing the SQL."
+              }
+            ]
+          }
+        },
+        "handoff": {
+          "title": "Never start over from an agent transcript.",
+          "description": "Completed Agent Runs open as SQL tabs, result sets, findings, and activity. Edit the SQL, add analysis, and hand the updated workspace back to an agent.",
+          "features": [
+            "Review structured findings and execution activity",
+            "Reopen every persisted SQL tab and ResultSet",
+            "Use Open Workspace to edit, rerun, and extend the work"
+          ],
+          "listAlt": "Dory Agent Runs list with completed database investigations",
+          "detailAlt": "Dory Agent Run summary and structured activity",
+          "workspaceAlt": "Editable Dory workspace opened from an Agent Run"
+        },
+        "control": {
+          "title": "AI assistance without giving up control.",
+          "description": "Agents work through Dory's inspectable workspace and connection layer.",
+          "items": [
+            "Choose which database connections agents can access",
+            "Keep database credentials inside Dory",
+            "Use read-only SQL workflows",
+            "Inspect generated SQL before continuing",
+            "Run locally with Dory Desktop"
+          ]
+        }
+      },
+      "workflow": {
+        "label": "Shared workflow",
+        "title": "One workspace. Continuous work.",
+        "description": "Dory preserves the investigation itself, so people and agents can take turns without losing the work between them.",
+        "steps": [
+          {
+            "title": "Agent investigates",
+            "description": "The agent explores schemas and runs SQL through Dory."
+          },
+          {
+            "title": "Dory preserves",
+            "description": "Queries, result sets, findings, and activity become durable artifacts."
+          },
+          {
+            "title": "Human edits",
+            "description": "Open the run as a real SQL workspace and change anything it created."
+          },
+          {
+            "title": "Agent continues",
+            "description": "Return the updated workspace to the same agent or a different one."
+          }
+        ],
+        "statement": "Humans and agents do not exchange screenshots, copied SQL, or chat summaries. They work on the same underlying workspace."
+      },
+      "agents": {
+        "label": "For Agents",
+        "hero": {
+          "title": "The data workspace built for AI agents",
+          "description": "Give AI agents persistent database access, structured artifacts, and a place to reason about data.",
+          "primaryCta": "Install Dory MCP",
+          "secondaryCta": "See Agent Runs",
+          "runBadge": "Completed Agent Run",
+          "imageAlt": "Dory Agent Run detail with findings, execution steps, result sets, and an Open Workspace action",
+          "imageCaption": "A completed Agent Run keeps its findings, SQL, and workspace together."
+        },
+        "context": {
+          "eyebrow": "MCP with workspace context",
+          "title": "Give agents context, not just connections.",
+          "description": "A database connection is only the beginning. Dory gives every task an active work context that keeps schema, SQL, results, and reusable workspace state together.",
+          "temporaryLabel": "Temporary database MCP",
+          "temporaryResult": "Rows return to chat. Context ends here.",
+          "doryLabel": "Dory agent workflow",
+          "items": [
+            {
+              "title": "Connections",
+              "description": "Visible data sources and permissions"
+            },
+            {
+              "title": "Schema metadata",
+              "description": "Tables, columns, types, and relationships"
+            },
+            {
+              "title": "Current Agent Run",
+              "description": "One durable context for the task"
+            },
+            {
+              "title": "Workspace tabs",
+              "description": "Inspectable SQL created during the run"
+            },
+            {
+              "title": "Saved queries",
+              "description": "Reusable analysis already in Dory"
+            },
+            {
+              "title": "ResultSet references",
+              "description": "Structured outputs with lineage"
+            }
+          ]
+        },
+        "artifacts": {
+          "eyebrow": "First-class outputs",
+          "title": "Result Sets are first-class AI artifacts",
+          "description": "Agents do not just return answers. Every useful query can create a durable ResultSet that stays attached to its SQL, execution context, and workspace.",
+          "transientLabel": "The usual MCP response",
+          "lostLabel": "Lost after the chat",
+          "files": [
+            {
+              "title": "manifest.json",
+              "description": "Status, source, row counts, and file map"
+            },
+            {
+              "title": "schema.arrow",
+              "description": "Typed column schema"
+            },
+            {
+              "title": "preview.json",
+              "description": "A fast, bounded result preview"
+            },
+            {
+              "title": "data/*.parquet",
+              "description": "Columnar full-data parts when available"
+            },
+            {
+              "title": "metadata / lineage",
+              "description": "SQL, actor, connection, and parent results"
+            }
+          ],
+          "createdBy": "Created by Agent",
+          "exampleMeta": "Top 100 customers · analyzed 10M orders",
+          "actions": ["Open in Dory", "Filter", "Chart", "Export", "Continue analysis", "Inspect metadata"]
+        },
+        "runs": {
+          "eyebrow": "Persistent run history",
+          "title": "Every agent run leaves an inspectable trail.",
+          "description": "Queries, result references, findings, execution steps, and failures stay together as a readable run—not buried in an agent transcript.",
+          "features": [
+            "Review every query, failure, and intermediate attempt",
+            "Open generated findings and ResultSet references",
+            "See the connection, status, duration, and generated tabs",
+            "Resume the task from the same durable work context"
+          ],
+          "imageAlt": "Dory Agent Runs list with run status, data source, findings preview, and Open Workspace action"
+        },
+        "handoff": {
+          "eyebrow": "Human handoff",
+          "title": "From Agent reasoning to human collaboration",
+          "description": "Agents work faster when people can inspect the same context. Open the generated workspace to verify the SQL, adjust the analysis, and deliver the result.",
+          "steps": ["Agent analysis", "Open workspace", "Human review", "Edit SQL", "Filter or chart", "Export or continue"],
+          "imageAlt": "Dory Agent Run opened as an editable SQL workspace with generated tabs and handoff controls"
+        },
+        "runtime": {
+          "eyebrow": "CLI and headless runtime",
+          "title": "Run Dory anywhere your agents run",
+          "description": "Use the same Dory workflow from a local coding agent, a long-running HTTP service, CI, or a shared self-hosted environment.",
+          "agents": ["Codex", "Claude Code", "Cursor", "Custom Agent"],
+          "transports": ["stdio MCP", "HTTP MCP"],
+          "modes": [
+            {
+              "title": "standalone",
+              "description": "Independent state under ~/.dory for headless servers, CI, and automation."
+            },
+            {
+              "title": "desktop",
+              "description": "Reuse Dory Desktop connections and workspace state through the local runtime."
+            },
+            {
+              "title": "self-hosted",
+              "description": "Share the application database and encrypted connection state with Dory Web."
+            }
+          ]
+        },
+        "capabilities": {
+          "eyebrow": "Built for AI data workflows",
+          "title": "One layer from discovery to delivery",
+          "description": "Dory covers the full path between an agent question and a result a person can trust, edit, and share.",
+          "taskLabel": "Task",
+          "detailLabel": "How Dory handles it",
+          "supportLabel": "Support",
+          "supportedLabel": "Supported",
+          "items": [
+            {
+              "task": "Explore an unknown database",
+              "description": "List visible connections and search real schema before writing SQL."
+            },
+            {
+              "task": "Understand schema",
+              "description": "Inspect tables, columns, types, keys, profiles, and DDL."
+            },
+            {
+              "task": "Generate SQL",
+              "description": "Build SQL from verified schema inside a named Agent Run."
+            },
+            {
+              "task": "Execute analysis",
+              "description": "Run bounded, read-only SQL with an auditable execution trail."
+            },
+            {
+              "task": "Save results",
+              "description": "Persist previews, metadata, and Parquet-backed ResultSets."
+            },
+            {
+              "task": "Visualize findings",
+              "description": "Open preserved results in Dory to filter, profile, and chart."
+            },
+            {
+              "task": "Continue with humans",
+              "description": "Open the same generated SQL and results in a real workspace."
+            },
+            {
+              "task": "Export artifacts",
+              "description": "Deliver reusable result data as CSV or Parquet."
+            }
+          ]
+        },
+        "privacy": {
+          "eyebrow": "Privacy and control",
+          "title": "Your data stays under your control",
+          "description": "Choose where Dory runs, which credentials an agent can use, and which AI provider—if any—receives context.",
+          "items": [
+            {
+              "title": "Read-only SQL enforcement",
+              "description": "Agent SQL is validated as read-only. Use read-only database credentials as the final production boundary."
+            },
+            {
+              "title": "Local or self-hosted",
+              "description": "Run beside your agent, through Desktop, in a headless container, or on your own Dory Web deployment."
+            },
+            {
+              "title": "Bring your own model",
+              "description": "Choose an organization AI provider, model, endpoint, or a self-hosted compatible service."
+            },
+            {
+              "title": "Scoped access and audit",
+              "description": "Separate read, write, and AI scopes, then retain the Agent Run and SQL execution trail."
+            }
+          ],
+          "providerNote": "When you enable a third-party AI provider, prompts, schema context, SQL, results, or related metadata may be processed under that provider’s terms and privacy policy."
+        },
+        "cta": {
+          "eyebrow": "Start with a real workflow",
+          "title": "Build your first data agent",
+          "description": "Connect one database, inspect its schema, run a read-only analysis, and open the finished work in Dory.",
+          "primary": "Get Started",
+          "secondary": "View MCP Docs"
+        }
+      },
+      "workspace": {
+        "label": "Shared workspace",
+        "title": "One workspace for humans and agents",
+        "description": "Dory exposes the same underlying database actions to the UI and to MCP clients, so agent work lands where humans already review and continue SQL.",
+        "columns": [
+          {
+            "title": "Humans",
+            "description": "Write SQL, browse schemas, inspect result tables, create charts, save useful queries, and keep daily analysis organized."
+          },
+          {
+            "title": "Agents",
+            "description": "List connections, explore schemas, run read-only SQL, create analysis tabs, and gather context through MCP."
+          },
+          {
+            "title": "Shared workspace",
+            "description": "Tabs, results, charts, saved queries, and execution context stay inspectable, editable, and reusable."
+          }
+        ]
+      },
+      "mcp": {
+        "label": "Desktop MCP",
+        "title": "Use Dory from Codex, Claude Code, and other MCP clients",
+        "description": "Dory turns your desktop SQL client into a database execution layer for agents without making normal users manage API tokens.",
+        "codeLabel": "Local MCP endpoint",
+        "imageAlt": "Dory MCP settings and agent access",
+        "steps": [
+          "Agents can safely explore schemas and run read-only SQL.",
+          "Results can be written back into Dory as editable workspace tabs.",
+          "Desktop MCP grants are managed by Dory instead of manual token copy/paste."
+        ]
+      },
+      "classic": {
+        "label": "Daily SQL client",
+        "title": "Still a fast, familiar SQL client",
+        "description": "Dory keeps the essentials sharp for humans: a real editor, schema explorer, result grid, charts, saved queries, and query history.",
+        "imageAlt": "Dory SQL editor and schema explorer",
+        "resultsAlt": "Dory result table",
+        "chartsAlt": "Dory AI table overview and chart context",
+        "features": [
+          {
+            "title": "SQL editor",
+            "description": "Multi-tab editing with schema-aware context and execution history."
+          },
+          {
+            "title": "Schema explorer",
+            "description": "Browse tables, columns, types, and database objects without leaving the workspace."
+          },
+          {
+            "title": "Result table",
+            "description": "Inspect real rows, filter quickly, and keep result sets attached to the SQL that produced them."
+          },
+          {
+            "title": "Filters and search",
+            "description": "Review returned data without exporting just to understand what happened."
+          },
+          {
+            "title": "Charts",
+            "description": "Turn query output into visual evidence directly inside the SQL workspace."
+          },
+          {
+            "title": "Saved work",
+            "description": "Save useful queries and preserve context across human and agent workflows."
+          }
+        ]
+      },
+      "database": {
+        "label": "Database support",
+        "title": "Connect the data stack you already use",
+        "description": "Dory is a multi-database SQL client, with deeper integrations where the workspace can provide more than generic SQL execution.",
+        "clickhouseNote": "Native operations surfaces",
+        "groups": [
+          {
+            "label": "Deeply supported",
+            "items": ["ClickHouse"]
+          },
+          {
+            "label": "Supported",
+            "items": [
+              "PostgreSQL",
+              "MySQL",
+              "MariaDB",
+              "SQLite",
+              "DuckDB",
+              "SQL Server",
+              "Oracle",
+              "Neon"
+            ]
+          },
+          {
+            "label": "Planned",
+            "items": ["Snowflake"]
+          }
+        ]
+      },
+      "faq": {
+        "label": "FAQ",
+        "title": "Questions agents and humans both ask",
+        "items": {
+          "plainMcp": {
+            "question": "How is Dory different from a plain database MCP server?",
+            "answer": "A plain MCP server can return query output to a chat. Dory keeps the work in an editable SQL workspace with tabs, result sets, charts, saved queries, and execution context."
+          },
+          "dailyClient": {
+            "question": "Can I use Dory as my normal SQL client?",
+            "answer": "Yes. Dory includes the everyday SQL client surfaces: editor, schema explorer, result table, filters, charts, saved queries, and history."
+          },
+          "desktopMcp": {
+            "question": "Which agent clients can use Dory?",
+            "answer": "The desktop MCP endpoint works with MCP-compatible clients such as Codex CLI and Claude Code."
+          },
+          "dataSafety": {
+            "question": "Does agent access mean write access to my data?",
+            "answer": "The homepage flow emphasizes safe schema exploration and read-only SQL execution. Humans can inspect the resulting tabs before continuing work."
+          }
+        }
+      },
+      "cta": {
+        "label": "Start with a real workspace",
+        "title": "Give agents a SQL workspace humans can trust",
+        "description": "Download Dory, try the live demo, or inspect the open source project on GitHub."
+      }
+    },
     "heroCards": {
       "aiChat": {
         "title": "AI copilot",
@@ -275,12 +954,13 @@
     "aiNative": {
       "badge": "AI-native workflow",
       "heading": "<ask>Ask.</ask> <act>Act.</act> <stay>Stay grounded.</stay>",
-      "description": "No context switching. No hallucinated fields. Just accurate SQL and real results.",
+      "description": "AI that understands your database, your workflow, and your results.",
       "tabs": {
         "ask": {
           "label": "Ask",
-          "title": "Ask anything. No made-up columns.",
-          "description": "Schema-aware autocomplete and SQL generation keep the AI honest — every suggestion is based on real tables, real fields, and real joins.",
+          "title": "Ask with your database context.",
+          "description": "Dory understands your schema, SQL, and result sets. Generate queries and explore data using real database knowledge.",
+          "imageAlt": "Dory Ask AI turning a natural-language request into SQL and a chart",
           "pills": {
             "pill1": "Schema-aware",
             "pill2": "No made-up fields",
@@ -288,9 +968,10 @@
           }
         },
         "actions": {
-          "label": "Actions",
-          "title": "Do more than chat — take action.",
-          "description": "Run transformations, save and share queries, and trigger common analytics tasks right from the workflow — no copy-paste, no tab hopping.",
+          "label": "Action",
+          "title": "Go from answers to actions.",
+          "description": "Fix SQL, optimize queries, create charts, and continue analysis directly in your workspace.",
+          "imageAlt": "Dory AI actions for fixing, optimizing, rewriting, and aggregating SQL",
           "pills": {
             "pill1": "No tab hopping",
             "pill2": "Save & share",
@@ -299,8 +980,9 @@
         },
         "context": {
           "label": "Context",
-          "title": "Context that keeps you in control.",
-          "description": "Dory tracks what you’re working on — tables, relationships, and recent queries — so results stay consistent across Ask, Action, and Context.",
+          "title": "Your context stays with you.",
+          "description": "Current SQL, selected data, relationships, and recent queries keep AI aligned with your work.",
+          "imageAlt": "Dory AI context showing the current editor SQL and selection",
           "pills": {
             "pill1": "Tables & relationships",
             "pill2": "Consistent results",

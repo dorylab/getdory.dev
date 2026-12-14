@@ -4,12 +4,13 @@ import { notFound } from 'next/navigation';
 import { locales } from '@/lib/i18n';
 import {
   getMarketingOgContent,
+  homeOgImageSize,
   type MarketingOgPage
 } from '@/lib/marketing-og';
 import { DoryOgImage, HomeOgImage } from '@/lib/og-image';
-import { getHomeOgScreenshotDataUrl, getOgLogoDataUrl } from '@/lib/og-logo';
+import { getHomeOgHeroDataUrl, getOgLogoDataUrl } from '@/lib/og-logo';
 
-const pages = ['home', 'blog', 'download'] satisfies MarketingOgPage[];
+const pages = ['home', 'blog', 'download', 'for-agents'] satisfies MarketingOgPage[];
 
 export const revalidate = false;
 
@@ -19,7 +20,8 @@ export async function GET(
 ) {
   const { lang, page } = await params;
 
-  if (!locales.includes(lang as (typeof locales)[number]) || !isMarketingOgPage(page)) {
+  const locale = locales.find((value) => value === lang);
+  if (!locale || !isMarketingOgPage(page)) {
     notFound();
   }
 
@@ -27,21 +29,17 @@ export async function GET(
   const logoSrc = await getOgLogoDataUrl();
 
   if (page === 'home') {
-    const screenshotSrc = await getHomeOgScreenshotDataUrl();
+    const screenshotSrc = await getHomeOgHeroDataUrl(locale);
 
     return new ImageResponse(
       (
         <HomeOgImage
-          title={content.title}
-          description={content.description}
           logoSrc={logoSrc}
           screenshotSrc={screenshotSrc}
+          tagline={content.tagline ?? content.title}
         />
       ),
-      {
-        width: 1200,
-        height: 630
-      }
+      homeOgImageSize
     );
   }
 

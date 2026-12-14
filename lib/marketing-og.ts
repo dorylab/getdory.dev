@@ -3,25 +3,33 @@ import { getTranslations } from 'next-intl/server';
 
 import { defaultLanguage, type Language } from '@/lib/i18n';
 
-export type MarketingOgPage = 'home' | 'blog' | 'download';
+export type MarketingOgPage = 'home' | 'blog' | 'download' | 'for-agents';
 
 const siteName = 'Dory';
-const homeOgImageVersion = '20260527-actions-large';
+const homeOgImageVersion = 'work-report-localized-v3';
+const forAgentsOgImageVersion = '20260807-agent-workspace';
+export const homeOgImageSize = { width: 3600, height: 1890 };
 const homeTitles: Partial<Record<Language, string>> = {
-  en: 'Dory - AI Native Data Workspace for SQL, Databases and Spreadsheets',
-  zh: 'Dory - AI 原生数据工作空间，连接数据库、SQL 与可视化分析',
-  ja: 'Dory - SQL、データベース、スプレッドシートのための AI ネイティブデータワークスペース',
-  es: 'Dory - Espacio de datos nativo de IA para SQL, bases de datos y hojas de cálculo'
+  en: 'Dory - SQL workspace for humans and agents',
+  zh: 'Dory - 面向人类和 Agent 的 SQL 工作台',
+  ja: 'Dory - 人間とエージェントのための SQL ワークスペース',
+  es: 'Dory - Workspace SQL para humanos y agentes'
 };
 
 export function getMarketingOgImage(page: MarketingOgPage, lang: string) {
   const localeSegment = lang === defaultLanguage ? '' : `/${lang}`;
-  const version = page === 'home' ? `?v=${homeOgImageVersion}` : '';
+  const version =
+    page === 'home'
+      ? `?v=${homeOgImageVersion}`
+      : page === 'for-agents'
+        ? `?v=${forAgentsOgImageVersion}`
+        : '';
+
+  const size = page === 'home' ? homeOgImageSize : { width: 1200, height: 630 };
 
   return {
     url: `/og${localeSegment}/pages/${page}/image.png${version}`,
-    width: 1200,
-    height: 630
+    ...size
   };
 }
 
@@ -53,14 +61,27 @@ export async function getMarketingOgContent(
     };
   }
 
+  if (page === 'for-agents') {
+    const t = await getTranslations({ locale: lang, namespace: 'landing' });
+
+    return {
+      title: t('agentHome.agents.hero.title'),
+      description: t('agentHome.agents.hero.description'),
+      site: siteName,
+      label: 'For Agents',
+      tone: 'default' as const
+    };
+  }
+
   const t = await getTranslations({ locale: lang, namespace: 'landing' });
   const locale = lang as Language;
 
   return {
     title: homeTitles[locale] ?? homeTitles[defaultLanguage] ?? siteName,
-    description: t('heroDescription'),
+    description: t('handoffHome.lead'),
+    tagline: t('handoffHome.title'),
     site: siteName,
-    label: 'AI Native Data Workspace',
+    label: 'SQL Workspace',
     tone: 'default' as const
   };
 }

@@ -1,7 +1,7 @@
-import { BookOpen, House, Newspaper } from 'lucide-react';
 import { defineI18nUI } from 'fumadocs-ui/i18n';
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 
+import Github from '@/components/logos/github';
 import { defaultLanguage, i18n } from '@/lib/i18n';
 
 export const i18nUI = defineI18nUI(i18n, {
@@ -55,42 +55,48 @@ export function baseOptions(locale: string): BaseLayoutProps {
   const localePrefix = locale === defaultLanguage ? '' : `/${locale}`;
   const navCopy = {
     en: {
-      home: 'Home',
+      sqlClient: 'SQL Client',
+      forAgents: 'For Agents',
       docs: 'Docs',
       blog: 'Blog',
       download: 'Download'
     },
     zh: {
-      home: '首页',
+      sqlClient: 'SQL 客户端',
+      forAgents: 'For Agents',
       docs: '文档',
       blog: '博客',
       download: '下载'
     },
     ja: {
-      home: 'ホーム',
+      sqlClient: 'SQL クライアント',
+      forAgents: 'For Agents',
       docs: 'ドキュメント',
       blog: 'ブログ',
       download: 'ダウンロード'
     },
     es: {
-      home: 'Inicio',
+      sqlClient: 'Cliente SQL',
+      forAgents: 'For Agents',
       docs: 'Documentación',
       blog: 'Blog',
       download: 'Descargar'
     }
   }[locale] ?? {
-    home: 'Home',
+    sqlClient: 'SQL Client',
+    forAgents: 'For Agents',
     docs: 'Docs',
     blog: 'Blog',
     download: 'Download'
   };
+  const homeUrl = localePrefix || '/';
 
   return {
     i18n: false,
     githubUrl: undefined,
     nav: {
       transparentMode: 'always',
-      url: localePrefix || '/',
+      url: homeUrl,
       title: (
         <span className="flex items-center gap-2 font-semibold">
           <img
@@ -105,24 +111,37 @@ export function baseOptions(locale: string): BaseLayoutProps {
     links: [
       {
         type: 'main',
-        text: navCopy.home,
-        url: localePrefix || '/',
-        active: 'url',
-        icon: <House />
+        text: navCopy.sqlClient,
+        url: `${localePrefix}/sql-client`,
+        active: 'nested-url'
+      },
+      {
+        type: 'main',
+        text: navCopy.forAgents,
+        url: `${localePrefix}/for-agents`,
+        active: 'nested-url'
       },
       {
         type: 'main',
         text: navCopy.docs,
         url: `${localePrefix}/docs`,
-        active: 'nested-url',
-        icon: <BookOpen />
+        active: 'nested-url'
       },
       {
         type: 'main',
         text: navCopy.blog,
         url: `${localePrefix}/blog`,
-        active: 'nested-url',
-        icon: <Newspaper />
+        active: 'nested-url'
+      },
+      {
+        type: 'icon',
+        text: 'GitHub',
+        label: 'GitHub',
+        icon: <Github />,
+        url: 'https://github.com/dorylab/dory',
+        active: 'none',
+        external: true,
+        secondary: true
       },
       {
         type: 'button',

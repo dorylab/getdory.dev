@@ -1,8 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import type { Language } from '@/lib/i18n';
 
 let cachedLogoDataUrl: string | undefined;
-let cachedHomeScreenshotDataUrl: string | undefined;
 
 export async function getOgLogoDataUrl() {
   if (!cachedLogoDataUrl) {
@@ -13,11 +13,7 @@ export async function getOgLogoDataUrl() {
   return cachedLogoDataUrl;
 }
 
-export async function getHomeOgScreenshotDataUrl() {
-  if (!cachedHomeScreenshotDataUrl) {
-    const screenshot = await readFile(path.join(process.cwd(), 'public/actions.png'));
-    cachedHomeScreenshotDataUrl = `data:image/png;base64,${screenshot.toString('base64')}`;
-  }
-
-  return cachedHomeScreenshotDataUrl;
+export async function getHomeOgHeroDataUrl(locale: Language) {
+  const hero = await readFile(path.join(process.cwd(), 'public/images/refunds', locale, 'share.jpg'));
+  return `data:image/jpeg;base64,${hero.toString('base64')}`;
 }
