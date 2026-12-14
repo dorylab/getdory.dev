@@ -19,6 +19,7 @@
     "allPlatform": "すべてのプラットフォーム",
     "viewOnGitHub": "GitHub で見る",
     "handoffHome": {
+      "trustHeading": "Dory ユーザーが信頼するブランド",
       "category": "人とエージェントのための SQL クライアント",
       "title": "エージェントが実行した SQL を、そのまま引き継ぐ。",
       "lead": "Work でエージェントにレポートを作成してもらいましょう。グラフの元になった SQL を開いて編集し、新しい結果でレポートを再生成できます。",

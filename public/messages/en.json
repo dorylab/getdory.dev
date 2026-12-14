@@ -259,6 +259,7 @@
     "allPlatform": "All Platform",
     "viewOnGitHub": "View on GitHub",
     "handoffHome": {
+      "trustHeading": "Trusted by people who trust",
       "category": "A SQL client for humans and agents",
       "title": "Your agent runs the query. You take it from there.",
       "lead": "Let your agent build a report in Work. Open the SQL behind a chart, edit the query, and create a new report version with the results.",

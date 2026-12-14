@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { HandoffDemo } from '@/components/landing/handoff-demo';
+import { buttonVariants } from '@/components/landing/variants';
 import { MarketingLayout } from '@/components/marketing-layout';
 import FooterSection from '@/components/sections/footer';
 import { Link } from '@/i18n/navigation';
@@ -32,6 +33,8 @@ const features = [
   [Table2, 'largeResults'],
   [ChartNoAxesCombined, 'results'],
 ] as const;
+
+const brands = ['Apple', 'Google', 'Microsoft', 'OpenAI'] as const;
 
 const databases = [
   ['PostgreSQL', 'postgresql'],
@@ -54,11 +57,11 @@ export default async function Page({ params }: PageProps) {
   const faq = await getTranslations({ locale: lang, namespace: 'landing.faq' });
   const actions = (
     <div className="handoff-actions">
-      <Link className="handoff-primary" href="/download">
+      <Link className={buttonVariants({ className: 'gap-2' })} href="/download">
         <Download size={17} />
         {t('download')}
       </Link>
-      <Link className="handoff-secondary" href="/docs/agents/mcp-setup">
+      <Link className={buttonVariants({ variant: 'secondary', className: 'gap-2' })} href="/docs/agents/mcp-setup">
         {t('connect')}
         <ArrowRight size={16} />
       </Link>
@@ -146,28 +149,16 @@ export default async function Page({ params }: PageProps) {
             ))}
           </div>
         </section>
-        <section className="handoff-section">
-          <h2>{t('stack')}</h2>
+        <section id="databases" aria-labelledby="databases-title" className="handoff-section">
+          <h2 id="databases-title">{t('stack')}</h2>
           <ul className="handoff-databases">
             {databases.map(([name, slug]) => (
               <li key={slug}>
-                <Image width={22} height={22} alt="" src={`/icons/databases/${slug}.svg`} />
+                <Image width={40} height={40} alt="" src={`/icons/databases/${slug}.svg`} />
                 {name}
               </li>
             ))}
           </ul>
-          <div className="handoff-links">
-            {[
-              ['clickhouse', '/docs/database-support/clickhouse'],
-              ['download', '/download'],
-              ['selfhost', '/docs/deploy/self-hosting'],
-            ].map(([key, href]) => (
-              <Link key={key} className="handoff-textlink" href={href}>
-                {t(key)}
-                <ArrowRight size={15} />
-              </Link>
-            ))}
-          </div>
         </section>
         <section id="faq" aria-labelledby="faq-title" className="handoff-section handoff-split handoff-faq">
           <h2 id="faq-title">{faq('headerLabel')}</h2>
@@ -182,6 +173,19 @@ export default async function Page({ params }: PageProps) {
               </details>
             ))}
           </div>
+        </section>
+        <section id="trusted" aria-labelledby="trusted-heading" className="handoff-section handoff-trust">
+          <h2 id="trusted-heading">{t('trustHeading')}</h2>
+          <ul>
+            {brands.map((brand) => (
+              <li key={brand}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <use href={`/icons/home-brands.svg#${brand.toLowerCase()}`} />
+                </svg>
+                {brand}
+              </li>
+            ))}
+          </ul>
         </section>
         <section aria-labelledby="start-title" className="handoff-section handoff-cta">
           <h2 id="start-title">{t('start')}</h2>

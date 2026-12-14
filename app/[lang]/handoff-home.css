@@ -4,8 +4,17 @@
   color: var(--dory-ink);
 }
 .handoff-hero {
+  --hero-glow-opacity: 13%;
+  background: radial-gradient(
+    ellipse 50% clamp(320px, 40vw, 480px) at 50% 0,
+    color-mix(in srgb, var(--dory-brand-secondary) var(--hero-glow-opacity), transparent),
+    transparent
+  );
   padding: clamp(64px, 8vw, 112px) 0 clamp(64px, 7vw, 96px);
   text-align: center;
+}
+.dark .handoff-hero {
+  --hero-glow-opacity: 11%;
 }
 .handoff-intro {
   max-width: 960px;
@@ -34,37 +43,13 @@
   line-height: 1.65;
   text-wrap: pretty;
 }
-.handoff-actions,
-.handoff-links {
+.handoff-actions {
   display: flex;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
-}
-.handoff-actions {
   justify-content: center;
   margin-top: 28px;
-}
-.handoff-actions a {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 11px 19px;
-  border-radius: 9px;
-  font-size: 15px;
-  font-weight: 550;
-}
-.handoff-primary {
-  background: var(--dory-brand-secondary);
-  color: var(--dory-brand-secondary-foreground);
-}
-.handoff-secondary {
-  border: 1px solid var(--dory-line);
-  background: var(--dory-surface-strong);
-}
-.handoff-actions a:hover {
-  box-shadow: var(--dory-shadow-card);
-  filter: brightness(0.95);
 }
 .handoff-demo {
   margin-top: clamp(36px, 4vw, 56px);
@@ -125,7 +110,8 @@
   align-items: center;
   font-weight: 550;
 }
-.handoff-home a:hover {
+.handoff-textlink:hover,
+.handoff-agent-links a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -143,6 +129,38 @@
   letter-spacing: -0.035em;
   font-weight: 550;
   text-wrap: balance;
+}
+.handoff-trust {
+  scroll-margin-top: 4rem;
+  text-align: center;
+}
+.handoff-trust h2 {
+  color: var(--dory-muted);
+  font-size: clamp(17px, 1.75vw, 23px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.handoff-trust ul {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1020px;
+  margin: clamp(28px, 3.2vw, 44px) auto 0;
+}
+.handoff-trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: clamp(23px, 3.2vw, 40px);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+.handoff-trust svg {
+  width: 1.18em;
+  height: 1.18em;
+  flex: none;
+  fill: currentColor;
 }
 .handoff-split {
   display: grid;
@@ -180,11 +198,6 @@
   margin-top: 6px;
   line-height: 1.75;
 }
-.handoff-databases li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
 .handoff-workspace {
   width: 100%;
   height: auto;
@@ -215,25 +228,31 @@
   font-size: 13px;
   color: var(--dory-muted);
 }
+#databases {
+  scroll-margin-top: 4rem;
+}
+#databases-title {
+  font-size: clamp(34px, 4vw, 54px);
+}
 .handoff-databases {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 42px 40px;
-  margin: clamp(36px, 4vw, 56px) 0;
+  margin: clamp(36px, 4vw, 56px) 0 0;
 }
 .handoff-databases li {
-  gap: 14px;
-  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: clamp(16px, 1.6vw, 21px);
   font-weight: 550;
 }
 .handoff-databases img {
-  width: 26px;
-  height: 26px;
+  --logo-size: clamp(32px, 3.1vw, 40px);
+  width: var(--logo-size);
+  height: var(--logo-size);
   object-fit: contain;
   flex: none;
-}
-.handoff-links {
-  gap: 12px 26px;
 }
 .handoff-cta {
   text-align: center;
@@ -284,6 +303,13 @@
   }
 }
 @media (max-width: 650px) {
+  .handoff-trust ul {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    justify-content: center;
+    justify-items: start;
+    gap: 28px clamp(18px, 7vw, 44px);
+  }
   .handoff-home {
     width: calc(100% - 32px);
   }
@@ -292,10 +318,6 @@
   }
   .handoff-actions {
     gap: 10px;
-  }
-  .handoff-actions a {
-    font-size: 14px;
-    padding: 10px 12px;
   }
   .handoff-demo-bar,
   .handoff-caption {
@@ -322,6 +344,5 @@
   }
   .handoff-databases li {
     gap: 10px;
-    font-size: 13px;
   }
 }

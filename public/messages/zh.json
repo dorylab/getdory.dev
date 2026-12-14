@@ -19,6 +19,7 @@
     "allPlatform": "全平台",
     "viewOnGitHub": "在 GitHub 上查看",
     "handoffHome": {
+      "trustHeading": "信赖 Dory 的人，也信赖这些品牌",
       "category": "面向人和 Agent 的 SQL 客户端",
       "title": "Agent 开始工作，你随时接手。",
       "lead": "让 Agent 在 Work 中生成报告。打开图表背后的 SQL，调整查询，用新结果重新生成报告。",
