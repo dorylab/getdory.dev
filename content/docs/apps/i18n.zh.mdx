@@ -1,0 +1,23 @@
+---
+title: "国际化"
+description: "调用 app.getLocale() 或在 DoryProvider 内使用 Hook。日期和数字通过 Intl 格式化。保留字段名和 API 标识。菜单使用 titleI18n，缺失时使用英文 title。"
+---
+
+# 国际化
+
+调用 `app.getLocale()` 或在 `DoryProvider` 内使用 Hook。日期和数字通过 `Intl` 格式化。保留字段名和 API 标识。菜单使用 `titleI18n`，缺失时使用英文 `title`。
+
+```tsx
+import { useAppLocale, useMessages } from '@getdory/app-ui';
+
+export function Count({ value }: { value: number }) {
+    const locale = useAppLocale();
+    const text = useMessages({
+        en: { rows: 'Rows' }, zh: { rows: '行数' },
+        ja: { rows: '行数' }, es: { rows: 'Filas' },
+    });
+    return <span>{text.rows} · {new Intl.NumberFormat(locale).format(value)}</span>;
+}
+```
+
+相关文档 · [应用清单](/zh/docs/apps/manifest) · [app · 会话](/zh/docs/apps/api-app) · [主题与界面](/zh/docs/apps/theme)

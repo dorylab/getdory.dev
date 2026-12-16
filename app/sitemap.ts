@@ -68,7 +68,10 @@ function hasLocalizedDocContent(page: SourcePage) {
   if (page.language === defaultLanguage) return true;
   if (!localizedDocExtensions.includes(page.language as never)) return false;
 
-  return existsSync(getDocContentFilePath(page));
+  return (
+    existsSync(getDocContentFilePath(page)) ||
+    existsSync(getDocContentFilePath({ ...page, slugs: [...page.slugs, 'index'] }))
+  );
 }
 
 function buildAlternates(

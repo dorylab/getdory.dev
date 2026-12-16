@@ -1,0 +1,12 @@
+---
+title: "権限"
+description: "セッションごとに context.capabilities を確認します。ビュー一覧に schema.read、検索に data.read、集計に data.aggregate を宣言します。未許可の操作を隠し、権限変更後の拒否を処理します。"
+---
+
+# 権限
+
+セッションごとに `context.capabilities` を確認します。ビュー一覧に `schema.read`、検索に `data.read`、集計に `data.aggregate` を宣言します。未許可の操作を隠し、権限変更後の拒否を処理します。
+
+`views.manage` には接続の編集権限、`workspace.openSqlConsole` には SQL 権限も必要です。データソースは `hello` で機能とメソッドを合意します。認証情報を埋め込まないでください。
+
+関連ガイド · [app · セッション](/ja/docs/apps/api-app) · [views · 名前付きビュー](/ja/docs/apps/api-views) · [workspace · ナビゲーション](/ja/docs/apps/api-workspace)

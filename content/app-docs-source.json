@@ -1,0 +1,225 @@
+{
+  "sourceCommit": "0361ebee4aacc1945f7faa1582a83c1b0a9606b8",
+  "sha256": "fdd82f2c51c718d687cbdbd2918e7037d794e84d80a9eb0b85f66595c8a0f135",
+  "sdkVersion": "0.5.0",
+  "kitVersion": "0.2.0",
+  "apiVersion": 1,
+  "topics": [
+    {
+      "id": "index",
+      "titles": {
+        "en": "Build Apps",
+        "zh": "开发 App",
+        "ja": "アプリ開発",
+        "es": "Crear aplicaciones"
+      }
+    },
+    {
+      "id": "agent",
+      "titles": {
+        "en": "Build with an Agent",
+        "zh": "使用 Agent 开发",
+        "ja": "エージェントで開発",
+        "es": "Desarrollo con un agente"
+      }
+    },
+    {
+      "id": "quickstart",
+      "titles": {
+        "en": "Your first App",
+        "zh": "第一个 App",
+        "ja": "初めてのアプリ",
+        "es": "Tu primera aplicación"
+      }
+    },
+    {
+      "id": "examples",
+      "titles": {
+        "en": "Examples and templates",
+        "zh": "示例与模板",
+        "ja": "サンプルとテンプレート",
+        "es": "Ejemplos y plantillas"
+      }
+    },
+    {
+      "id": "types",
+      "titles": {
+        "en": "App types",
+        "zh": "应用类型",
+        "ja": "アプリの種類",
+        "es": "Tipos de aplicación"
+      }
+    },
+    {
+      "id": "manifest",
+      "titles": {
+        "en": "Manifest",
+        "zh": "应用清单",
+        "ja": "マニフェスト",
+        "es": "Manifiesto"
+      }
+    },
+    {
+      "id": "permissions",
+      "titles": {
+        "en": "Permissions",
+        "zh": "权限",
+        "ja": "権限",
+        "es": "Permisos"
+      }
+    },
+    {
+      "id": "architecture",
+      "titles": {
+        "en": "Architecture",
+        "zh": "架构",
+        "ja": "アーキテクチャ",
+        "es": "Arquitectura"
+      }
+    },
+    {
+      "id": "connection",
+      "titles": {
+        "en": "Connection apps",
+        "zh": "连接扩展",
+        "ja": "接続アプリ",
+        "es": "Aplicaciones de conexión"
+      }
+    },
+    {
+      "id": "datasource",
+      "titles": {
+        "en": "Data source apps",
+        "zh": "数据源应用",
+        "ja": "データソースアプリ",
+        "es": "Aplicaciones de fuente de datos"
+      }
+    },
+    {
+      "id": "development",
+      "titles": {
+        "en": "Local development",
+        "zh": "本地调试",
+        "ja": "ローカル開発",
+        "es": "Desarrollo local"
+      }
+    },
+    {
+      "id": "i18n",
+      "titles": {
+        "en": "Internationalization",
+        "zh": "国际化",
+        "ja": "国際化",
+        "es": "Internacionalización"
+      }
+    },
+    {
+      "id": "theme",
+      "titles": {
+        "en": "Theme and UI",
+        "zh": "主题与界面",
+        "ja": "テーマと UI",
+        "es": "Tema e interfaz"
+      }
+    },
+    {
+      "id": "api.app",
+      "titles": {
+        "en": "app · Session",
+        "zh": "app · 会话",
+        "ja": "app · セッション",
+        "es": "app · Sesión"
+      }
+    },
+    {
+      "id": "api.catalog",
+      "titles": {
+        "en": "catalog · Metadata",
+        "zh": "catalog · 元数据",
+        "ja": "catalog · メタデータ",
+        "es": "catalog · Metadatos"
+      }
+    },
+    {
+      "id": "api.data",
+      "titles": {
+        "en": "data · Queries and scans",
+        "zh": "data · 查询与分页",
+        "ja": "data · 検索とスキャン",
+        "es": "data · Consultas y lectura"
+      }
+    },
+    {
+      "id": "api.driver",
+      "titles": {
+        "en": "driver · Custom methods",
+        "zh": "driver · 自定义方法",
+        "ja": "driver · 独自メソッド",
+        "es": "driver · Métodos propios"
+      }
+    },
+    {
+      "id": "api.workspace",
+      "titles": {
+        "en": "workspace · Navigation",
+        "zh": "workspace · 导航",
+        "ja": "workspace · ナビゲーション",
+        "es": "workspace · Navegación"
+      }
+    },
+    {
+      "id": "api.views",
+      "titles": {
+        "en": "views · Named views",
+        "zh": "views · 命名视图",
+        "ja": "views · 名前付きビュー",
+        "es": "views · Vistas con nombre"
+      }
+    },
+    {
+      "id": "api.storage",
+      "titles": {
+        "en": "storage · Personal state",
+        "zh": "storage · 个人状态",
+        "ja": "storage · 個人設定",
+        "es": "storage · Estado personal"
+      }
+    },
+    {
+      "id": "cli",
+      "titles": {
+        "en": "CLI reference",
+        "zh": "命令行参考",
+        "ja": "CLI リファレンス",
+        "es": "Referencia de la CLI"
+      }
+    },
+    {
+      "id": "testing",
+      "titles": {
+        "en": "Testing",
+        "zh": "测试与验收",
+        "ja": "テスト",
+        "es": "Pruebas"
+      }
+    },
+    {
+      "id": "packaging",
+      "titles": {
+        "en": "Packaging",
+        "zh": "本地打包",
+        "ja": "パッケージ化",
+        "es": "Empaquetado"
+      }
+    },
+    {
+      "id": "publishing",
+      "titles": {
+        "en": "Publishing",
+        "zh": "审核与发布",
+        "ja": "公開",
+        "es": "Publicación"
+      }
+    }
+  ]
+}

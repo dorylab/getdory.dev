@@ -1,0 +1,66 @@
+{
+  "en": {
+    "task": {
+      "label": "Copy prompt",
+      "value": "Build a Dory App for [describe the task]. Use the dory-app-dev skill or the project AGENTS.md. Implement all four languages, preview with sample data, test and package locally. Share the preview, commands, checks and artifact path. Ask before using real data, signing or publishing."
+    },
+    "install": {
+      "label": "Copy skill install command",
+      "value": "npx skills add dorylab/skills --skill dory-app-dev"
+    },
+    "create": {
+      "label": "Copy commands",
+      "value": "npx @getdory/create-app@latest my-events --template event-explorer --locale en --yes\ncd my-events\nnpm run preview -- --locale en"
+    },
+    "done": "Copied",
+    "failed": "Copy the text manually"
+  },
+  "zh": {
+    "task": {
+      "label": "复制任务提示词",
+      "value": "帮我开发一个 Dory App，用于【描述需求】。请使用 dory-app-dev Skill 或项目内的 AGENTS.md，完成四语界面，用样例数据预览、测试并在本地打包。交付预览、运行命令、检查结果和产物路径。访问真实数据、签名或发布前请单独征得授权。"
+    },
+    "install": {
+      "label": "复制 Skill 安装命令",
+      "value": "npx skills add dorylab/skills --skill dory-app-dev"
+    },
+    "create": {
+      "label": "复制创建命令",
+      "value": "npx @getdory/create-app@latest my-events --template event-explorer --locale zh --yes\ncd my-events\nnpm run preview -- --locale zh"
+    },
+    "done": "已复制",
+    "failed": "请手动复制以下内容"
+  },
+  "ja": {
+    "task": {
+      "label": "依頼文をコピー",
+      "value": "【要件】を満たす Dory App を作成してください。dory-app-dev スキルまたはプロジェクトの AGENTS.md に従い、4 言語の UI を実装し、サンプルでプレビューとテストを行ってローカルでパッケージ化してください。プレビュー、実行コマンド、検証結果、成果物のパスを共有してください。実データの利用、署名、公開には個別に許可を求めてください。"
+    },
+    "install": {
+      "label": "スキル導入コマンドをコピー",
+      "value": "npx skills add dorylab/skills --skill dory-app-dev"
+    },
+    "create": {
+      "label": "作成コマンドをコピー",
+      "value": "npx @getdory/create-app@latest my-events --template event-explorer --locale ja --yes\ncd my-events\nnpm run preview -- --locale ja"
+    },
+    "done": "コピーしました",
+    "failed": "下のテキストをコピーしてください"
+  },
+  "es": {
+    "task": {
+      "label": "Copiar instrucción",
+      "value": "Crea una Dory App para [describe la tarea]. Sigue la habilidad dory-app-dev o el archivo AGENTS.md del proyecto. Implementa la interfaz en cuatro idiomas, prueba con datos de ejemplo y empaqueta en local. Entrega la vista previa, los comandos, los resultados y la ruta del paquete. Pide autorización antes de usar datos reales, firmar o publicar."
+    },
+    "install": {
+      "label": "Copiar instalación de la habilidad",
+      "value": "npx skills add dorylab/skills --skill dory-app-dev"
+    },
+    "create": {
+      "label": "Copiar comandos",
+      "value": "npx @getdory/create-app@latest my-events --template event-explorer --locale es --yes\ncd my-events\nnpm run preview -- --locale es"
+    },
+    "done": "Copiado",
+    "failed": "Copia el texto manualmente"
+  }
+}

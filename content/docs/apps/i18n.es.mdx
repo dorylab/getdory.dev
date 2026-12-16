@@ -1,0 +1,23 @@
+---
+title: "Internacionalización"
+description: "Usa app.getLocale() o los hooks dentro de DoryProvider. Formatea fechas y cifras con Intl. Conserva nombres de campos e identificadores. Usa titleI18n para menús con title en inglés como reserva."
+---
+
+# Internacionalización
+
+Usa `app.getLocale()` o los hooks dentro de `DoryProvider`. Formatea fechas y cifras con `Intl`. Conserva nombres de campos e identificadores. Usa `titleI18n` para menús con `title` en inglés como reserva.
+
+```tsx
+import { useAppLocale, useMessages } from '@getdory/app-ui';
+
+export function Count({ value }: { value: number }) {
+    const locale = useAppLocale();
+    const text = useMessages({
+        en: { rows: 'Rows' }, zh: { rows: '行数' },
+        ja: { rows: '行数' }, es: { rows: 'Filas' },
+    });
+    return <span>{text.rows} · {new Intl.NumberFormat(locale).format(value)}</span>;
+}
+```
+
+Más información · [Manifiesto](/es/docs/apps/manifest) · [app · Sesión](/es/docs/apps/api-app) · [Tema e interfaz](/es/docs/apps/theme)

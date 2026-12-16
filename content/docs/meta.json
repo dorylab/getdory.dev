@@ -6,6 +6,7 @@
     "---Workspaces---",
     "core-features",
     "agents",
+    "apps",
     "workflows",
     "---Connect & Operate---",
     "database-support",
