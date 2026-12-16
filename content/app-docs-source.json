@@ -1,8 +1,9 @@
 {
-  "sourceCommit": "0361ebee4aacc1945f7faa1582a83c1b0a9606b8",
-  "sha256": "fdd82f2c51c718d687cbdbd2918e7037d794e84d80a9eb0b85f66595c8a0f135",
-  "sdkVersion": "0.5.0",
-  "kitVersion": "0.2.0",
+  "sourceCommit": "00ca2ae4370844906a1d4a9826af9efe7ba8bbb4",
+  "sha256": "8a5df15f18013048f5ffdcba129011b51f3b88cce97ccb47b0b5d0b695287c39",
+  "sdkVersion": "0.6.0",
+  "kitVersion": "0.3.0",
+  "backendVersion": "0.1.0",
   "apiVersion": 1,
   "topics": [
     {
@@ -123,6 +124,96 @@
       }
     },
     {
+      "id": "backend",
+      "titles": {
+        "en": "Your first backend",
+        "zh": "第一个应用后端",
+        "ja": "初めてのバックエンド",
+        "es": "Tu primer backend"
+      }
+    },
+    {
+      "id": "backend.contracts",
+      "titles": {
+        "en": "Shared contracts",
+        "zh": "共享契约",
+        "ja": "共有コントラクト",
+        "es": "Contratos compartidos"
+      }
+    },
+    {
+      "id": "backend.queries",
+      "titles": {
+        "en": "Queries and drivers",
+        "zh": "查询与驱动",
+        "ja": "クエリとドライバー",
+        "es": "Consultas y controladores"
+      }
+    },
+    {
+      "id": "backend.storage",
+      "titles": {
+        "en": "Storage and configuration",
+        "zh": "存储与共享配置",
+        "ja": "保存領域と共有設定",
+        "es": "Almacenamiento y configuración"
+      }
+    },
+    {
+      "id": "backend.services",
+      "titles": {
+        "en": "External services and secrets",
+        "zh": "外部服务与密钥",
+        "ja": "外部サービスとシークレット",
+        "es": "Servicios externos y secretos"
+      }
+    },
+    {
+      "id": "backend.streaming",
+      "titles": {
+        "en": "Streaming and cancellation",
+        "zh": "流式输出与取消",
+        "ja": "ストリーミングとキャンセル",
+        "es": "Streaming y cancelación"
+      }
+    },
+    {
+      "id": "backend.permissions",
+      "titles": {
+        "en": "Backend permissions",
+        "zh": "后端权限",
+        "ja": "バックエンドの権限",
+        "es": "Permisos del backend"
+      }
+    },
+    {
+      "id": "backend.runtime",
+      "titles": {
+        "en": "Runtime compatibility",
+        "zh": "运行时兼容性",
+        "ja": "実行環境の互換性",
+        "es": "Compatibilidad del entorno"
+      }
+    },
+    {
+      "id": "backend.testing",
+      "titles": {
+        "en": "Debugging and testing",
+        "zh": "调试与测试",
+        "ja": "デバッグとテスト",
+        "es": "Depuración y pruebas"
+      }
+    },
+    {
+      "id": "backend.packaging",
+      "titles": {
+        "en": "Packaging a full-stack app",
+        "zh": "打包并分发全栈应用",
+        "ja": "フルスタックアプリの配布",
+        "es": "Distribución de aplicaciones completas"
+      }
+    },
+    {
       "id": "api.app",
       "titles": {
         "en": "app · Session",
@@ -156,6 +247,15 @@
         "zh": "driver · 自定义方法",
         "ja": "driver · 独自メソッド",
         "es": "driver · Métodos propios"
+      }
+    },
+    {
+      "id": "api.backend",
+      "titles": {
+        "en": "backend · Invoke and stream",
+        "zh": "backend · 调用与流式返回",
+        "ja": "backend · 呼び出しとストリーム",
+        "es": "backend · Llamadas y flujos"
       }
     },
     {
