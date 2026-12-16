@@ -1,0 +1,12 @@
+---
+title: "Capability protocol"
+description: "Send a method name and a JSON value matching input. The host binds the current app, page, connection, user and organization. It validates nested operations and rechecks the session before delivery."
+---
+
+# Capability protocol
+
+Send a method name and a JSON value matching `input`. The host binds the current app, page, connection, user and organization. It validates nested operations and rechecks the session before delivery.
+
+Use `ctx.data.query` with a named view, or `ctx.data.scan` with the active driver. For a stream, consume progress and chunks in order until the validated result. Cancel with `AbortController`. Treat errors and revoked access as terminal. Retrying a write needs its own idempotency policy.
+
+[Backend permissions](/docs/apps/backend-permissions) · [Streaming and cancellation](/docs/apps/backend-streaming) · [Queries and drivers](/docs/apps/backend-queries)

@@ -1,0 +1,12 @@
+---
+title: "Especificación del entorno de ejecución"
+description: "El host selecciona el entorno y la ABI del manifiesto de distribución. Solo acepta javascript ABI 1. QuickJS se ejecuta en otro proceso y crea memoria nueva en cada llamada. Una ABI desconocida impide la activación."
+---
+
+# Especificación del entorno de ejecución
+
+El host selecciona el entorno y la ABI del manifiesto de distribución. Solo acepta `javascript` ABI 1. QuickJS se ejecuta en otro proceso y crea memoria nueva en cada llamada. Una ABI desconocida impide la activación.
+
+`backend/index.js` admite 4 MiB y `backend/contract.json` admite 1 MiB. La huella cubre bytes, rutas, entorno, ABI y contrato normalizado. Los servicios simulados solo afectan al desarrollo. Python, Rust y Go son objetivos futuros. Las aplicaciones no instalan intérpretes.
+
+[Protocolo de capacidades](/es/docs/apps/architecture-capabilities) · [Compatibilidad del entorno](/es/docs/apps/backend-runtime) · [Distribución de aplicaciones completas](/es/docs/apps/backend-packaging)

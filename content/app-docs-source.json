@@ -1,10 +1,12 @@
 {
-  "sourceCommit": "00ca2ae4370844906a1d4a9826af9efe7ba8bbb4",
-  "sha256": "8a5df15f18013048f5ffdcba129011b51f3b88cce97ccb47b0b5d0b695287c39",
-  "sdkVersion": "0.6.0",
-  "kitVersion": "0.3.0",
-  "backendVersion": "0.1.0",
+  "sourceCommit": "3f0d05d14074ffde6eb212126838c9b13a7a41b0",
+  "sha256": "b6d314a09538bd1ff102332ed3591ac11ce3b39715e9c3a5df48697bc3471e78",
+  "sdkVersion": "1.0.0",
+  "kitVersion": "1.0.0",
+  "backendVersion": "1.0.0",
   "apiVersion": 1,
+  "manifestSchemaVersion": 2,
+  "contractVersion": 1,
   "topics": [
     {
       "id": "index",
@@ -79,6 +81,78 @@
       }
     },
     {
+      "id": "project.structure",
+      "titles": {
+        "en": "Project structure",
+        "zh": "项目结构",
+        "ja": "プロジェクト構成",
+        "es": "Estructura del proyecto"
+      }
+    },
+    {
+      "id": "project.typescript",
+      "titles": {
+        "en": "TypeScript environments",
+        "zh": "TypeScript 编译环境",
+        "ja": "TypeScript の環境",
+        "es": "Entornos de TypeScript"
+      }
+    },
+    {
+      "id": "project.dependencies",
+      "titles": {
+        "en": "Dependencies",
+        "zh": "依赖管理",
+        "ja": "依存関係",
+        "es": "Dependencias"
+      }
+    },
+    {
+      "id": "project.quality",
+      "titles": {
+        "en": "Linting and formatting",
+        "zh": "静态检查和格式化",
+        "ja": "Lint と書式",
+        "es": "Análisis y formato"
+      }
+    },
+    {
+      "id": "frontend.vite",
+      "titles": {
+        "en": "React and Vite",
+        "zh": "React 与 Vite",
+        "ja": "React と Vite",
+        "es": "React y Vite"
+      }
+    },
+    {
+      "id": "frontend.hmr",
+      "titles": {
+        "en": "Hot module replacement",
+        "zh": "热更新",
+        "ja": "ホットリロード",
+        "es": "Actualización en caliente"
+      }
+    },
+    {
+      "id": "theme",
+      "titles": {
+        "en": "Theme and UI",
+        "zh": "主题与界面",
+        "ja": "テーマと UI",
+        "es": "Tema e interfaz"
+      }
+    },
+    {
+      "id": "i18n",
+      "titles": {
+        "en": "Internationalization",
+        "zh": "国际化",
+        "ja": "国際化",
+        "es": "Internacionalización"
+      }
+    },
+    {
       "id": "connection",
       "titles": {
         "en": "Connection apps",
@@ -106,24 +180,6 @@
       }
     },
     {
-      "id": "i18n",
-      "titles": {
-        "en": "Internationalization",
-        "zh": "国际化",
-        "ja": "国際化",
-        "es": "Internacionalización"
-      }
-    },
-    {
-      "id": "theme",
-      "titles": {
-        "en": "Theme and UI",
-        "zh": "主题与界面",
-        "ja": "テーマと UI",
-        "es": "Tema e interfaz"
-      }
-    },
-    {
       "id": "backend",
       "titles": {
         "en": "Your first backend",
@@ -139,6 +195,15 @@
         "zh": "共享契约",
         "ja": "共有コントラクト",
         "es": "Contratos compartidos"
+      }
+    },
+    {
+      "id": "backend.generated",
+      "titles": {
+        "en": "Generated client types",
+        "zh": "生成客户端类型",
+        "ja": "生成されるクライアント型",
+        "es": "Tipos de cliente generados"
       }
     },
     {
@@ -319,6 +384,33 @@
         "zh": "审核与发布",
         "ja": "公開",
         "es": "Publicación"
+      }
+    },
+    {
+      "id": "architecture.toolchain",
+      "titles": {
+        "en": "Toolchain specification",
+        "zh": "语言工具链规范",
+        "ja": "ツールチェーン仕様",
+        "es": "Especificación de herramientas"
+      }
+    },
+    {
+      "id": "architecture.runtime",
+      "titles": {
+        "en": "Runtime specification",
+        "zh": "运行时规范",
+        "ja": "ランタイム仕様",
+        "es": "Especificación del entorno de ejecución"
+      }
+    },
+    {
+      "id": "architecture.capabilities",
+      "titles": {
+        "en": "Capability protocol",
+        "zh": "宿主能力协议",
+        "ja": "ホスト機能のプロトコル",
+        "es": "Protocolo de capacidades"
       }
     }
   ]
