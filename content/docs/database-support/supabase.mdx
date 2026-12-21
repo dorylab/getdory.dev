@@ -38,6 +38,6 @@ Direct or session pooler connections are recommended for an interactive SQL work
 - Create a database role with only the schemas and operations Dory needs.
 - Keep the password inside Dory's encrypted connection secret; never place it in a saved query or agent prompt.
 - Preserve `sslmode=require` or the TLS settings provided by Supabase.
-- Use [MCP read scope](/en/docs/agents/tools-actions) and read-only database permissions for analysis agents.
+- Use [MCP read scope](/docs/agents/tools-actions) and read-only database permissions for analysis agents.
 
-Supabase projects are PostgreSQL-compatible, so PostgreSQL syntax and most [PostgreSQL guidance](/en/docs/database-support/postgresql) also apply.
+Supabase projects are PostgreSQL-compatible, so PostgreSQL syntax and most [PostgreSQL guidance](/docs/database-support/postgresql) also apply.

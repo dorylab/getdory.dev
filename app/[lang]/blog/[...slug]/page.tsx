@@ -16,7 +16,7 @@ import {
   resolveBlogCategory,
 } from "@/lib/blog";
 import { defaultLanguage, locales, type Language } from "@/lib/i18n";
-import { source } from "@/lib/source";
+import { getCanonicalDocUrl, source } from "@/lib/source";
 import { Link } from "@/i18n/navigation";
 
 function resolveLanguage(lang: string): Language {
@@ -81,6 +81,7 @@ export async function generateMetadata({
     return {
       title: releaseNotePage.data.title,
       description: releaseNotePage.data.description,
+      alternates: { canonical: getCanonicalDocUrl(releaseNotePage) },
       openGraph: {
         title: releaseNotePage.data.title,
         description: releaseNotePage.data.description,

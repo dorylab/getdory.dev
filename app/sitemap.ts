@@ -1,14 +1,11 @@
 import type { MetadataRoute } from 'next';
-import { existsSync } from 'node:fs';
 
 import { getBlogSlugs } from '@/lib/blog';
-import { defaultLanguage, locales } from '@/lib/i18n';
+import { canonicalPath, defaultLanguage, locales } from '@/lib/i18n';
 import { policySlugs } from '@/lib/policies';
-import { source } from '@/lib/source';
+import { getCanonicalDocUrl, source } from '@/lib/source';
 
 const siteUrl = 'https://getdory.dev';
-const docsBasePath = '/docs';
-const localizedDocExtensions = ['es', 'zh', 'ja'] as const;
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
 type SitemapLanguage = (typeof locales)[number] | 'x-default';
@@ -20,17 +17,6 @@ type SourcePage = {
 
 function absoluteUrl(pathname: string) {
   return new URL(pathname, siteUrl).toString();
-}
-
-function canonicalPath(locale: string, pathname: string) {
-  if (locale === defaultLanguage) return pathname || '/';
-  return `/${locale}${pathname}`;
-}
-
-function canonicalDocPath(page: SourcePage) {
-  if (page.language !== defaultLanguage) return page.url;
-
-  return page.url.replace(/^\/en(?=\/docs(?:\/|$))/, '');
 }
 
 function getDocPriority(slugs: string[]) {
@@ -47,31 +33,6 @@ function getDocChangeFrequency(slugs: string[]): SitemapEntry['changeFrequency']
   return slugs.at(0) === 'release-notes' && slugs.length > 1
     ? 'monthly'
     : 'weekly';
-}
-
-function getDocContentFilePath(page: SourcePage) {
-  const relativePath =
-    page.slugs.length === 0
-      ? 'index'
-      : page.slugs.at(-1) === 'index'
-        ? page.slugs.join('/')
-        : page.slugs.join('/');
-
-  if (page.language === defaultLanguage) {
-    return `content/docs/${relativePath}.mdx`;
-  }
-
-  return `content/docs/${relativePath}.${page.language}.mdx`;
-}
-
-function hasLocalizedDocContent(page: SourcePage) {
-  if (page.language === defaultLanguage) return true;
-  if (!localizedDocExtensions.includes(page.language as never)) return false;
-
-  return (
-    existsSync(getDocContentFilePath(page)) ||
-    existsSync(getDocContentFilePath({ ...page, slugs: [...page.slugs, 'index'] }))
-  );
 }
 
 function buildAlternates(
@@ -92,13 +53,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const { language, pages } of source.getLanguages()) {
     for (const page of pages) {
+      if (getCanonicalDocUrl(page) !== page.url) continue;
+
       const sourcePage = {
         language,
         url: page.url,
         slugs: page.slugs
       };
-
-      if (!hasLocalizedDocContent(sourcePage)) continue;
 
       const key = page.slugs.join('/');
       const entries = pagesBySlug.get(key) ?? [];
@@ -113,7 +74,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       pages.map<SitemapEntry>((page) => {
         const alternates = pages.map((alternate) => ({
           language: alternate.language as SitemapLanguage,
-          url: canonicalDocPath(alternate)
+          url: alternate.url
         }));
         const englishAlternate = alternates.find(
           (alternate) => alternate.language === defaultLanguage
@@ -127,7 +88,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         }
 
         return {
-          url: absoluteUrl(canonicalDocPath(page)),
+          url: absoluteUrl(page.url),
           changeFrequency: getDocChangeFrequency(page.slugs),
           priority: getDocPriority(page.slugs),
           alternates: buildAlternates(alternates)
@@ -137,7 +98,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const marketingPaths = [
     { pathname: '', priority: 1 },
-    { pathname: docsBasePath, priority: 0.95 },
     { pathname: '/sql-client', priority: 0.85 },
     { pathname: '/for-agents', priority: 0.85 },
     { pathname: '/download', priority: 0.7 },

@@ -16,8 +16,14 @@ export const isI18nEnabled = true;
 
 export const i18n = defineI18n({
   defaultLanguage,
-  languages: locales
+  languages: locales,
+  hideLocale: 'default-locale'
 });
+
+export function canonicalPath(locale: string, pathname: string) {
+  if (locale === defaultLanguage) return pathname || '/';
+  return `/${locale}${pathname}`;
+}
 
 export type Messages = AbstractIntlMessages;
 

@@ -25,9 +25,9 @@ const INDEX_LOCALES = [
     suffix: "",
     locale: "en",
     latestPattern:
-      /- Latest synchronized version: \[v[^\]]+\]\(\/en\/docs\/release-notes\/[^)]+\)/,
+      /- Latest synchronized version: \[v[^\]]+\]\(\/docs\/release-notes\/[^)]+\)/,
     latestLine: (release) =>
-      `- Latest synchronized version: [${release.version}](/en/docs/release-notes/${release.slug})`,
+      `- Latest synchronized version: [${release.version}](/docs/release-notes/${release.slug})`,
   },
   {
     suffix: ".es",
@@ -231,11 +231,12 @@ async function syncIndex(releases, indexLocale) {
     return writeIfChanged(filePath, lines.join("\n"));
   }
 
+  const prefix = indexLocale.locale === "en" ? "" : `/${indexLocale.locale}`;
   const newRows = releases
     .filter((release) => !existingVersions.has(release.version))
     .map(
       (release) =>
-        `| [${release.version}](/${indexLocale.locale}/docs/release-notes/${release.slug}) | ${summarize(release.body)} |`,
+        `| [${release.version}](${prefix}/docs/release-notes/${release.slug}) | ${summarize(release.body)} |`,
     );
 
   if (newRows.length > 0) {

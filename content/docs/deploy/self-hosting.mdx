@@ -7,7 +7,7 @@ description: Plan the runtime, storage, network, security, and rollout boundarie
 
 Self-hosting is for teams that need a shared web entry point, private network access, dedicated database credentials, AI key management, and persistent application data.
 
-If you do not need the Web UI, use the agent-focused [headless runtime](/en/docs/agents/cli-headless) instead of deploying the full Web application.
+If you do not need the Web UI, use the agent-focused [headless runtime](/docs/agents/cli-headless) instead of deploying the full Web application.
 
 ## Best-Fit Scenarios
 
@@ -31,8 +31,8 @@ If you do not need the Web UI, use the agent-focused [headless runtime](/en/docs
 
 | Database role | What it stores | Where to configure |
 | --- | --- | --- |
-| Application database | Dory users, organizations, connections, saved queries, settings, and MCP tokens. | [Environment Variables](/en/docs/deploy/environment-variables) |
-| Connected databases | Business or analytical databases queried through Dory. | [Connect Your Database](/en/docs/getting-started/connect-your-database) |
+| Application database | Dory users, organizations, connections, saved queries, settings, and MCP tokens. | [Environment Variables](/docs/deploy/environment-variables) |
+| Connected databases | Business or analytical databases queried through Dory. | [Connect Your Database](/docs/getting-started/connect-your-database) |
 
 Do not leave application data inside a disposable container filesystem for production. PGlite needs a persistent volume; Postgres needs a dedicated backed-up database.
 
@@ -55,7 +55,7 @@ Do not leave application data inside a disposable container filesystem for produ
 1. Choose the domain, HTTPS path, and network boundary.
 2. Choose application storage: PGlite or Postgres.
 3. Prepare `.env` and secrets.
-4. Start a test deployment with [Docker](/en/docs/deploy/docker).
+4. Start a test deployment with [Docker](/docs/deploy/docker).
 5. Sign in with the initial admin user.
 6. Configure authentication policy.
 7. Connect a test database and validate SQL Console, Explorer, AI, and Saved Queries.
@@ -72,7 +72,7 @@ Do not leave application data inside a disposable container filesystem for produ
 
 ## Related Docs
 
-- [Docker](/en/docs/deploy/docker)
-- [Environment Variables](/en/docs/deploy/environment-variables)
-- [Auth](/en/docs/deploy/auth-sso)
-- [Cloud Databases](/en/docs/database-support/cloud-databases)
+- [Docker](/docs/deploy/docker)
+- [Environment Variables](/docs/deploy/environment-variables)
+- [Auth](/docs/deploy/auth-sso)
+- [Cloud Databases](/docs/database-support/cloud-databases)

@@ -7,6 +7,21 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/en',
+        destination: '/',
+        permanent: true
+      },
+      {
+        source: '/en/:path+',
+        destination: '/:path*',
+        permanent: true
+      },
+      {
+        source: `/ja/docs/${encodeURIComponent('リリースノート')}/:version`,
+        destination: '/ja/docs/release-notes/:version',
+        permanent: true
+      },
+      {
         source: '/for-humans',
         destination: '/sql-client',
         permanent: true

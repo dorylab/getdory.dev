@@ -19,7 +19,7 @@ Download macOS and Windows installers from [GitHub Releases](https://github.com/
 
 ## Dory Web
 
-Use the `dorylab/dory` image for a browser UI and shared team workspace. A real deployment requires application secrets, persistent storage, and a correct public URL; follow [Docker](/en/docs/deploy/docker) rather than relying on a bare container command.
+Use the `dorylab/dory` image for a browser UI and shared team workspace. A real deployment requires application secrets, persistent storage, and a correct public URL; follow [Docker](/docs/deploy/docker) rather than relying on a bare container command.
 
 ## Dory CLI
 
@@ -36,15 +36,15 @@ npm install -g @getdory/cli
 dory --help
 ```
 
-The CLI supports `standalone`, `desktop`, and `self-hosted` data modes. Continue with [CLI & Headless Runtime](/en/docs/agents/cli-headless).
+The CLI supports `standalone`, `desktop`, and `self-hosted` data modes. Continue with [CLI & Headless Runtime](/docs/agents/cli-headless).
 
 ## Headless Docker
 
-Use `dorylab/dory-headless` when agents or automation need MCP over HTTP without the Web UI. Token creation, persistent volumes, and TLS guidance are covered in [CLI & Headless Runtime](/en/docs/agents/cli-headless).
+Use `dorylab/dory-headless` when agents or automation need MCP over HTTP without the Web UI. Token creation, persistent volumes, and TLS guidance are covered in [CLI & Headless Runtime](/docs/agents/cli-headless).
 
 ## Verify the Path You Chose
 
-- Desktop opens and can reach [Connections](/en/docs/core-features/connections).
+- Desktop opens and can reach [Connections](/docs/core-features/connections).
 - Web has persistent application storage and a working sign-in URL.
 - CLI returns help and passes `dory doctor --data standalone` after initialization.
 - Headless HTTP is protected by a bearer token and is not exposed publicly without TLS.

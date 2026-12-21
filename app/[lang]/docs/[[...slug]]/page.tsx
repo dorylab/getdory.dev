@@ -10,7 +10,7 @@ import { MDXRemote } from 'next-mdx-remote/rsc';
 import { Feedback } from '@/components/feedback/client';
 import { getMDXComponents } from '@/mdx-components';
 import { getReleaseNoteBySlug } from '@/lib/blog';
-import { getPageImage, source } from '@/lib/source';
+import { getCanonicalDocUrl, getPageImage, source } from '@/lib/source';
 
 function getReleaseNoteSlug(slug?: string[]) {
   return slug?.[0] === 'release-notes' && slug.length === 2 ? slug[1] : null;
@@ -59,6 +59,7 @@ export async function generateMetadata({
   return {
     title: page.data.title,
     description: page.data.description,
+    alternates: { canonical: getCanonicalDocUrl(page) },
     openGraph: {
       title: page.data.title,
       description: page.data.description,

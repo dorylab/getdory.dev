@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import FooterSection from "@/components/sections/footer";
 import { Link } from "@/i18n/navigation";
 import { MarketingLayout } from "@/components/marketing-layout";
-import { defaultLanguage, locales, type Language } from "@/lib/i18n";
+import { canonicalPath, defaultLanguage, locales, type Language } from "@/lib/i18n";
 import { policies, policyIndexCopy } from "@/lib/policies";
 import { siteConfig } from "@/lib/site";
 
@@ -16,10 +16,6 @@ function resolveLanguage(lang: string): Language {
 
 function policyPath(slug: string) {
   return `/policies/${slug}`;
-}
-
-function canonicalPath(locale: Language, pathname: string) {
-  return locale === defaultLanguage ? pathname : `/${locale}${pathname}`;
 }
 
 export function generateStaticParams() {

@@ -1,10 +1,6 @@
-import { createI18nMiddleware } from 'fumadocs-core/i18n/middleware';
 import { isMarkdownPreferred, rewritePath } from 'fumadocs-core/negotiation';
-import { type NextFetchEvent, type NextRequest, NextResponse } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 
-import { i18n } from '@/lib/i18n';
-
-const fumadocsI18nMiddleware = createI18nMiddleware(i18n);
 const { rewrite: rewriteDefaultDocsToMarkdown } = rewritePath(
   '/docs{/*path}',
   '/llms.mdx/docs{/*path}'
@@ -14,17 +10,7 @@ const { rewrite: rewriteLocalizedDocsToMarkdown } = rewritePath(
   '/llms.mdx/:lang/docs{/*path}'
 );
 
-const defaultLanguagePaths = [
-  '/',
-  '/docs',
-  '/sql-client',
-  '/for-agents',
-  '/download',
-  '/download/redirect',
-  '/blog'
-];
-
-export default function proxy(request: NextRequest, event: NextFetchEvent) {
+export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (isMarkdownPreferred(request)) {
@@ -37,15 +23,7 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
     }
   }
 
-  if (
-    defaultLanguagePaths.includes(pathname) ||
-    pathname.startsWith('/docs/') ||
-    pathname.startsWith('/blog/')
-  ) {
-    return NextResponse.next();
-  }
-
-  return fumadocsI18nMiddleware(request, event);
+  return NextResponse.next();
 }
 
 export const config = {

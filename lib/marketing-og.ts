@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
-import { defaultLanguage, type Language } from '@/lib/i18n';
+import { canonicalPath, defaultLanguage, type Language } from '@/lib/i18n';
 
 export type MarketingOgPage = 'home' | 'blog' | 'download' | 'for-agents';
 
@@ -103,6 +103,9 @@ export async function generateMarketingMetadata({
   return {
     title,
     description: content.description,
+    alternates: {
+      canonical: canonicalPath(lang, page === 'home' ? '' : `/${page}`)
+    },
     openGraph: {
       title: content.title,
       description: content.description,

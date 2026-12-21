@@ -10,6 +10,7 @@ import { MarketingLayout } from "@/components/marketing-layout";
 import { PaintedProductFrame } from "@/components/painted-product-frame";
 import FooterSection from "@/components/sections/footer";
 import { Link } from "@/i18n/navigation";
+import { canonicalPath } from "@/lib/i18n";
 import { getMarketingOgImage } from "@/lib/marketing-og";
 import { cn } from "@/lib/utils";
 import ActionsPreview from "@/public/actions-focus.png";
@@ -42,6 +43,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: { absolute: title },
     description,
+    alternates: { canonical: canonicalPath(lang, "/sql-client") },
     openGraph: { title, description, images: [image] },
     twitter: { card: "summary_large_image", title, description, images: [image.url] },
   };
