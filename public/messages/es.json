@@ -1,4 +1,9 @@
 {
+  "communityBanner": {
+    "intro": "¿Te gusta Dory?",
+    "star": "Danos una estrella en GitHub",
+    "follow": "Síguenos en X"
+  },
   "landing": {
     "heroTagline": "Flujo de trabajo nativo de IA",
     "heroTitle": "<brand>Dory</brand> Estudio de datos",

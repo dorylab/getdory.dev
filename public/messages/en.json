@@ -1,4 +1,9 @@
 {
+  "communityBanner": {
+    "intro": "Like Dory?",
+    "star": "Star us on GitHub",
+    "follow": "Follow us on X"
+  },
   "siteTitle": "Cockapoo Guide",
   "menu": "Menu",
   "aboutBreed": "About Breed",

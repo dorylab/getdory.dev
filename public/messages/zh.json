@@ -1,4 +1,9 @@
 {
+  "communityBanner": {
+    "intro": "喜欢 Dory？",
+    "star": "在 GitHub 上点星",
+    "follow": "在 X 上关注我们"
+  },
   "landing": {
     "heroTagline": "AI 原生工作流",
     "heroTitle": "<brand>Dory</brand> 数据工作室",

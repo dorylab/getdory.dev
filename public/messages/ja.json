@@ -1,4 +1,9 @@
 {
+  "communityBanner": {
+    "intro": "Dory が気に入ったら",
+    "star": "GitHub でスター",
+    "follow": "X でフォロー"
+  },
   "landing": {
     "heroTagline": "AI ネイティブのワークフロー",
     "heroTitle": "<brand>Dory</brand> データスタジオ",
