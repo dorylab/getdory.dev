@@ -134,6 +134,9 @@ export default async function FooterSection({ className, locale: localeProp }: F
             <a href="https://siftfox.com/tool/dory" target="_blank">
               <img src="https://siftfox.com/badges/live-light.svg" alt="Live on SiftFox" width="168" height="56" />
             </a>
+            <a href="https://newtoolsweekly.com/tool/dory" target="_blank" title="Ranked on NewToolsWeekly">
+              <img src="https://newtoolsweekly.com/badge/ranked-light.svg" alt="Ranked on NewToolsWeekly" width="258" height="56" />
+            </a>
             {isI18nEnabled ? <LanguageSwitcher /> : null}
           </div>
         </div>
