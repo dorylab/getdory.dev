@@ -3,12 +3,19 @@ import { getTranslations } from 'next-intl/server';
 
 import { canonicalPath, defaultLanguage, type Language } from '@/lib/i18n';
 
-export type MarketingOgPage = 'home' | 'blog' | 'download' | 'for-agents';
+export const marketingOgPages = ['home', 'blog', 'download', 'for-agents'] as const;
+export type MarketingOgPage = (typeof marketingOgPages)[number];
 
 const siteName = 'Dory';
-const homeOgImageVersion = 'sql-workspace-v4';
-const forAgentsOgImageVersion = '20260807-agent-workspace';
-export const homeOgImageSize = { width: 3600, height: 1890 };
+const workspaceSize = { width: 3600, height: 1890 };
+const standardSize = { width: 1200, height: 630 };
+const images = {
+  home: { size: workspaceSize, version: 'sql-workspace-v5' },
+  download: { size: workspaceSize, version: 'desktop-download-v2' },
+  blog: { size: standardSize, version: '' },
+  'for-agents': { size: standardSize, version: '20260807-agent-workspace' }
+} satisfies Record<MarketingOgPage, { size: typeof standardSize; version: string }>;
+
 const homeTitles: Partial<Record<Language, string>> = {
   en: 'Dory - SQL workspace for humans and agents',
   zh: 'Dory - 面向人类和 Agent 的 SQL 工作台',
@@ -18,17 +25,11 @@ const homeTitles: Partial<Record<Language, string>> = {
 
 export function getMarketingOgImage(page: MarketingOgPage, lang: string) {
   const localeSegment = lang === defaultLanguage ? '' : `/${lang}`;
-  const version =
-    page === 'home'
-      ? `?v=${homeOgImageVersion}`
-      : page === 'for-agents'
-        ? `?v=${forAgentsOgImageVersion}`
-        : '';
-
-  const size = page === 'home' ? homeOgImageSize : { width: 1200, height: 630 };
+  const { size, version } = images[page];
+  const suffix = version ? `?v=${version}` : '';
 
   return {
-    url: `/og${localeSegment}/pages/${page}/image.png${version}`,
+    url: `/og${localeSegment}/pages/${page}/image.png${suffix}`,
     ...size
   };
 }
@@ -50,14 +51,15 @@ export async function getMarketingOgContent(
   }
 
   if (page === 'download') {
-    const t = await getTranslations({ locale: lang, namespace: 'downloadCenter' });
+    const t = await getTranslations({ locale: lang });
 
     return {
-      title: t('title'),
-      description: t('description', { product: 'Dory' }),
-      site: siteName,
-      label: 'Download',
-      tone: 'default' as const
+      title: t('downloadCenter.title'),
+      description: t('downloadCenter.description', { product: siteName }),
+      tagline: t('downloadCenter.shareTagline'),
+      heading: t('landing.handoffHome.download'),
+      badge: ['macOS', 'Windows'] as const,
+      footerPath: canonicalPath(lang, '/download')
     };
   }
 
@@ -80,9 +82,9 @@ export async function getMarketingOgContent(
     title: homeTitles[locale] ?? homeTitles[defaultLanguage] ?? siteName,
     description: t('handoffHome.lead'),
     tagline: t('handoffHome.shareTagline'),
-    site: siteName,
-    label: t('moreFeatures.features.open-source.title'),
-    tone: 'default' as const
+    heading: siteName,
+    badge: [t('moreFeatures.features.open-source.title'), 'Apache 2.0'] as const,
+    footerPath: ''
   };
 }
 
@@ -95,6 +97,7 @@ export async function generateMarketingMetadata({
 }): Promise<Metadata> {
   const content = await getMarketingOgContent(page, lang);
   const image = { ...getMarketingOgImage(page, lang), alt: content.tagline };
+  const socialTitle = page === 'download' ? content.heading : content.title;
   const socialDescription = content.tagline ?? content.description;
   const title =
     content.title.includes(siteName) || page === 'home'
@@ -108,13 +111,13 @@ export async function generateMarketingMetadata({
       canonical: canonicalPath(lang, page === 'home' ? '' : `/${page}`)
     },
     openGraph: {
-      title: content.title,
+      title: socialTitle,
       description: socialDescription,
       images: [image]
     },
     twitter: {
       card: 'summary_large_image',
-      title: content.title,
+      title: socialTitle,
       description: socialDescription,
       images: [image]
     }

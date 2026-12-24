@@ -931,6 +931,7 @@
     "viewAllReleases": "Ver todas las descargas"
   },
   "downloadCenter": {
+    "shareTagline": "Escribe SQL y analiza datos con agentes de IA en tu escritorio.",
     "eyebrow": "Toda la plataforma",
     "title": "Descargar Dory",
     "description": "Descargue la última versión de{product}para su máquina, instálela a través de Homebrew o abra el archivo de versión completo en GitHub.",

@@ -13,26 +13,28 @@ export async function getOgLogoDataUrl() {
   return cachedLogoDataUrl;
 }
 
-// Noto subsets include the glyphs in shareTagline and the open-source label.
-// Refresh the matching subset when changing Chinese or Japanese card copy.
-export async function getHomeOgAssets(locale: Language) {
+// Refresh both Noto subsets when the homepage or download card copy changes.
+export async function getWorkspaceOgAssets(locale: Language) {
   const dir = path.join(process.cwd(), 'assets/og-fonts');
-  const [screenshot, medium, bold, cjk] = await Promise.all([
+  const noto = locale === 'zh' ? 'NotoSansSC' : locale === 'ja' ? 'NotoSansJP' : null;
+  const [screenshot, medium, bold, cjkMedium, cjkBold] = await Promise.all([
     readFile(path.join(process.cwd(), 'public/images/refunds', locale, 'share.jpg')),
     readFile(path.join(dir, 'Geist-Medium.ttf')),
     readFile(path.join(dir, 'Geist-Bold.ttf')),
-    locale === 'zh'
-      ? readFile(path.join(dir, 'NotoSansSC-Medium.ttf'))
-      : locale === 'ja'
-        ? readFile(path.join(dir, 'NotoSansJP-Medium.ttf'))
-        : undefined
+    noto && readFile(path.join(dir, `${noto}-Medium.ttf`)),
+    noto && readFile(path.join(dir, `${noto}-Bold.ttf`))
   ]);
 
   const fonts = [
     { name: 'Geist', data: medium, weight: 500 as const },
-    { name: 'Geist', data: bold, weight: 700 as const },
-    ...(cjk ? [{ name: 'Noto Sans', data: cjk, weight: 500 as const }] : [])
+    { name: 'Geist', data: bold, weight: 700 as const }
   ];
+  if (cjkMedium && cjkBold) {
+    fonts.push(
+      { name: 'Noto Sans', data: cjkMedium, weight: 500 },
+      { name: 'Noto Sans', data: cjkBold, weight: 700 }
+    );
+  }
 
   return {
     screenshotSrc: `data:image/jpeg;base64,${screenshot.toString('base64')}`,

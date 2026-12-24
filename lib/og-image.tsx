@@ -1,3 +1,4 @@
+import type { Language } from '@/lib/i18n';
 import Github from '@/components/logos/github';
 
 type DoryOgImageProps = {
@@ -313,18 +314,27 @@ export function DoryOgImage({
   );
 }
 
-export function HomeOgImage({
+export function WorkspaceOgImage({
   logoSrc,
   screenshotSrc,
+  heading,
   tagline,
-  label
+  badge,
+  footerPath,
+  isDownload,
+  locale
 }: {
   logoSrc: string;
   screenshotSrc: string;
+  heading: string;
   tagline: string;
-  label: string;
+  badge: readonly [string, string];
+  footerPath: string;
+  isDownload: boolean;
+  locale: Language;
 }) {
   const px = (value: number) => value * 3;
+  const headingSize = isDownload ? (locale === 'ja' ? 51 : 57) : 76;
 
   return (
     <div
@@ -343,11 +353,11 @@ export function HomeOgImage({
         style={{
           position: 'absolute',
           left: px(62),
-          top: px(58),
+          top: px(48),
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'flex-start',
-          width: px(450)
+          width: px(472)
         }}
       >
         <img
@@ -359,22 +369,22 @@ export function HomeOgImage({
         />
         <div
           style={{
-            marginTop: px(22),
-            fontSize: px(64),
+            marginTop: px(17),
+            fontSize: px(headingSize),
             fontWeight: 700,
             lineHeight: 1.1,
-            letterSpacing: px(-2.5)
+            letterSpacing: px(isDownload ? -1.5 : -2.5)
           }}
         >
-          Dory
+          {heading}
         </div>
         <div
           style={{
-            marginTop: px(16),
-            fontSize: px(29),
-            lineHeight: 1.35,
+            marginTop: px(13),
+            fontSize: px(35),
+            lineHeight: 1.25,
             textWrap: 'balance',
-            color: '#b6b1ae'
+            color: '#c6c2be'
           }}
         >
           {tagline}
@@ -384,28 +394,39 @@ export function HomeOgImage({
         style={{
           position: 'absolute',
           left: px(62),
-          top: px(466),
+          top: px(460),
           display: 'flex',
           alignItems: 'center',
           gap: px(13),
-          height: px(50),
+          height: px(58),
           padding: `0 ${px(20)}px`,
           border: `${px(1.5)}px solid #393634`,
-          borderRadius: px(25),
+          borderRadius: px(29),
           backgroundColor: '#100f0e',
           color: '#e5e2de',
-          fontSize: px(21)
+          fontSize: px(26)
         }}
       >
-        <span>{label}</span>
+        {isDownload && (
+          <svg width={px(27)} height={px(27)} viewBox="0 0 24 24" fill="none">
+            <path
+              d="M12 3v13m-6-6 6 6 6-6M4 20h16"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        )}
+        <span>{badge[0]}</span>
         <span style={{ color: '#827d79' }}>·</span>
-        <span>Apache 2.0</span>
+        <span>{badge[1]}</span>
       </div>
       <div
         style={{
           position: 'absolute',
-          top: px(111),
-          right: px(60),
+          top: px(116),
+          right: px(48),
           display: 'flex',
           overflow: 'hidden',
           borderRadius: px(18),
@@ -413,7 +434,7 @@ export function HomeOgImage({
           boxShadow: `0 ${px(24)}px ${px(52)}px rgba(0, 0, 0, 0.48)`
         }}
       >
-        <img src={screenshotSrc} alt="" width={px(594)} height={px(330)} />
+        <img src={screenshotSrc} alt="" width={px(576)} height={px(320)} />
       </div>
       <div
         style={{
@@ -428,14 +449,14 @@ export function HomeOgImage({
           backgroundColor: '#0f0e0d',
           borderTop: `${px(1)}px solid #34312f`,
           color: '#a8a39f',
-          fontSize: px(21)
+          fontSize: px(24)
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: px(12) }}>
-          <Github width={px(26)} height={px(26)} />
+          <Github width={px(29)} height={px(29)} />
           dorylab/dory
         </div>
-        <span>getdory.dev</span>
+        <span>{`getdory.dev${footerPath}`}</span>
       </div>
     </div>
   );

@@ -940,6 +940,7 @@
     "viewAllReleases": "查看所有下载"
   },
   "downloadCenter": {
+    "shareTagline": "在桌面上与 AI 智能体协作，编写 SQL 并分析数据。",
     "eyebrow": "全平台",
     "title": "下载 Dory",
     "description": "下载适合你设备的最新 {product}，通过 Homebrew 安装，或前往 GitHub 查看完整发布归档。",

@@ -1,16 +1,8 @@
-import { ImageResponse } from 'next/og';
 import { notFound } from 'next/navigation';
 
-import {
-  getMarketingOgContent,
-  homeOgImageSize,
-  type MarketingOgPage
-} from '@/lib/marketing-og';
-import { DoryOgImage, HomeOgImage } from '@/lib/og-image';
-import { getHomeOgAssets, getOgLogoDataUrl } from '@/lib/og-logo';
-
-const pages = ['home', 'blog', 'download', 'for-agents'] satisfies MarketingOgPage[];
-const lang = 'en';
+import { defaultLanguage } from '@/lib/i18n';
+import { marketingOgPages } from '@/lib/marketing-og';
+import { renderMarketingOgImage } from '@/lib/marketing-og-image';
 
 export const revalidate = false;
 
@@ -20,51 +12,14 @@ export async function GET(
 ) {
   const { page } = await params;
 
-  if (!isMarketingOgPage(page)) {
+  const target = marketingOgPages.find((value) => value === page);
+  if (!target) {
     notFound();
   }
 
-  const content = await getMarketingOgContent(page, lang);
-  const logoSrc = await getOgLogoDataUrl();
-
-  if (page === 'home') {
-    const { screenshotSrc, fonts } = await getHomeOgAssets(lang);
-
-    return new ImageResponse(
-      (
-        <HomeOgImage
-          logoSrc={logoSrc}
-          screenshotSrc={screenshotSrc}
-          tagline={content.tagline ?? content.title}
-          label={content.label}
-        />
-      ),
-      { ...homeOgImageSize, fonts }
-    );
-  }
-
-  return new ImageResponse(
-    (
-      <DoryOgImage
-        title={content.title}
-        description={content.description}
-        site={content.site}
-        label={content.label}
-        logoSrc={logoSrc}
-        tone={content.tone}
-      />
-    ),
-    {
-      width: 1200,
-      height: 630
-    }
-  );
+  return renderMarketingOgImage(target, defaultLanguage);
 }
 
 export function generateStaticParams() {
-  return pages.map((page) => ({ page }));
-}
-
-function isMarketingOgPage(page: string): page is MarketingOgPage {
-  return pages.includes(page as MarketingOgPage);
+  return marketingOgPages.map((page) => ({ page }));
 }

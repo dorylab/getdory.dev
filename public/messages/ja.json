@@ -931,6 +931,7 @@
     "viewAllReleases": "すべてのダウンロードを表示"
   },
   "downloadCenter": {
+    "shareTagline": "AI エージェントと SQL を書き、デスクトップでデータを分析。",
     "eyebrow": "すべてのプラットフォーム",
     "title": "ダウンロード",
     "description": "ご使用のマシン用の最新の{product}ビルドをダウンロードするか、Homebrew 経由でインストールするか、GitHub で完全なリリース アーカイブを開きます。",

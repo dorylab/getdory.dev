@@ -1249,6 +1249,7 @@
     "viewAllReleases": "View all downloads"
   },
   "downloadCenter": {
+    "shareTagline": "Write SQL and analyze data with AI agents on your desktop.",
     "eyebrow": "All Platform",
     "title": "Download Dory",
     "description": "Download the latest {product} build for your machine, install via Homebrew, or open the full release archive on GitHub.",
