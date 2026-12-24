@@ -407,6 +407,18 @@ export function getBlogSlugs() {
   );
 }
 
+export function getBlogLocales(slug: string): Language[] {
+  const normalizedSlug = normalizeContentSlug(slug);
+
+  return locales.filter((locale) =>
+    blogCollection.some(
+      (entry) =>
+        getBlogEntrySlug(entry.info.path) === normalizedSlug &&
+        getEntryLocale(entry.info.path) === locale,
+    ),
+  );
+}
+
 export function getBlogCategories() {
   return [
     {

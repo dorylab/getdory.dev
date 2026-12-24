@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-import { getBlogSlugs } from '@/lib/blog';
+import { getBlogLocales, getBlogSlugs } from '@/lib/blog';
 import { canonicalPath, defaultLanguage, locales } from '@/lib/i18n';
 import { policySlugs } from '@/lib/policies';
 import { getCanonicalDocUrl, source } from '@/lib/source';
@@ -103,10 +103,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { pathname: '/download', priority: 0.7 },
     { pathname: '/blog', priority: 0.7 },
     { pathname: '/policies', priority: 0.35 },
-    ...policySlugs.map((slug) => ({
-      pathname: `/policies/${slug}`,
-      priority: 0.3,
-    })),
   ] as const;
 
   const marketingEntries = marketingPaths.flatMap(({ pathname, priority }) => {
@@ -134,8 +130,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   const blogPostEntries = getBlogSlugs().flatMap((slug) => {
+    const availableLocales = getBlogLocales(slug);
+    if (!availableLocales.includes(defaultLanguage)) return [];
+
     const pathname = `/blog/${slug}`;
-    const alternates = locales.map((locale) => ({
+    const alternates = availableLocales.map((locale) => ({
       language: locale as SitemapLanguage,
       url: canonicalPath(locale, pathname)
     }));
@@ -150,7 +149,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       });
     }
 
-    return locales.map<SitemapEntry>((locale) => ({
+    return availableLocales.map<SitemapEntry>((locale) => ({
       url: absoluteUrl(canonicalPath(locale, pathname)),
       changeFrequency: 'monthly',
       priority: 0.6,
@@ -158,9 +157,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
   });
 
+  const policyEntries = policySlugs.map<SitemapEntry>((slug) => {
+    const pathname = `/policies/${slug}`;
+
+    return {
+      url: absoluteUrl(pathname),
+      changeFrequency: 'weekly',
+      priority: 0.3,
+      alternates: buildAlternates([
+        { language: defaultLanguage, url: pathname },
+        { language: 'x-default', url: pathname }
+      ])
+    };
+  });
+
   const uniqueEntries = new Map<string, SitemapEntry>();
 
-  for (const entry of [...marketingEntries, ...blogPostEntries, ...docEntries]) {
+  for (const entry of [
+    ...marketingEntries,
+    ...policyEntries,
+    ...blogPostEntries,
+    ...docEntries
+  ]) {
     uniqueEntries.set(entry.url, entry);
   }
 
