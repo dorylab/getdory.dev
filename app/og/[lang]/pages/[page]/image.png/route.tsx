@@ -8,7 +8,7 @@ import {
   type MarketingOgPage
 } from '@/lib/marketing-og';
 import { DoryOgImage, HomeOgImage } from '@/lib/og-image';
-import { getHomeOgHeroDataUrl, getOgLogoDataUrl } from '@/lib/og-logo';
+import { getHomeOgAssets, getOgLogoDataUrl } from '@/lib/og-logo';
 
 const pages = ['home', 'blog', 'download', 'for-agents'] satisfies MarketingOgPage[];
 
@@ -29,7 +29,7 @@ export async function GET(
   const logoSrc = await getOgLogoDataUrl();
 
   if (page === 'home') {
-    const screenshotSrc = await getHomeOgHeroDataUrl(locale);
+    const { screenshotSrc, fonts } = await getHomeOgAssets(locale);
 
     return new ImageResponse(
       (
@@ -37,9 +37,10 @@ export async function GET(
           logoSrc={logoSrc}
           screenshotSrc={screenshotSrc}
           tagline={content.tagline ?? content.title}
+          label={content.label}
         />
       ),
-      homeOgImageSize
+      { ...homeOgImageSize, fonts }
     );
   }
 

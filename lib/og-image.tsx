@@ -1,3 +1,5 @@
+import Github from '@/components/logos/github';
+
 type DoryOgImageProps = {
   title: string;
   description?: string;
@@ -311,151 +313,129 @@ export function DoryOgImage({
   );
 }
 
-const homeOgScale = 3;
-
 export function HomeOgImage({
   logoSrc,
   screenshotSrc,
   tagline,
+  label
 }: {
   logoSrc: string;
   screenshotSrc: string;
   tagline: string;
+  label: string;
 }) {
+  const px = (value: number) => value * 3;
+
   return (
     <div
       style={{
-        position: "relative",
-        display: "flex",
-        width: `${1200 * homeOgScale}px`,
-        height: `${630 * homeOgScale}px`,
-        overflow: "hidden",
-        background: "#050505",
-        color: "#f7f7f4",
-        fontFamily:
-          'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+        display: 'flex',
+        width: px(1200),
+        height: px(630),
+        backgroundColor: '#141312',
+        backgroundImage: 'radial-gradient(circle at 50% 0%, #302b29, #141312 66%)',
+        color: '#faf9f7',
+        fontFamily: 'Geist, Noto Sans',
+        fontWeight: 500
       }}
     >
       <div
         style={{
-          position: "absolute",
-          inset: 0,
-          background:
-            "radial-gradient(circle at 50% 14%, rgba(255, 255, 255, 0.07), transparent 28%), radial-gradient(circle at 50% 92%, rgba(54, 91, 155, 0.12), transparent 42%), linear-gradient(180deg, #050505 0%, #090a0d 100%)",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          opacity: 0.24,
-          backgroundImage:
-            "linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px)",
-          backgroundSize: `${52 * homeOgScale}px ${52 * homeOgScale}px`,
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          left: 62 * homeOgScale,
-          top: 132 * homeOgScale,
-          display: "flex",
-          width: 1076 * homeOgScale,
-          height: 676 * homeOgScale,
-          borderRadius: 28 * homeOgScale,
-          background: "#111317",
-          boxShadow: `0 ${32 * homeOgScale}px ${90 * homeOgScale}px rgba(0, 0, 0, 0.54)`,
+          position: 'absolute',
+          left: px(62),
+          top: px(58),
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'flex-start',
+          width: px(450)
         }}
       >
         <img
-          src={screenshotSrc}
-          alt="Dory SQL console"
-          width={1076 * homeOgScale}
-          height={676 * homeOgScale}
-          style={{
-            width: 1076 * homeOgScale,
-            height: 676 * homeOgScale,
-            objectFit: "cover",
-            objectPosition: "center top",
-          }}
+          src={logoSrc}
+          alt="Dory"
+          width={px(100)}
+          height={px(100)}
+          style={{ borderRadius: px(23), backgroundColor: '#fffbf8' }}
         />
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          top: 38 * homeOgScale,
-          display: "flex",
-          width: 1200 * homeOgScale,
-          height: 48 * homeOgScale,
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 12 * homeOgScale,
-        }}
-      >
         <div
           style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: 10 * homeOgScale,
+            marginTop: px(22),
+            fontSize: px(64),
+            fontWeight: 700,
+            lineHeight: 1.1,
+            letterSpacing: px(-2.5)
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              width: 36 * homeOgScale,
-              height: 36 * homeOgScale,
-              alignItems: "center",
-              justifyContent: "center",
-              overflow: "hidden",
-              borderRadius: 9 * homeOgScale,
-              background: "#ffffff",
-            }}
-          >
-            <img
-              src={logoSrc}
-              alt="Dory"
-              width={36 * homeOgScale}
-              height={36 * homeOgScale}
-              style={{
-                width: 36 * homeOgScale,
-                height: 36 * homeOgScale,
-                objectFit: "contain",
-              }}
-            />
-          </div>
-          <div
-            style={{
-              display: "flex",
-              fontSize: 38 * homeOgScale,
-              lineHeight: 1,
-              fontWeight: 850,
-              letterSpacing: 0,
-              textShadow: `0 ${12 * homeOgScale}px ${40 * homeOgScale}px rgba(0, 0, 0, 0.4)`,
-            }}
-          >
-            Dory
-          </div>
+          Dory
+        </div>
+        <div
+          style={{
+            marginTop: px(16),
+            fontSize: px(29),
+            lineHeight: 1.35,
+            textWrap: 'balance',
+            color: '#b6b1ae'
+          }}
+        >
+          {tagline}
         </div>
       </div>
       <div
         style={{
-          position: "absolute",
-          left: 92 * homeOgScale,
-          bottom: 18 * homeOgScale,
-          display: "flex",
-          maxWidth: 760 * homeOgScale,
-          color: "#ffffff",
-          fontSize: 29 * homeOgScale,
-          lineHeight: 1.2,
-          fontWeight: 700,
-          letterSpacing: 0,
-          textShadow: `0 ${2 * homeOgScale}px ${12 * homeOgScale}px rgba(0, 0, 0, 0.88)`,
+          position: 'absolute',
+          left: px(62),
+          top: px(466),
+          display: 'flex',
+          alignItems: 'center',
+          gap: px(13),
+          height: px(50),
+          padding: `0 ${px(20)}px`,
+          border: `${px(1.5)}px solid #393634`,
+          borderRadius: px(25),
+          backgroundColor: '#100f0e',
+          color: '#e5e2de',
+          fontSize: px(21)
         }}
       >
-        {tagline}
+        <span>{label}</span>
+        <span style={{ color: '#827d79' }}>·</span>
+        <span>Apache 2.0</span>
+      </div>
+      <div
+        style={{
+          position: 'absolute',
+          top: px(111),
+          right: px(60),
+          display: 'flex',
+          overflow: 'hidden',
+          borderRadius: px(18),
+          border: `${px(2)}px solid #423f3d`,
+          boxShadow: `0 ${px(24)}px ${px(52)}px rgba(0, 0, 0, 0.48)`
+        }}
+      >
+        <img src={screenshotSrc} alt="" width={px(594)} height={px(330)} />
+      </div>
+      <div
+        style={{
+          position: 'absolute',
+          bottom: 0,
+          width: '100%',
+          height: px(76),
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: `0 ${px(62)}px`,
+          backgroundColor: '#0f0e0d',
+          borderTop: `${px(1)}px solid #34312f`,
+          color: '#a8a39f',
+          fontSize: px(21)
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: px(12) }}>
+          <Github width={px(26)} height={px(26)} />
+          dorylab/dory
+        </div>
+        <span>getdory.dev</span>
       </div>
     </div>
   );

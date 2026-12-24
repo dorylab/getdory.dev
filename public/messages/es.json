@@ -24,6 +24,7 @@
     "allPlatform": "Toda la plataforma",
     "viewOnGitHub": "Ver en GitHub",
     "handoffHome": {
+      "shareTagline": "Un espacio donde personas y agentes de IA analizan datos en equipo.",
       "trustHeading": "Quienes confían en Dory también confían en",
       "category": "Un cliente SQL para personas y agentes",
       "title": "Tu agente ejecuta la consulta. Tú continúas desde ahí.",

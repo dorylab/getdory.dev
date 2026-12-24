@@ -24,6 +24,7 @@
     "allPlatform": "すべてのプラットフォーム",
     "viewOnGitHub": "GitHub で見る",
     "handoffHome": {
+      "shareTagline": "人と AI エージェントのためのデータ分析ワークスペース。",
       "trustHeading": "Dory ユーザーが信頼するブランド",
       "category": "人とエージェントのための SQL クライアント",
       "title": "エージェントが実行した SQL を、そのまま引き継ぐ。",

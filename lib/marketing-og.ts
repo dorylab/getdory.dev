@@ -6,7 +6,7 @@ import { canonicalPath, defaultLanguage, type Language } from '@/lib/i18n';
 export type MarketingOgPage = 'home' | 'blog' | 'download' | 'for-agents';
 
 const siteName = 'Dory';
-const homeOgImageVersion = 'work-report-localized-v3';
+const homeOgImageVersion = 'sql-workspace-v4';
 const forAgentsOgImageVersion = '20260807-agent-workspace';
 export const homeOgImageSize = { width: 3600, height: 1890 };
 const homeTitles: Partial<Record<Language, string>> = {
@@ -79,9 +79,9 @@ export async function getMarketingOgContent(
   return {
     title: homeTitles[locale] ?? homeTitles[defaultLanguage] ?? siteName,
     description: t('handoffHome.lead'),
-    tagline: t('handoffHome.title'),
+    tagline: t('handoffHome.shareTagline'),
     site: siteName,
-    label: 'SQL Workspace',
+    label: t('moreFeatures.features.open-source.title'),
     tone: 'default' as const
   };
 }
@@ -94,7 +94,8 @@ export async function generateMarketingMetadata({
   lang?: Language | string;
 }): Promise<Metadata> {
   const content = await getMarketingOgContent(page, lang);
-  const image = getMarketingOgImage(page, lang);
+  const image = { ...getMarketingOgImage(page, lang), alt: content.tagline };
+  const socialDescription = content.tagline ?? content.description;
   const title =
     content.title.includes(siteName) || page === 'home'
       ? { absolute: content.title }
@@ -108,14 +109,14 @@ export async function generateMarketingMetadata({
     },
     openGraph: {
       title: content.title,
-      description: content.description,
+      description: socialDescription,
       images: [image]
     },
     twitter: {
       card: 'summary_large_image',
       title: content.title,
-      description: content.description,
-      images: [image.url]
+      description: socialDescription,
+      images: [image]
     }
   };
 }

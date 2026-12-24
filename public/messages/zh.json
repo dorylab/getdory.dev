@@ -24,6 +24,7 @@
     "allPlatform": "全平台",
     "viewOnGitHub": "在 GitHub 上查看",
     "handoffHome": {
+      "shareTagline": "你与 AI 智能体协作的数据分析工作空间。",
       "trustHeading": "信赖 Dory 的人，也信赖这些品牌",
       "category": "面向人和 Agent 的 SQL 客户端",
       "title": "Agent 开始工作，你随时接手。",

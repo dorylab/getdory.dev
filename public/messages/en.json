@@ -264,6 +264,7 @@
     "allPlatform": "All Platform",
     "viewOnGitHub": "View on GitHub",
     "handoffHome": {
+      "shareTagline": "A data analysis workspace where people and AI agents work together.",
       "trustHeading": "Trusted by people who trust",
       "category": "A SQL client for humans and agents",
       "title": "Your agent runs the query. You take it from there.",
