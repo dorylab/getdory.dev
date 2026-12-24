@@ -10,6 +10,7 @@ import { MarketingLayout } from "@/components/marketing-layout";
 import { getMDXComponents } from "@/mdx-components";
 import {
   getBlogCategoryTitle,
+  getBlogLocales,
   getBlogPostBySlug,
   getBlogSlugs,
   getReleaseNoteBySlug,
@@ -104,8 +105,16 @@ export async function generateMetadata({
     return {};
   }
 
-  const postPath = blogSlug ? getBlogPostPath(blogSlug, locale) : undefined;
-  const image = blogSlug ? getBlogPostOgImage(blogSlug, locale) : undefined;
+  const canonicalLocale =
+    blogSlug && getBlogLocales(blogSlug).includes(locale)
+      ? locale
+      : defaultLanguage;
+  const postPath = blogSlug
+    ? getBlogPostPath(blogSlug, canonicalLocale)
+    : undefined;
+  const image = blogSlug
+    ? getBlogPostOgImage(blogSlug, canonicalLocale)
+    : undefined;
 
   return {
     title: post.title,

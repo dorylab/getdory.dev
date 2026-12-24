@@ -41,14 +41,7 @@ export async function generateMetadata({
     title: policy.title,
     description: policy.description,
     alternates: {
-      canonical: canonicalPath(locale, pathname),
-      languages: Object.fromEntries([
-        ...locales.map((language) => [
-          language,
-          canonicalPath(language, pathname),
-        ]),
-        ["x-default", pathname],
-      ]),
+      canonical: canonicalPath(defaultLanguage, pathname),
     },
     openGraph: {
       title: `${policy.title} | Dory`,
