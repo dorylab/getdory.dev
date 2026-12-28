@@ -1,12 +1,18 @@
 ---
 title: "公開"
-description: "パッケージ、発行者、必要権限、リリースノート、検証記録を審査に提出します。本番署名鍵はアプリ、ログ、依頼文に含めません。"
+description: "データソースには local.* 以外の固定 ID、発行者、package.json の description を設定します。両方のロックファイルと新しいバージョンを main にコミットします。許可を得てから公開します。"
 ---
 
 # 公開
 
-パッケージ、発行者、必要権限、リリースノート、検証記録を審査に提出します。本番署名鍵はアプリ、ログ、依頼文に含めません。
+データソースには `local.*` 以外の固定 ID、発行者、`package.json` の `description` を設定します。両方のロックファイルと新しいバージョンを `main` にコミットします。許可を得てから公開します。
 
-承認後に発行者が仮 URL を置換してカタログに署名します。各環境で導入、更新、無効化、再導入を確認します。Web/Docker は App Center を有効にし Headless は無効のままです。
+```bash
+gh workflow run ci.yml --ref main -f publish=true
+```
+
+ワークフローは macOS arm64、Linux x64、Linux arm64 向けのテストとビルドを実行し、検証用ハッシュと来歴証明を添えて GitHub に公開します。初回は生成した `<id>.registration.json` と `<id>.manifest.json` を [dorylab/dory-apps](https://github.com/dorylab/dory-apps) の `catalog/requests/` に提出します。管理者がリポジトリ、ワークフロー、マニフェストと権限を確認します。
+
+承認後のカタログ署名は App Center が行います。通常の更新は検証後に自動反映されます。権限、配布元、ワークフローなどの審査項目を変更したら再申請します。検証失敗時は前のカタログを維持します。旧チャネルは保持し、署名鍵をプラグインに保存しません。
 
 関連ガイド · [パッケージ化](/ja/docs/apps/packaging) · [権限](/ja/docs/apps/permissions)
