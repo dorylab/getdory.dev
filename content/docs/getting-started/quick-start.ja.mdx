@@ -1,43 +1,34 @@
 ---
 title: クイックスタート
-description: Dory を SQL ワークスペースとして試すか、MCP でエージェントを接続します。
+description: Hacker News のサンプルで Dory を試し、データベースへの接続や MCP 経由での Codex CLI、Claude Code の認可を行います。
 ---
 
 # クイックスタート
 
-目的に合う最短の手順を選んでください。
-
 ## ライブ SQL ワークスペースを試す
 
-[Dory ライブデモ](https://app.getdory.dev)を開き、**Sign in as demo** を選びます。インストールなしで Schema 探索、SQL 実行、結果確認、チャート作成を試せます。
+[Dory オンライン版](https://app.getdory.dev/sign-in)を開き、**アカウントなしで Dory を試す** を選びます。**データソース** で **Hacker News Demo** を選び、[最初のクエリを実行](/ja/docs/getting-started/first-query-in-3-minutes)して、全期間と最後の 7 日間の上位 5 ドメインを比較します。
 
 ## ローカル SQL ワークスペースを開始する
+
+macOS、Windows、Linux 用の [Dory Desktop をダウンロード](/ja/download)します。macOS では Homebrew からもインストールできます。
 
 ```bash
 brew install dorylab/dory/dory
 ```
 
-macOS または Windows 版は [GitHub Releases](https://github.com/dorylab/dory/releases)からもダウンロードできます。その後、Dory を開き、読み取り専用資格情報で接続を作成し、[データベース接続](/ja/docs/getting-started/connect-your-database)へ進みます。
+Dory を開き、サンプルデータを選ぶか、読み取り専用のアカウントで[データベースを接続](/ja/docs/getting-started/connect-your-database)します。
 
 ## ローカル エージェントを接続する
 
-Dory Desktop の **Settings → Agent Access** で MCP を有効にし、表示されたエンドポイントをクライアントへ追加します。既定値は次のとおりです。
+Codex CLI や Claude Code を同じ端末で使う場合は、Dory Desktop の **設定 → MCP サーバー** で **有効化** をオンにします。Desktop が現在のユーザーとチームの認可を管理します。クライアント用のコマンドをコピーし、[Desktop MCP の接続を確認](/ja/docs/agents/mcp-setup#desktop-mcp)してください。
 
-```text
-http://127.0.0.1:3318/api/mcp
-```
-
-```bash
-codex mcp add dory --url http://127.0.0.1:3318/api/mcp
-codex mcp list
-```
-
-Desktop の認可は Dory が管理するため、通常のユーザーは Bearer Token をコピーする必要がありません。standalone、headless、hosted の構成は [MCP セットアップ](/ja/docs/agents/mcp-setup)を参照してください。
+接続情報を Dory Web に保存している場合は、[Web ブリッジ](/ja/docs/agents/mcp-setup#hosted-dory-bridge)を使い、ブラウザーで要求された権限を確認して承認します。MCP の権限には書き込みが含まれる場合があります。**作業** の内蔵 AI を使う場合、外部クライアントの設定は不要です。
 
 ## Dory Web を実行する
 
-チームがブラウザーから利用する場合は Web Docker イメージを使います。必須シークレット、永続化、公開 URL を扱う [Docker ガイド](/ja/docs/deploy/docker)から開始してください。
+チームでインスタンスを共有するには、[Docker ガイド](/ja/docs/deploy/docker)に沿ってシークレット、永続ストレージ、公開 URL を設定します。
 
 ## 完了条件
 
-SQL ワークスペースまたは接続済み MCP クライアントが利用できれば完了です。[3 分で最初のクエリ](/ja/docs/getting-started/first-query-in-3-minutes)または [Agent Runs](/ja/docs/agents/agent-runs)へ進みます。
+サンプルの結果では `github.com` がどちらも 1 位で、全期間の投稿は 110 件、最後の 7 日間は 19 件です。エージェントを接続したら、まず利用できる接続の一覧を確認し、[分析の実行と結果の確認](/ja/docs/workflows/agent-database-analysis)に進みます。

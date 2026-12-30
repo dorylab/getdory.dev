@@ -1,4 +1,32 @@
 {
+  "siteFooter": {
+    "product": "製品",
+    "sqlClient": "SQL クライアント",
+    "forAgents": "エージェント連携",
+    "download": "ダウンロード",
+    "docs": "ドキュメント",
+    "blog": "ブログ",
+    "releases": "リリースノート",
+    "guides": "ガイド",
+    "quickStart": "クイックスタート",
+    "firstQuery": "最初の SQL クエリ",
+    "sqlWorkspace": "SQL ワークスペース",
+    "agentRuns": "エージェントの実行履歴",
+    "mcp": "MCP の設定",
+    "deploy": "デプロイ",
+    "selfHost": "セルフホスト",
+    "environment": "環境変数",
+    "auth": "認証",
+    "partners": "パートナー",
+    "legal": "法務",
+    "policies": "ポリシー",
+    "privacy": "プライバシーポリシー",
+    "terms": "利用規約",
+    "rules": "ルールとポリシー",
+    "contact": "お問い合わせ",
+    "email": "メール",
+    "openSource": "オープンソース"
+  },
   "communityBanner": {
     "intro": "Dory が気に入ったら",
     "star": "GitHub でスター",
@@ -25,21 +53,19 @@
     "viewOnGitHub": "GitHub で見る",
     "handoffHome": {
       "shareTagline": "人と AI エージェントのためのデータ分析ワークスペース。",
-      "trustHeading": "Dory ユーザーが信頼するブランド",
-      "category": "人とエージェントのための SQL クライアント",
-      "title": "エージェントが実行した SQL を、そのまま引き継ぐ。",
-      "lead": "Work でエージェントにレポートを作成してもらいましょう。グラフの元になった SQL を開いて編集し、新しい結果でレポートを再生成できます。",
+      "title": "あなたと AI エージェントの\nデータワークスペース",
+      "lead": "自分で SQL を書くことも、AI にレポートを任せることも。グラフの元の SQL を編集し、再実行して結果を更新できます。",
       "download": "Dory をダウンロード",
       "connect": "エージェントを接続",
       "demo": "オンラインで試す",
-      "question": "6 月の返金額と純収益",
-      "inspect": "Work",
-      "sql": "SQL を開く",
-      "rerun": "編集してレポートを再生成",
-      "inspectNote": "Work で 6 月のレポートを開き、週ごとの返金額と純収益を確認します。",
-      "sqlNote": "SQL の集計単位を週別から日別に変更して再実行すると、結果は 4 週分の 4 行から 28 日分の 28 行に変わります。",
-      "rerunNote": "Agent が作成した週次レポートの SQL を日別集計に変更してレポートを再生成すると、各日の返金額と純収益を確認できます。",
-      "human": "日々の SQL もこのワークスペースで。",
+      "question": "Hacker News の上位 10 位に入ったサイトは？",
+      "inspect": "レポート",
+      "sql": "SQL を編集",
+      "rerun": "グラフを更新",
+      "inspectNote": "エージェントが 720 回分の記録から重複を除いて集計しました。GitHub は 110 件で首位、BBC は 13 件で 5 位です。",
+      "sqlNote": "グラフの元の SQL を開き、対象をサンプルの最後の 7 日間に絞ります。同じ投稿は引き続き 1 回だけ数えます。",
+      "rerunNote": "再実行してグラフを更新すると、GitHub は 19 件で首位を維持し、BBC は 5 件で 2 位に上がりました。",
+      "human": "SQL を書いて結果を確認",
       "workspaceAlt": "複数のクエリタブを開いた SQL エディター。左にテーブル一覧、編集中のクエリの下に実行結果が表示されています。",
       "humanLink": "SQL クライアントを見る",
       "clientFeatures": {
@@ -65,19 +91,25 @@
         "description": "Notion から書き出した指標の定義、Google Drive の月次レビュー、GitHub のデータ辞書をひとつのナレッジベースにまとめます。データソースを関連付けて検証済みの SQL を保存すると、Agent は Work でチームの定義を参照して分析できます。",
         "imageAlt": "Dory のコマース分析用ナレッジ。GitHub、Google Drive、Notion エクスポートの各フォルダーと、純収益の定義および計算用 SQL が表示されています。"
       },
-      "agent": "いつものエージェントを接続。",
-      "agentText": "MCP でスキーマを調べ、読み取り専用の SQL を実行できます。クエリや結果、実行履歴は Dory の Agent Runs で確認できます。",
-      "guide": "MCP を設定",
+      "agent": "Codex や Claude Code でデータを調べる",
+      "agentText": "MCP 経由でエージェントを接続し、アクセス範囲を設定します。実行した SQL と結果は Agent Runs で確認できます。",
       "stack": "データベースを接続。",
-      "clickhouse": "ClickHouse の機能を見る",
       "selfhost": "Dory Web をセルフホスト",
       "start": "Dory を使い始める",
-      "q1": "自分で SQL を書けますか？",
-      "a1": "はい。データベースに接続し、新しい SQL タブでクエリを書いて実行できます。",
-      "q2": "エージェントは何ができますか？",
-      "a2": "スキーマを参照し、データベースに対して読み取り専用クエリを実行できます。作成・変更できるワークスペースのリソースは Dory の権限で決まります。",
+      "q1": "データベースがなくても試せますか？",
+      "a1": "ログイン画面でゲスト利用を選び、Hacker News Demo を開いてください。サンプル SQL は AI モデルなしで実行できます。",
+      "q2": "エージェントの接続は必須ですか？",
+      "a2": "SQL の実行やグラフの作成には不要です。Work でレポートを生成するには AI モデルが必要です。外部エージェントを使う場合は MCP で接続してアクセスを許可します。",
       "q3": "Desktop とセルフホストの Web 版はどう選びますか？",
-      "a3": "自分のパソコンで作業するなら Desktop、自社の環境でチームと共有するなら Dory Web を選んでください。"
+      "a3": "自分のパソコンで作業するなら Desktop、自社の環境でチームと共有するなら Dory Web を選んでください。",
+      "allSnapshots": "全 720 回分の投稿数（重複を除く）",
+      "lastWeek": "サンプルの最後の 7 日間",
+      "tryQuery": "Dory でこのクエリを実行する",
+      "agentLink": "エージェントの使い方を見る",
+      "desktopMcp": "ローカル MCP サーバー",
+      "webMcp": "認証付きブリッジ",
+      "sqlTagline": "SQL を書いてデータを分析。",
+      "agentTagline": "MCP で Codex や Claude Code を接続。"
     },
     "agentHome": {
       "hero": {
@@ -115,8 +147,8 @@
       },
       "humans": {
         "label": "SQL クライアント",
-        "title": "AI 搭載の SQL クライアント",
-        "description": "データベースの閲覧、SQL の作成、クエリ結果の管理に加え、AI を使ってデータを探索し、クエリを最適化して分析を完了できます。",
+        "title": "データを探索するための SQL クライアント",
+        "description": "PostgreSQL、MySQL、ClickHouse、DuckDB などに接続できます。テーブル名や列名の自動補完を使って SQL を書き、結果を行ごとに確認したり、グラフにしたりできます。",
         "cta": {
           "label": "次のクエリを始める準備はできましたか？",
           "title": "次のクエリを Dory で始めよう。",
@@ -124,8 +156,19 @@
           "download": "Dory をダウンロード",
           "github": "GitHub で見る"
         },
-        "metaTitle": "Dory SQL クライアント — AI 搭載のデータベースワークスペース",
-        "metaDescription": "Dory でデータベースを参照し、SQL を作成・保存し、クエリ履歴を開き直し、完全な ResultSet の確認、チャート作成、エクスポート、Agent との引き継ぎを行えます。",
+        "metaTitle": "Dory SQL クライアント | PostgreSQL、MySQL、ClickHouse、DuckDB に対応",
+        "metaDescription": "Dory でテーブル名や列名を補完しながら SQL を書き、結果を確認してグラフを作成。Hacker News のサンプルをオンラインで試すか、デスクトップ版をダウンロードできます。",
+        "example": {
+          "support": "対応データベースの一覧",
+          "tryOnline": "オンラインで試す",
+          "imageAlt": "Hacker News のサンプルの最後の 7 日間を集計した Dory の SQL エディターとドメイン別の順位",
+          "title": "Hacker News の上位 10 件に入った投稿が最も多いドメインは？",
+          "instructions": "Dory で Hacker News Demo を開き、クエリタブで次の SQL を実行します。720 回のスナップショットに同じ投稿が何度現れても、DISTINCT で 1 件と数え、投稿数が多い順に 5 ドメインを表示します。",
+          "queryLabel": "上位 10 件に入った投稿数を重複を除いてドメイン別に集計する SQL",
+          "caption": "重複を除いた投稿数、2026 年 6 月 21 日〜7 月 21 日",
+          "followUp": "最後の 7 日間に絞ると、bbc.com は 5 件で 5 位から 2 位に上がります。domain をカテゴリ、distinct_posts を値にして棒グラフで順位を比べてみましょう。",
+          "guide": "3 分ガイドで 2 つのクエリを試す"
+        },
         "workspace": {
           "completionTitle": "コンテキストを理解する SQL エディター",
           "completionDescription": "Dory は Monaco Editor、ANTLR4 ベースのパーサー、接続先のライブメタデータ、方言を意識した言語サポートを組み合わせています。固定の単語リストではなく、記述中のステートメントに合わせて候補が変化します。",
@@ -390,23 +433,22 @@
         "statement": "人と Agent が交換するのは、スクリーンショットやコピーした SQL、チャット要約ではありません。同じ基盤ワークスペースで作業します。"
       },
       "agents": {
-        "label": "For Agents",
+        "metaTitle": "Dory MCP で Codex や Claude Code に接続して SQL を確認",
+        "metaDescription": "Codex や Claude Code を MCP 経由で Dory に接続します。デスクトップ版と Web 版のブリッジの設定方法や、実行履歴から保存済みの SQL と結果を確認する手順を紹介します。",
+        "label": "外部エージェント",
         "hero": {
-          "title": "AI エージェントのために作られたデータワークスペース",
-          "description": "AI エージェントに、永続的なデータベースアクセス、構造化された成果物、そしてデータを考察する場所を提供します。",
-          "primaryCta": "Dory MCP をインストール",
-          "secondaryCta": "Agent Runs を見る",
+          "title": "Codex や Claude Code を Dory に接続",
+          "description": "MCP を通じて、指定したデータベースをエージェントに調べてもらえます。SQL と結果を Dory に保存するよう依頼すれば、数値を確かめたり、条件を変えて再実行したりできます。",
+          "primaryCta": "MCP 設定ガイドを開く",
+          "secondaryCta": "実行履歴の使い方",
           "runBadge": "完了した Agent Run",
           "imageAlt": "接続、スキーマ探索、SQL、ResultSet、知見を表示する Dory Agent Run の詳細画面",
-          "imageCaption": "実際の Dory Agent Run。SQL、結果、知見がひとつの確認可能な履歴として残ります。"
+          "imageCaption": "完了したタスクを開くと、分析結果とエージェントが保存したワークスペースのタブを確認できます。"
         },
         "context": {
-          "eyebrow": "ワークスペース文脈を持つ MCP",
-          "title": "接続だけでなく、文脈をエージェントへ。",
-          "description": "一般的な MCP は SQL を実行して行を返します。Dory は現在の作業、スキーマ、保存済みの知識、結果の参照を同じワークスペースに保ちます。",
-          "temporaryLabel": "一時的なデータベース MCP",
-          "temporaryResult": "行を返して文脈を失う",
-          "doryLabel": "Dory Workspace Context",
+          "eyebrow": "ワークスペースの情報",
+          "title": "エージェントが参照できる情報",
+          "description": "Dory は現在のユーザーと許可の範囲に応じて接続やツールを提供します。エージェントはこれらの情報から SQL を作成し、検証用に手順を保存できます。",
           "items": [
             { "title": "接続", "description": "現在のデータソースと安全な実行境界。" },
             { "title": "スキーマメタデータ", "description": "テーブル、列、型、リレーション。" },
@@ -417,11 +459,9 @@
           ]
         },
         "artifacts": {
-          "eyebrow": "第一級の出力",
-          "title": "ResultSet は第一級の AI 成果物です",
-          "description": "エージェントは答えを返すだけではありません。確認、再利用、可視化、エクスポートができる構造化されたデータ成果物を作成します。",
-          "transientLabel": "一般的な MCP",
-          "lostLabel": "失われる",
+          "eyebrow": "保存した結果",
+          "title": "結果の出所をたどる",
+          "description": "保存した結果セットには、取得した行と SQL、データソースが紐づきます。グラフ作成やエクスポートの前に、プレビューとメタデータを確認できます。",
           "files": [
             { "title": "manifest.json", "description": "成果物の識別子、状態、保存情報。" },
             { "title": "schema.arrow", "description": "列名と型の機械可読なスキーマ。" },
@@ -430,44 +470,43 @@
             { "title": "metadata / lineage", "description": "生成元の SQL、接続、Run への追跡情報。" }
           ],
           "createdBy": "Agent が作成",
-          "exampleMeta": "上位 100 顧客 · 1,000 万件の注文を分析",
+          "exampleMeta": "5 ドメイン · 720 回のランキングのスナップショット",
           "actions": ["Dory で開く", "フィルター", "チャート", "エクスポート", "分析を継続"]
         },
         "runs": {
-          "eyebrow": "永続的な Run 履歴",
-          "title": "すべての Agent Run に、確認可能な履歴が残ります。",
-          "description": "Run は実行ステップ、失敗や中間の試行、生成 SQL、ResultSet 参照、最終的な知見をひとつの読みやすい記録にまとめます。",
+          "eyebrow": "Hacker News Demo",
+          "title": "Dory で回答を検証する",
+          "description": "エージェントからサンプルの接続が見えたら、Codex や Claude Code で次のように依頼します。",
+          "prompt": "Dory で Hacker News Demo を使って Agent Run を作成してください。すべてのスナップショットを対象に、上位 10 件に入った投稿が多い 5 ドメインを読み取り専用 SQL で求めてください。同じ投稿は 1 回だけ数えます。SQL と結果をワークスペースのタブに保存し、実行を完了してください。",
+          "exampleLink": "サンプルの SQL と結果を見比べる",
           "features": [
-            "スキーマ探索とツール呼び出しを追跡",
-            "失敗と中間の SQL 試行を確認",
-            "知見を生成元の結果までたどる",
-            "同じ Run からワークスペースを開く"
+            "Dory の「エージェント実行」で完了したタスクを選びます。",
+            "「ワークスペースを開く」を選び、エージェントが保存したタブを探します。",
+            "同じ投稿を 1 件と数えているか確認します。先頭の行は github.com の 110 件です。"
           ],
           "imageAlt": "状態、データソース、成果物を表示する Dory Agent Runs 一覧"
         },
         "handoff": {
           "eyebrow": "人との引き継ぎ",
-          "title": "Agent の推論から、人との共同作業へ",
-          "description": "Agent と人が、同じ SQL、ResultSet、Run の文脈を開きます。人は推論を確認し、クエリを編集し、次の分析を続けられます。",
+          "title": "条件を変えて順位の変化を確認",
+          "description": "スナップショットを最後の 7 日間に絞り、SQL を再実行します。bbc.com は 5 位から 2 位に上がりましたか？ 上位に入った 5 件の投稿も調べてみましょう。",
           "steps": ["Agent の分析", "ワークスペースを開く", "人が確認", "SQL を編集", "フィルター / チャートを調整", "エクスポートまたは継続"],
           "imageAlt": "Agent が生成した SQL と ResultSet を人が確認できる Dory ワークスペース"
         },
         "runtime": {
-          "eyebrow": "CLI とヘッドレス実行",
-          "title": "エージェントが動く場所なら、どこでも Dory を実行",
-          "description": "コーディングエージェントや独自の自動化に、Dory のワークスペースを stdio または HTTP MCP で接続します。",
-          "agents": ["Codex", "Claude Code", "Cursor", "Custom Agent"],
-          "transports": ["stdio MCP", "HTTP MCP"],
-          "modes": [
-            { "title": "standalone", "description": "エージェントのそばで完全にヘッドレスで実行。" },
-            { "title": "desktop", "description": "Dory Desktop の接続とワークスペースを再利用。" },
-            { "title": "self-hosted", "description": "チーム管理の Dory 環境に接続。" }
-          ]
+          "eyebrow": "MCP の設定",
+          "title": "データソースを登録した環境を選ぶ",
+          "description": "自分のアカウントに利用権限のある接続を選びます。クエリを実行する前に、エージェントから見えるデータソースを確認してください。",
+          "desktop": "エージェントと同じパソコンで「設定 → MCP サーバー」を開き、「有効化」をオンにします。表示されたローカル HTTP アドレスを Codex または Claude Code に追加し、Dory Desktop は起動したままにします。",
+          "desktopGuide": "デスクトップ版の設定手順",
+          "web": "「設定 → MCP サーバー」でサーバーのアドレスをコピーします。Dory CLI でログインし、ブラウザーで権限を確認して承認します。エージェントがローカルブリッジを起動するよう設定します。",
+          "webGuide": "Web 版のブリッジ設定手順",
+          "headlessGuide": "CLI で Dory を単独で実行する"
         },
         "capabilities": {
           "eyebrow": "ワークフロー全体",
-          "title": "AI データワークフローのために設計",
-          "description": "データベースの探索から、確認可能な成果物と人への引き継ぎまで。",
+          "title": "エージェントに依頼できること",
+          "description": "実行できる操作は、利用を許可したツールと権限によって異なります。",
           "taskLabel": "タスク",
           "detailLabel": "Dory の役割",
           "supportLabel": "対応",
@@ -485,10 +524,10 @@
         },
         "privacy": {
           "eyebrow": "プライバシーと制御",
-          "title": "データはあなたの管理下に",
+          "title": "エージェントのアクセス範囲を決める",
           "description": "エージェントのデータアクセス、モデルプロバイダー、実行環境を、明確な境界の中で選択できます。",
           "items": [
-            { "title": "読み取り専用 SQL の強制", "description": "Agent の SQL は読み取り専用として検証され、実行は有界です。データベース側でも読み取り専用アカウントを推奨します。" },
+            { "title": "データベース権限", "description": "分析には読み取り専用のデータベースロールを使います。他のツールは、ツールとデータベースの両方で許可されていれば、データを変更できます。" },
             { "title": "ローカルまたはヘッドレス", "description": "Dory Desktop の近く、スタンドアロン CLI、または自分で管理する環境で実行できます。" },
             { "title": "AI プロバイダーを選択", "description": "自分の AI プロバイダーとモデルを使い、組織の要件に合わせられます。" },
             { "title": "独立した制御境界", "description": "データベース権限、Dory の実行、AI プロバイダーの監査を別々のレイヤーとして管理できます。" }
@@ -497,10 +536,10 @@
         },
         "cta": {
           "eyebrow": "最初のワークフロー",
-          "title": "最初のデータエージェントを作る",
+          "title": "最初の分析を依頼する",
           "description": "Dory MCP を接続し、エージェントにデータベース探索、分析、確認可能な作業の保存を任せましょう。",
-          "primary": "始める",
-          "secondary": "MCP ドキュメントを見る"
+          "primary": "分析の手順を確認",
+          "secondary": "MCP 設定ガイドを開く"
         }
       },
       "workspace": {
@@ -931,6 +970,8 @@
     "viewAllReleases": "すべてのダウンロードを表示"
   },
   "downloadCenter": {
+    "chooseOnGitHub": "GitHub で選択",
+    "choosePlatform": "OS を選択",
     "shareTagline": "AI エージェントと SQL を書き、デスクトップでデータを分析。",
     "eyebrow": "すべてのプラットフォーム",
     "title": "ダウンロード",

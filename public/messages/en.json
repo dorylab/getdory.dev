@@ -1,4 +1,32 @@
 {
+  "siteFooter": {
+    "product": "Product",
+    "sqlClient": "SQL Client",
+    "forAgents": "For Agents",
+    "download": "Download",
+    "docs": "Docs",
+    "blog": "Blog",
+    "releases": "Release notes",
+    "guides": "Guides",
+    "quickStart": "Quick start",
+    "firstQuery": "First SQL query",
+    "sqlWorkspace": "SQL workspace",
+    "agentRuns": "Agent runs",
+    "mcp": "MCP setup",
+    "deploy": "Deploy",
+    "selfHost": "Self-hosting",
+    "environment": "Environment variables",
+    "auth": "Authentication",
+    "partners": "Partners",
+    "legal": "Legal",
+    "policies": "Policies",
+    "privacy": "Privacy policy",
+    "terms": "Terms of service",
+    "rules": "Rules and policies",
+    "contact": "Connect",
+    "email": "Email",
+    "openSource": "Open source"
+  },
   "communityBanner": {
     "intro": "Like Dory?",
     "star": "Star us on GitHub",
@@ -265,21 +293,19 @@
     "viewOnGitHub": "View on GitHub",
     "handoffHome": {
       "shareTagline": "A data analysis workspace where people and AI agents work together.",
-      "trustHeading": "Trusted by people who trust",
-      "category": "A SQL client for humans and agents",
-      "title": "Your agent runs the query. You take it from there.",
-      "lead": "Let your agent build a report in Work. Open the SQL behind a chart, edit the query, and create a new report version with the results.",
+      "title": "A data workspace for you and your AI agents",
+      "lead": "Write SQL or let an agent build a report. Open the query behind a chart, edit it, and rerun it to update the results.",
       "download": "Download Dory",
       "connect": "Connect my agent",
       "demo": "Try Dory online",
-      "question": "June refunds and net revenue",
-      "inspect": "Work",
-      "sql": "Open SQL",
-      "rerun": "Edit and regenerate report",
-      "inspectNote": "Open the June refunds and net revenue report in Work to see the weekly trend.",
-      "sqlNote": "Change the SQL grouping from week to day and rerun the query. The result grows from 4 weekly rows to 28 daily rows.",
-      "rerunNote": "Change the SQL in the agent’s weekly report to group orders by day, then regenerate the report to see refunds and net revenue for each day.",
-      "human": "Your everyday SQL workspace.",
+      "question": "Which sites made the Hacker News top 10?",
+      "inspect": "Agent report",
+      "sql": "Edit SQL",
+      "rerun": "Updated chart",
+      "inspectNote": "The agent counts each post once across 720 snapshots. GitHub leads with 110 posts. BBC ranks fifth with 13.",
+      "sqlNote": "Open the chart’s SQL and limit the query to the last seven days in the sample. Keep counting each post only once.",
+      "rerunNote": "Run the query and update the chart. GitHub still leads with 19 posts. BBC moves up to second with 5.",
+      "human": "Write and run your own SQL",
       "workspaceAlt": "SQL editor with several query tabs, the database tables on the left, and results below the active query.",
       "humanLink": "Explore the SQL client",
       "clientFeatures": {
@@ -305,19 +331,25 @@
         "description": "Bring metric definitions exported from Notion, reviews from Google Drive, and a data dictionary from GitHub into one knowledge base. Link your data sources and save verified SQL so your agent can use the team’s definitions in Work.",
         "imageAlt": "Dory’s commerce knowledge base with GitHub, Google Drive, and Notion export folders open beside the net revenue definition and SQL."
       },
-      "agent": "Bring the agent you already use.",
-      "agentText": "Connect through MCP to explore schemas and run read-only SQL. Open Agent Runs in Dory to review the queries, results, and execution history.",
-      "guide": "Set up MCP",
+      "agent": "Bring Codex or Claude Code into Dory",
+      "agentText": "Connect your agent through MCP. Choose what it can access, then review the SQL it ran and the results in Agent Runs.",
       "stack": "Connect your database.",
-      "clickhouse": "Explore ClickHouse features",
       "selfhost": "Self-host Dory Web",
       "start": "Get started with Dory",
-      "q1": "Can I write my own SQL?",
-      "a1": "Yes. Open a connection, create a SQL tab, and run your query directly in Dory.",
-      "q2": "What can my agent do?",
-      "a2": "It can inspect schemas and run read-only queries against your database. Its Dory permissions determine which workspace resources it can create or change.",
+      "q1": "Can I try Dory without a database?",
+      "a1": "Yes. Choose the guest option on the sign-in page and open Hacker News Demo. You can run the sample SQL without an AI model.",
+      "q2": "Do I need an AI agent to use Dory?",
+      "a2": "No. The editor and charts work on their own. To generate reports in Work, you need access to an AI model. To use an external agent, connect and authorize it through MCP.",
       "q3": "Should I download Desktop or self-host Web?",
-      "a3": "Choose Desktop for a workspace on your computer. Deploy Dory Web when your team needs a shared instance on your infrastructure."
+      "a3": "Choose Desktop for a workspace on your computer. Deploy Dory Web when your team needs a shared instance on your infrastructure.",
+      "allSnapshots": "Distinct posts across all 720 snapshots",
+      "lastWeek": "Last 7 days of the sample",
+      "tryQuery": "Run this example in Dory",
+      "agentLink": "Explore Dory for agents",
+      "desktopMcp": "Local MCP server",
+      "webMcp": "Authorized bridge",
+      "sqlTagline": "Write SQL and chart your query results.",
+      "agentTagline": "Connect Codex or Claude Code through MCP."
     },
     "agentHome": {
       "hero": {
@@ -355,8 +387,8 @@
       },
       "humans": {
         "label": "SQL Client",
-        "title": "AI-enhanced SQL client",
-        "description": "Browse databases, write SQL, manage query results, and use AI to explore data, optimize queries, and complete analyses.",
+        "title": "A SQL client for exploring your data",
+        "description": "Connect to PostgreSQL, MySQL, ClickHouse, DuckDB and more. Write SQL with schema-aware autocomplete, inspect the rows and turn your results into a chart.",
         "cta": {
           "label": "Ready for the next query?",
           "title": "Start your next query with Dory.",
@@ -364,8 +396,19 @@
           "download": "Download Dory",
           "github": "View on GitHub"
         },
-        "metaTitle": "Dory SQL Client — AI-assisted database workspace",
-        "metaDescription": "Browse databases, write and save SQL, reopen query history, inspect complete result sets, create charts, export data, and continue agent work in Dory.",
+        "metaTitle": "Dory SQL Client for PostgreSQL, MySQL, ClickHouse and DuckDB",
+        "metaDescription": "Write SQL with autocomplete, review rows and chart results in Dory. Try a Hacker News query online or download the desktop SQL client.",
+        "example": {
+          "support": "See supported databases",
+          "tryOnline": "Try online",
+          "imageAlt": "Dory SQL editor and query results for the final seven days of the Hacker News demo",
+          "title": "Which five domains had the most posts in the Hacker News top ten?",
+          "instructions": "Open Hacker News Demo in Dory and run this SQL in a query tab. A post may appear in several of the 720 snapshots. DISTINCT counts it once per domain.",
+          "queryLabel": "SQL to rank domains by distinct top-ten posts",
+          "caption": "Distinct posts, June 21 – July 21, 2026",
+          "followUp": "Limit the query to the final seven days and bbc.com moves from fifth to second with five posts. Plot domain against distinct_posts to compare the rankings.",
+          "guide": "Run both queries in the three-minute guide"
+        },
         "workspace": {
           "completionTitle": "A context-aware SQL editor",
           "completionDescription": "Dory combines Monaco Editor with an ANTLR4-powered parser, live connection metadata, and dialect-aware language support. Suggestions adapt to the statement you are writing instead of coming from a static keyword list.",
@@ -630,23 +673,22 @@
         "statement": "Humans and agents do not exchange screenshots, copied SQL, or chat summaries. They work on the same underlying workspace."
       },
       "agents": {
-        "label": "For Agents",
+        "metaTitle": "Dory MCP for Codex and Claude Code | Review agent SQL",
+        "metaDescription": "Connect Codex or Claude Code to Dory through MCP. Set up Desktop or the Dory Web bridge, then open an Agent Run to inspect saved SQL and results.",
+        "label": "External agents",
         "hero": {
-          "title": "The data workspace built for AI agents",
-          "description": "Give AI agents persistent database access, structured artifacts, and a place to reason about data.",
-          "primaryCta": "Install Dory MCP",
-          "secondaryCta": "See Agent Runs",
+          "title": "Connect Codex or Claude Code to Dory",
+          "description": "Use MCP to let your agent explore a database you choose. Ask it to leave the SQL and results in Dory so you can check the numbers and rerun the query.",
+          "primaryCta": "Open MCP setup guide",
+          "secondaryCta": "How Agent Runs work",
           "runBadge": "Completed Agent Run",
           "imageAlt": "Dory Agent Run detail with findings, execution steps, result sets, and an Open Workspace action",
-          "imageCaption": "A completed Agent Run keeps its findings, SQL, and workspace together."
+          "imageCaption": "Open a completed run to see its findings and the workspace tabs the agent saved."
         },
         "context": {
-          "eyebrow": "MCP with workspace context",
-          "title": "Give agents context, not just connections.",
-          "description": "A database connection is only the beginning. Dory gives every task an active work context that keeps schema, SQL, results, and reusable workspace state together.",
-          "temporaryLabel": "Temporary database MCP",
-          "temporaryResult": "Rows return to chat. Context ends here.",
-          "doryLabel": "Dory agent workflow",
+          "eyebrow": "Workspace context",
+          "title": "What can your agent use?",
+          "description": "Dory exposes the connections and tools available to the current user and grant. The agent can use this context to build a query and save the steps for review.",
           "items": [
             {
               "title": "Connections",
@@ -675,11 +717,9 @@
           ]
         },
         "artifacts": {
-          "eyebrow": "First-class outputs",
-          "title": "Result Sets are first-class AI artifacts",
-          "description": "Agents do not just return answers. Every useful query can create a durable ResultSet that stays attached to its SQL, execution context, and workspace.",
-          "transientLabel": "The usual MCP response",
-          "lostLabel": "Lost after the chat",
+          "eyebrow": "Saved results",
+          "title": "See where a result came from",
+          "description": "A saved result set links the returned rows to the SQL and data source. Check its preview and metadata before you chart or export the data.",
           "files": [
             {
               "title": "manifest.json",
@@ -703,53 +743,43 @@
             }
           ],
           "createdBy": "Created by Agent",
-          "exampleMeta": "Top 100 customers · analyzed 10M orders",
+          "exampleMeta": "5 domains · 720 ranking snapshots",
           "actions": ["Open in Dory", "Filter", "Chart", "Export", "Continue analysis", "Inspect metadata"]
         },
         "runs": {
-          "eyebrow": "Persistent run history",
-          "title": "Every agent run leaves an inspectable trail.",
-          "description": "Queries, result references, findings, execution steps, and failures stay together as a readable run—not buried in an agent transcript.",
+          "eyebrow": "Hacker News Demo",
+          "title": "Check the answer in Dory",
+          "description": "If your agent can see the demo connection, try this prompt in Codex or Claude Code.",
+          "prompt": "Use Dory to start an Agent Run on Hacker News Demo. With read-only SQL, find the five domains with the most distinct posts in the top ten across all snapshots. Save the SQL and results in a workspace tab and finish the run.",
+          "exampleLink": "Compare with the sample SQL and results",
           "features": [
-            "Review every query, failure, and intermediate attempt",
-            "Open generated findings and ResultSet references",
-            "See the connection, status, duration, and generated tabs",
-            "Resume the task from the same durable work context"
+            "In Dory, open Agent Runs and select the completed task.",
+            "Choose Open Workspace and find the tab the agent saved.",
+            "Check that each post counts once. The first row should be github.com with 110 posts."
           ],
           "imageAlt": "Dory Agent Runs list with run status, data source, findings preview, and Open Workspace action"
         },
         "handoff": {
           "eyebrow": "Human handoff",
-          "title": "From Agent reasoning to human collaboration",
-          "description": "Agents work faster when people can inspect the same context. Open the generated workspace to verify the SQL, adjust the analysis, and deliver the result.",
+          "title": "Edit the query and check what changes",
+          "description": "Limit the rankings to the last seven days of snapshots and rerun the SQL. Does bbc.com move from fifth place to second? Check the five posts behind that result.",
           "steps": ["Agent analysis", "Open workspace", "Human review", "Edit SQL", "Filter or chart", "Export or continue"],
           "imageAlt": "Dory Agent Run opened as an editable SQL workspace with generated tabs and handoff controls"
         },
         "runtime": {
-          "eyebrow": "CLI and headless runtime",
-          "title": "Run Dory anywhere your agents run",
-          "description": "Use the same Dory workflow from a local coding agent, a long-running HTTP service, CI, or a shared self-hosted environment.",
-          "agents": ["Codex", "Claude Code", "Cursor", "Custom Agent"],
-          "transports": ["stdio MCP", "HTTP MCP"],
-          "modes": [
-            {
-              "title": "standalone",
-              "description": "Independent state under ~/.dory for headless servers, CI, and automation."
-            },
-            {
-              "title": "desktop",
-              "description": "Reuse Dory Desktop connections and workspace state through the local runtime."
-            },
-            {
-              "title": "self-hosted",
-              "description": "Share the application database and encrypted connection state with Dory Web."
-            }
-          ]
+          "eyebrow": "MCP setup",
+          "title": "Where do you use Dory?",
+          "description": "Start with a connection your account can access. Check which data sources the agent can see before you run a query.",
+          "desktop": "On the same computer as your agent, open Settings → MCP Server and select Enable. Add the local HTTP address shown in Dory to Codex or Claude Code. Keep Dory Desktop running.",
+          "desktopGuide": "Set up Desktop MCP",
+          "web": "In Settings → MCP Server, copy the server address. Use the Dory CLI to sign in, check the requested access in your browser, then configure your agent to start the local bridge.",
+          "webGuide": "Set up the Web bridge",
+          "headlessGuide": "Run the standalone CLI without Desktop"
         },
         "capabilities": {
           "eyebrow": "Built for AI data workflows",
-          "title": "One layer from discovery to delivery",
-          "description": "Dory covers the full path between an agent question and a result a person can trust, edit, and share.",
+          "title": "What you can ask an agent to do",
+          "description": "The available actions depend on the tools and permissions you grant.",
           "taskLabel": "Task",
           "detailLabel": "How Dory handles it",
           "supportLabel": "Support",
@@ -791,12 +821,12 @@
         },
         "privacy": {
           "eyebrow": "Privacy and control",
-          "title": "Your data stays under your control",
+          "title": "Choose what the agent can access",
           "description": "Choose where Dory runs, which credentials an agent can use, and which AI provider—if any—receives context.",
           "items": [
             {
-              "title": "Read-only SQL enforcement",
-              "description": "Agent SQL is validated as read-only. Use read-only database credentials as the final production boundary."
+              "title": "Database permissions",
+              "description": "Use a read-only database role for analysis. Other tools can change data if their permissions and the database role allow it."
             },
             {
               "title": "Local or self-hosted",
@@ -815,10 +845,10 @@
         },
         "cta": {
           "eyebrow": "Start with a real workflow",
-          "title": "Build your first data agent",
+          "title": "Try your first Agent Run",
           "description": "Connect one database, inspect its schema, run a read-only analysis, and open the finished work in Dory.",
-          "primary": "Get Started",
-          "secondary": "View MCP Docs"
+          "primary": "Follow the analysis walkthrough",
+          "secondary": "Open MCP setup guide"
         }
       },
       "workspace": {
@@ -1249,6 +1279,8 @@
     "viewAllReleases": "View all downloads"
   },
   "downloadCenter": {
+    "chooseOnGitHub": "Choose on GitHub",
+    "choosePlatform": "Choose your platform",
     "shareTagline": "Write SQL and analyze data with AI agents on your desktop.",
     "eyebrow": "All Platform",
     "title": "Download Dory",

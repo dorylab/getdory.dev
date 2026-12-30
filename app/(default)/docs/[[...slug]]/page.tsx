@@ -7,7 +7,7 @@ import { MDXRemote } from 'next-mdx-remote/rsc';
 import { Feedback } from '@/components/feedback/client';
 import { getMDXComponents } from '@/mdx-components';
 import { getReleaseNoteBySlug } from '@/lib/blog';
-import { getCanonicalDocUrl, getPageImage, source } from '@/lib/source';
+import { getDocAlternates, getPageImage, source } from '@/lib/source';
 
 const lang = 'en';
 
@@ -57,12 +57,14 @@ export async function generateMetadata({
   }
 
   const image = getPageImage(page);
+  const alternates = getDocAlternates(page);
 
   return {
     title: page.data.title,
     description: page.data.description,
-    alternates: { canonical: getCanonicalDocUrl(page) },
+    alternates,
     openGraph: {
+      url: alternates.canonical,
       title: page.data.title,
       description: page.data.description,
       images: [image.url]

@@ -1,43 +1,34 @@
 ---
 title: Inicio rápido
-description: Prueba Dory como espacio SQL o conecta un agente mediante MCP.
+description: Prueba Dory con datos de Hacker News, conecta tu base de datos o autoriza a Codex CLI o Claude Code mediante MCP.
 ---
 
 # Inicio rápido
 
-Elige la ruta más corta para el resultado que buscas.
-
 ## Prueba el espacio SQL en línea
 
-Abre la [demo de Dory](https://app.getdory.dev), selecciona **Sign in as demo** y usa los datos incluidos para explorar el esquema, ejecutar SQL, revisar resultados y crear un gráfico. No requiere instalación.
+Abre [Dory en línea](https://app.getdory.dev/sign-in) y elige **Probar Dory sin una cuenta**. En **Fuentes de datos**, selecciona **Hacker News Demo**. [Ejecuta tu primera consulta](/es/docs/getting-started/first-query-in-3-minutes) para comparar los cinco primeros dominios de todo el período con los de los últimos siete días.
 
 ## Inicia un espacio SQL local
+
+[Descarga Dory Desktop](/es/download) para macOS, Windows o Linux. En macOS también puedes instalarlo con Homebrew.
 
 ```bash
 brew install dorylab/dory/dory
 ```
 
-También puedes descargar versiones para macOS o Windows desde [GitHub Releases](https://github.com/dorylab/dory/releases). Después, abre Dory, crea una conexión con credenciales de solo lectura y continúa con [Conecta tu base de datos](/es/docs/getting-started/connect-your-database).
+Abre Dory y elige la base de ejemplo o [conecta tu propia base de datos](/es/docs/getting-started/connect-your-database) con credenciales de solo lectura.
 
 ## Conecta un agente local
 
-En Dory Desktop abre **Settings → Agent Access**, activa MCP y añade el endpoint mostrado a tu cliente. El valor predeterminado es:
+Si Codex CLI o Claude Code se ejecutan en el mismo ordenador que Dory Desktop, abre **Configuración → Servidor MCP** en Desktop y pulsa **Activar**. Desktop gestiona la autorización del usuario y del equipo actuales. Copia el comando para tu cliente y [verifica la conexión MCP de Desktop](/es/docs/agents/mcp-setup#desktop-mcp).
 
-```text
-http://127.0.0.1:3318/api/mcp
-```
-
-```bash
-codex mcp add dory --url http://127.0.0.1:3318/api/mcp
-codex mcp list
-```
-
-Dory administra la autorización de Desktop, por lo que un usuario normal no necesita copiar un Bearer Token. Para standalone, headless o hosted, consulta [MCP Setup](/es/docs/agents/mcp-setup).
+Si guardas tus conexiones en Dory Web, usa el [puente para Web](/es/docs/agents/mcp-setup#hosted-dory-bridge). Revisa y aprueba los permisos solicitados en el navegador. MCP puede incluir permisos de escritura. La IA integrada en **Trabajo** funciona sin configurar un cliente externo.
 
 ## Ejecuta Dory Web
 
-Usa la imagen Web de Docker cuando un equipo necesite acceso desde el navegador. Empieza con la [guía de Docker](/es/docs/deploy/docker), que cubre secretos, persistencia y URL pública.
+Para compartir una instancia con tu equipo, sigue la [guía de Docker](/es/docs/deploy/docker) y configura los secretos, el almacenamiento persistente y la URL pública.
 
 ## Resultado esperado
 
-Debes terminar con un espacio SQL funcional o un cliente MCP conectado. Continúa con [Primera consulta en 3 minutos](/es/docs/getting-started/first-query-in-3-minutes) o [Agent Runs](/es/docs/agents/agent-runs).
+En el ejemplo, `github.com` encabeza ambas listas con 110 publicaciones distintas en todo el período y 19 en los últimos siete días. Si conectaste un agente, pídele que enumere las conexiones disponibles antes de [ejecutar y revisar un análisis](/es/docs/workflows/agent-database-analysis).

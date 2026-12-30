@@ -1,27 +1,22 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
-import { canonicalPath, defaultLanguage, type Language } from '@/lib/i18n';
+import { canonicalPath, defaultLanguage, locales, type Language } from '@/lib/i18n';
 
-export const marketingOgPages = ['home', 'blog', 'download', 'for-agents'] as const;
+export const marketingOgPages = ['home', 'blog', 'download', 'sql-client', 'for-agents'] as const;
 export type MarketingOgPage = (typeof marketingOgPages)[number];
 
 const siteName = 'Dory';
 const workspaceSize = { width: 3600, height: 1890 };
 const standardSize = { width: 1200, height: 630 };
+const workspaceImage = { size: workspaceSize, version: 'hacker-news-v1' };
 const images = {
-  home: { size: workspaceSize, version: 'sql-workspace-v5' },
-  download: { size: workspaceSize, version: 'desktop-download-v2' },
+  home: workspaceImage,
+  download: workspaceImage,
   blog: { size: standardSize, version: '' },
-  'for-agents': { size: standardSize, version: '20260807-agent-workspace' }
+  'sql-client': workspaceImage,
+  'for-agents': workspaceImage
 } satisfies Record<MarketingOgPage, { size: typeof standardSize; version: string }>;
-
-const homeTitles: Partial<Record<Language, string>> = {
-  en: 'Dory - SQL workspace for humans and agents',
-  zh: 'Dory - 面向人类和 Agent 的 SQL 工作台',
-  ja: 'Dory - 人間とエージェントのための SQL ワークスペース',
-  es: 'Dory - Workspace SQL para humanos y agentes'
-};
 
 export function getMarketingOgImage(page: MarketingOgPage, lang: string) {
   const localeSegment = lang === defaultLanguage ? '' : `/${lang}`;
@@ -63,28 +58,28 @@ export async function getMarketingOgContent(
     };
   }
 
-  if (page === 'for-agents') {
-    const t = await getTranslations({ locale: lang, namespace: 'landing' });
+  const t = await getTranslations({ locale: lang, namespace: 'landing' });
 
+  if (page === 'sql-client' || page === 'for-agents') {
+    const sql = page === 'sql-client';
+    const section = sql ? 'humans' : 'agents';
     return {
-      title: t('agentHome.agents.hero.title'),
-      description: t('agentHome.agents.hero.description'),
-      site: siteName,
-      label: 'For Agents',
-      tone: 'default' as const
+      title: t(`agentHome.${section}.metaTitle`),
+      description: t(`agentHome.${section}.metaDescription`),
+      tagline: t(sql ? 'handoffHome.sqlTagline' : 'handoffHome.agentTagline'),
+      heading: siteName,
+      badge: sql ? (['SQL', 'DuckDB'] as const) : (['MCP', 'Agent Runs'] as const),
+      footerPath: canonicalPath(lang, `/${page}`)
     };
   }
 
-  const t = await getTranslations({ locale: lang, namespace: 'landing' });
-  const locale = lang as Language;
-
   return {
-    title: homeTitles[locale] ?? homeTitles[defaultLanguage] ?? siteName,
-    description: t('handoffHome.lead'),
+    title: `${siteName} | ${t('handoffHome.title').replace('\n', '')}`,
+    description: t('handoffHome.lead').replace('\n', ''),
     tagline: t('handoffHome.shareTagline'),
     heading: siteName,
     badge: [t('moreFeatures.features.open-source.title'), 'Apache 2.0'] as const,
-    footerPath: ''
+    footerPath: canonicalPath(lang, '')
   };
 }
 
@@ -95,10 +90,12 @@ export async function generateMarketingMetadata({
   page: MarketingOgPage;
   lang?: Language | string;
 }): Promise<Metadata> {
+  const pathname = page === 'home' ? '' : `/${page}`;
+  const canonical = canonicalPath(lang, pathname);
   const content = await getMarketingOgContent(page, lang);
   const image = { ...getMarketingOgImage(page, lang), alt: content.tagline };
   const socialTitle = page === 'download' ? content.heading : content.title;
-  const socialDescription = content.tagline ?? content.description;
+  const socialDescription = content.description;
   const title =
     content.title.includes(siteName) || page === 'home'
       ? { absolute: content.title }
@@ -108,9 +105,15 @@ export async function generateMarketingMetadata({
     title,
     description: content.description,
     alternates: {
-      canonical: canonicalPath(lang, page === 'home' ? '' : `/${page}`)
+      canonical,
+      languages: {
+        ...Object.fromEntries(locales.map((locale) => [locale, canonicalPath(locale, pathname)])),
+        'x-default': canonicalPath(defaultLanguage, pathname)
+      }
     },
     openGraph: {
+      url: canonical,
+      siteName,
       title: socialTitle,
       description: socialDescription,
       images: [image]

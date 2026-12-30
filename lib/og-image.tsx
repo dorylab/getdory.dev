@@ -44,8 +44,7 @@ export function DoryOgImage({
         overflow: 'hidden',
         backgroundColor: isRelease ? palette.brandPanel : palette.page,
         color: isRelease ? '#f7f7f4' : palette.ink,
-        fontFamily:
-          'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+        fontFamily: 'Geist, Noto Sans'
       }}
     >
       <div
@@ -166,8 +165,8 @@ export function DoryOgImage({
           style={{
             display: 'flex',
             marginTop: 22,
-            fontSize: title.length > 42 ? 64 : 74,
-            lineHeight: 0.94,
+            fontSize: title.length > 42 ? 48 : 60,
+            lineHeight: 1.08,
             fontWeight: 750,
             letterSpacing: 0,
             color: isRelease ? '#ffffff' : palette.ink
@@ -425,7 +424,7 @@ export function WorkspaceOgImage({
       <div
         style={{
           position: 'absolute',
-          top: px(116),
+          top: px(100),
           right: px(48),
           display: 'flex',
           overflow: 'hidden',
@@ -434,7 +433,7 @@ export function WorkspaceOgImage({
           boxShadow: `0 ${px(24)}px ${px(52)}px rgba(0, 0, 0, 0.48)`
         }}
       >
-        <img src={screenshotSrc} alt="" width={px(576)} height={px(320)} />
+        <img src={screenshotSrc} alt="" width={px(576)} />
       </div>
       <div
         style={{

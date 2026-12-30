@@ -1,55 +1,76 @@
 'use client';
 
 import { useRef, useState, type KeyboardEvent } from 'react';
-import { BriefcaseBusiness, Code2, RotateCw } from 'lucide-react';
+import { ChartColumn, Code2, RotateCw } from 'lucide-react';
+import { fullRankings, lastWeekRankings } from '@/lib/hacker-news-example';
+import { captureSiteAction } from '@/lib/site-analytics';
 
 const stages = [
-  { asset: 'work', Icon: BriefcaseBusiness },
-  { asset: 'edited-sql', Icon: Code2 },
-  { asset: 'updated-report', Icon: RotateCw },
+  { asset: 'hn-report', Icon: ChartColumn },
+  { asset: 'hn-sql', Icon: Code2 },
+  { asset: 'hn-updated', Icon: RotateCw },
 ] as const;
+
+function CompactReport({ index, periods }: { index: number; periods: [string, string] }) {
+  const period = index === 0 ? 0 : 1;
+  const rows = period === 0 ? fullRankings : lastWeekRankings;
+  return (
+    <div className="handoff-compact">
+      <strong>{periods[period]}</strong>
+      {index === 1 ? (
+        <pre><code>{`AND r.snapshot_at > (
+  SELECT MAX(snapshot_at)
+    - INTERVAL '7 days'
+  FROM hacker_news.top_rankings
+)`}</code></pre>
+      ) : (
+        <ol>
+          {rows.map(([domain, count]) => (
+            <li key={domain}>
+              {domain}
+              <span style={{ width: `${(count / rows[0][1]) * 100}%` }} />
+              <b>{count}</b>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  );
+}
 
 export function HandoffDemo({
   question,
   labels,
   notes,
-  locale,
+  periods,
 }: {
   question: string;
-  labels: string[];
-  notes: string[];
-  locale: string;
+  labels: [string, string, string];
+  notes: [string, string, string];
+  periods: [string, string];
 }) {
   const [active, setActive] = useState(0);
   const controls = useRef<(HTMLButtonElement | null)[]>([]);
-  const images = useRef<(HTMLImageElement | null)[]>([]);
-  const requestedStage = useRef(0);
+  const viewed = useRef(new Set([0]));
 
-  async function selectStage(index: number) {
-    requestedStage.current = index;
-    const image = images.current[index];
-    if (index === active || !image) return;
-
-    try {
-      await image.decode();
-    } catch {
-      // Keep the current screenshot visible if the next image cannot be decoded.
-      return;
-    }
-    if (requestedStage.current === index) setActive(index);
+  function selectStage(index: number) {
+    setActive(index);
+    if (viewed.current.has(index)) return;
+    viewed.current.add(index);
+    if (viewed.current.size === stages.length) captureSiteAction('demo_complete', 'hero');
   }
 
   function navigate(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const destinations: Record<string, number> = {
-      ArrowLeft: (index + 2) % 3,
-      ArrowRight: (index + 1) % 3,
+      ArrowLeft: (index + stages.length - 1) % stages.length,
+      ArrowRight: (index + 1) % stages.length,
       Home: 0,
-      End: 2,
+      End: stages.length - 1,
     };
     const next = destinations[event.key];
     if (next === undefined) return;
     event.preventDefault();
-    void selectStage(next);
+    selectStage(next);
     controls.current[next]?.focus();
   }
   return (
@@ -59,6 +80,7 @@ export function HandoffDemo({
         <div className="handoff-tabs" role="tablist" aria-label={question}>
           {stages.map(({ Icon, asset }, i) => (
             <button
+              type="button"
               key={asset}
               id={`tab-${asset}`}
               role="tab"
@@ -68,10 +90,10 @@ export function HandoffDemo({
               ref={(el) => {
                 controls.current[i] = el;
               }}
-              onClick={() => void selectStage(i)}
+              onClick={() => selectStage(i)}
               onKeyDown={(e) => navigate(e, i)}
             >
-              <Icon size={15} aria-hidden />
+              <Icon size={16} aria-hidden />
               {labels[i]}
             </button>
           ))}
@@ -86,22 +108,17 @@ export function HandoffDemo({
           hidden={i !== active}
           tabIndex={0}
         >
-          <picture>
-            <source media="(max-width: 650px)" width={860} height={780} srcSet={`/images/refunds/${locale}/${asset}-mobile.webp`} />
-            <img
-              ref={(el) => {
-                images.current[i] = el;
-              }}
-              className="handoff-shot"
-              src={`/images/refunds/${locale}/${asset}.webp`}
-              alt={notes[i]}
-              width="1440"
-              height="800"
-              loading="eager"
-              fetchPriority={i === 0 ? 'high' : 'low'}
-            />
-          </picture>
           <p className="handoff-caption">{notes[i]}</p>
+          <CompactReport index={i} periods={periods} />
+          <img
+            className="handoff-shot"
+            src={`/images/hacker-news/${asset}.png`}
+            alt=""
+            width={1800}
+            height={i === 1 ? 1121 : 1096}
+            loading="eager"
+            fetchPriority={i === 0 ? 'high' : 'low'}
+          />
         </div>
       ))}
     </div>

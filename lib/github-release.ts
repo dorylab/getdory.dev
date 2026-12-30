@@ -12,22 +12,14 @@ type GitHubReleaseResponse = {
 export type ReleaseDownloadLinks = {
   macAppleSiliconUrl?: string;
   macIntelUrl?: string;
-  macUrl?: string;
   windowsPortableUrl?: string;
   windowsInstallerUrl?: string;
-  windowsUrl?: string;
   releaseUrl: string;
   version?: string;
 };
 
 const GITHUB_LATEST_RELEASE_API =
   "https://api.github.com/repos/dorylab/dory/releases/latest";
-
-function findMacAsset(assets: GitHubReleaseAsset[]) {
-  return assets.find(
-    (asset) => /\.dmg$/i.test(asset.name) && !/blockmap/i.test(asset.name),
-  );
-}
 
 function findMacAppleSiliconAsset(assets: GitHubReleaseAsset[]) {
   return assets.find(
@@ -44,17 +36,6 @@ function findMacIntelAsset(assets: GitHubReleaseAsset[]) {
       /\.dmg$/i.test(asset.name) &&
       !/blockmap/i.test(asset.name) &&
       /(x64|intel)/i.test(asset.name),
-  );
-}
-
-function findWindowsAsset(assets: GitHubReleaseAsset[]) {
-  return (
-    assets.find(
-      (asset) => /setup/i.test(asset.name) && /\.exe$/i.test(asset.name),
-    ) ??
-    assets.find(
-      (asset) => /\.exe$/i.test(asset.name) && !/blockmap/i.test(asset.name),
-    )
   );
 }
 
@@ -86,8 +67,10 @@ export async function getLatestReleaseDownloads(): Promise<ReleaseDownloadLinks>
       headers: {
         Accept: "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "getdory.dev",
       },
       next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(5000),
     });
 
     if (!response.ok) {
@@ -97,24 +80,15 @@ export async function getLatestReleaseDownloads(): Promise<ReleaseDownloadLinks>
     const release = (await response.json()) as GitHubReleaseResponse;
     const macAppleSiliconAsset = findMacAppleSiliconAsset(release.assets);
     const macIntelAsset = findMacIntelAsset(release.assets);
-    const macAsset =
-      macAppleSiliconAsset ?? macIntelAsset ?? findMacAsset(release.assets);
     const windowsInstallerAsset = findWindowsInstallerAsset(release.assets);
     const windowsPortableAsset = findWindowsPortableAsset(release.assets);
-    const windowsAsset =
-      windowsInstallerAsset ??
-      windowsPortableAsset ??
-      findWindowsAsset(release.assets);
-
     return {
       version: release.tag_name,
       releaseUrl: release.html_url || fallback.releaseUrl,
       macAppleSiliconUrl: macAppleSiliconAsset?.browser_download_url,
       macIntelUrl: macIntelAsset?.browser_download_url,
-      macUrl: macAsset?.browser_download_url,
       windowsPortableUrl: windowsPortableAsset?.browser_download_url,
       windowsInstallerUrl: windowsInstallerAsset?.browser_download_url,
-      windowsUrl: windowsAsset?.browser_download_url,
     };
   } catch {
     return fallback;

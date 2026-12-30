@@ -3,109 +3,73 @@
 import { ArrowUpRight, Download, RefreshCw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import posthog from "posthog-js";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { buttonVariants } from "@/components/landing/variants";
-import { detectPlatform, type DownloadPlatform } from "@/lib/download-platform";
+import { getDownloadUrl, useDownloadPlatform } from "@/lib/download-platform";
+import type { ReleaseDownloadLinks } from "@/lib/github-release";
 import { cn } from "@/lib/utils";
 
 type DownloadRedirectProps = {
-  downloadUrl: string;
-  macAppleSiliconUrl?: string;
-  macIntelUrl?: string;
-  windowsUrl?: string;
-  releaseUrl: string;
-  platformLabel: string;
+  downloads: ReleaseDownloadLinks;
+  requestedPlatform?: string;
+  fallbackUrl: string;
 };
 
 export function DownloadRedirect({
-  downloadUrl,
-  macAppleSiliconUrl,
-  macIntelUrl,
-  windowsUrl,
-  releaseUrl,
-  platformLabel,
+  downloads,
+  requestedPlatform,
+  fallbackUrl,
 }: DownloadRedirectProps) {
   const t = useTranslations("downloadPage");
-  const [hasStarted, setHasStarted] = useState(false);
-  const [detectedPlatform, setDetectedPlatform] =
-    useState<DownloadPlatform>("other");
+  const center = useTranslations("downloadCenter");
+  const platform = useDownloadPlatform();
+  const url = getDownloadUrl(platform, downloads, requestedPlatform);
+  const platformLabel = platform === "windows" ? "Windows" : "macOS";
+  const timer = useRef<number | undefined>(undefined);
+  const [status, setStatus] = useState<"waiting" | "started" | "cancelled">("waiting");
 
   useEffect(() => {
-    const frameId = window.requestAnimationFrame(() => {
-      setDetectedPlatform(detectPlatform());
-    });
-
-    return () => window.cancelAnimationFrame(frameId);
-  }, []);
-
-  const { resolvedUrl, resolvedPlatformLabel } = useMemo(() => {
-    if (platformLabel !== "latest") {
-      return {
-        resolvedUrl: downloadUrl,
-        resolvedPlatformLabel: platformLabel,
-      };
+    if (!platform || status !== "waiting") return;
+    if (!url) {
+      window.location.replace(fallbackUrl);
+      return;
     }
-
-    if (detectedPlatform === "mac-apple-silicon" && macAppleSiliconUrl) {
-      return {
-        resolvedUrl: macAppleSiliconUrl,
-        resolvedPlatformLabel: "macOS",
-      };
-    }
-
-    if (detectedPlatform === "mac-intel" && macIntelUrl) {
-      return {
-        resolvedUrl: macIntelUrl,
-        resolvedPlatformLabel: "macOS",
-      };
-    }
-
-    if (detectedPlatform === "windows" && windowsUrl) {
-      return {
-        resolvedUrl: windowsUrl,
-        resolvedPlatformLabel: "Windows",
-      };
-    }
-
-    return {
-      resolvedUrl:
-        macAppleSiliconUrl ??
-        macIntelUrl ??
-        windowsUrl ??
-        downloadUrl ??
-        releaseUrl,
-      resolvedPlatformLabel:
-        detectedPlatform === "mac-apple-silicon" ||
-        detectedPlatform === "mac-intel"
-          ? "macOS"
-          : detectedPlatform === "windows"
-            ? "Windows"
-            : platformLabel,
-    };
-  }, [
-    detectedPlatform,
-    downloadUrl,
-    macAppleSiliconUrl,
-    macIntelUrl,
-    platformLabel,
-    releaseUrl,
-    windowsUrl,
-  ]);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setHasStarted(true);
+    timer.current = window.setTimeout(() => {
+      setStatus("started");
       posthog.capture(
         "download_started",
-        { platform: resolvedPlatformLabel },
+        { platform: platformLabel },
         { transport: "sendBeacon" },
       );
-      window.location.assign(resolvedUrl);
+      window.location.assign(url);
     }, 1400);
 
-    return () => window.clearTimeout(timer);
-  }, [resolvedPlatformLabel, resolvedUrl]);
+    return () => window.clearTimeout(timer.current);
+  }, [fallbackUrl, platform, platformLabel, status, url]);
+
+  function cancelAutomaticDownload() {
+    window.clearTimeout(timer.current);
+    setStatus("cancelled");
+  }
+
+  function downloadManually() {
+    window.clearTimeout(timer.current);
+    setStatus("started");
+    posthog.capture(
+      "manual_download_click",
+      { platform: platformLabel },
+      { transport: "sendBeacon" },
+    );
+  }
+
+  if (!url || status === "cancelled") {
+    return (
+      <a href={fallbackUrl} className={buttonVariants()} onClick={cancelAutomaticDownload}>
+        {center("allPlatformsTitle")}
+      </a>
+    );
+  }
 
   return (
     <div className="rounded-[32px] border border-slate-200/80 bg-slate-50 p-7 text-slate-900 shadow-[0_12px_40px_rgba(15,23,42,0.08)] md:p-9 dark:border-white/10 dark:!bg-[#0c1323] dark:text-slate-50 dark:shadow-[0_20px_60px_rgba(2,6,23,0.35)]">
@@ -113,11 +77,11 @@ export function DownloadRedirect({
         <div className="space-y-3">
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/15 bg-emerald-500/10 px-3 py-1 text-xs font-medium tracking-[0.18em] text-emerald-700 uppercase dark:border-emerald-400/15 dark:bg-emerald-400/10 dark:text-emerald-300">
             <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            {hasStarted ? t("statusStarted") : t("statusPreparing")}
+            {status === "started" ? t("statusStarted") : t("statusPreparing")}
           </div>
           <div className="space-y-2">
             <h2 className="text-2xl font-medium text-current">
-              {t("cardTitle", { platform: resolvedPlatformLabel })}
+              {t("cardTitle", { platform: platformLabel })}
             </h2>
             <p className="max-w-xl text-base leading-7 text-slate-600 dark:text-slate-300">
               {t("cardDescription")}
@@ -127,26 +91,19 @@ export function DownloadRedirect({
 
         <div className="flex flex-wrap gap-3">
           <a
-            href={resolvedUrl}
+            href={url}
             className={cn(
               buttonVariants({ size: "compact", surface: "flat" }),
               "text-center",
             )}
-            onClick={() =>
-              posthog.capture(
-                "manual_download_click",
-                {
-                  platform: resolvedPlatformLabel,
-                },
-                { transport: "sendBeacon" },
-              )
-            }
+            onClick={downloadManually}
           >
             <Download className="mr-2 h-4 w-4 shrink-0" />
             {t("manualDownload")}
           </a>
           <a
-            href={releaseUrl}
+            href={downloads.releaseUrl}
+            onClick={cancelAutomaticDownload}
             target="_blank"
             rel="noreferrer noopener"
             className={cn(
@@ -165,10 +122,11 @@ export function DownloadRedirect({
       </div>
 
       <a
-        href={resolvedUrl}
+        href={url}
+        onClick={downloadManually}
         className="text-brand dark:text-brand-200 mt-5 inline-flex items-center justify-center gap-2 text-sm hover:underline"
       >
-        {t("fallbackLink", { platform: resolvedPlatformLabel })}
+        {t("fallbackLink", { platform: platformLabel })}
         <ArrowUpRight className="h-4 w-4 shrink-0" />
       </a>
     </div>

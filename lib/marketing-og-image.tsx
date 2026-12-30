@@ -7,17 +7,18 @@ import {
   type MarketingOgPage
 } from '@/lib/marketing-og';
 import { DoryOgImage, WorkspaceOgImage } from '@/lib/og-image';
-import { getOgLogoDataUrl, getWorkspaceOgAssets } from '@/lib/og-logo';
+import { getOgFonts, getOgLogoDataUrl, getWorkspaceScreenshot } from '@/lib/og-logo';
 
 export async function renderMarketingOgImage(page: MarketingOgPage, locale: Language) {
   const { width, height } = getMarketingOgImage(page, locale);
-  const [content, logoSrc] = await Promise.all([
+  const [content, logoSrc, fonts] = await Promise.all([
     getMarketingOgContent(page, locale),
-    getOgLogoDataUrl()
+    getOgLogoDataUrl(),
+    getOgFonts(locale)
   ]);
 
   if (content.badge) {
-    const { screenshotSrc, fonts } = await getWorkspaceOgAssets(locale);
+    const screenshotSrc = await getWorkspaceScreenshot(page);
 
     return new ImageResponse(
       <WorkspaceOgImage
@@ -43,6 +44,6 @@ export async function renderMarketingOgImage(page: MarketingOgPage, locale: Lang
       logoSrc={logoSrc}
       tone={content.tone}
     />,
-    { width, height }
+    { width, height, fonts }
   );
 }
