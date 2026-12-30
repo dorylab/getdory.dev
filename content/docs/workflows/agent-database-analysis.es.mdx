@@ -1,38 +1,42 @@
 ---
 title: Analizar una base de datos con un agente
-description: Explora el esquema real, ejecuta SQL de solo lectura y conserva un Agent Run auditable con Dory MCP.
+description: Pide a Codex o Claude Code que identifique las cinco publicaciones de BBC en Hacker News y revisa el SQL y los resultados en Dory.
 ---
 
 # Analizar una base de datos con un agente
 
-Usa este flujo para responder una pregunta sin adivinar el esquema ni perder SQL y evidencia en el chat.
+En el [ejemplo de Hacker News](/es/docs/getting-started/first-query-in-3-minutes), `bbc.com` pasó del quinto puesto del período completo al segundo en los últimos siete días. ¿Qué cinco publicaciones le dieron esa posición? Usa un [cliente MCP externo](/es/docs/agents/mcp-setup) con acceso a **Hacker News Demo**.
 
-## 1. Limita la pregunta
+## 1. Pide al agente que identifique las publicaciones
 
-Indica la pregunta de negocio, rango temporal, sensibilidad aceptable y si el agente solo puede leer. No empieces con “analiza todo”.
+> Usa solo Hacker News Demo. Revisa el esquema y busca las publicaciones de bbc.com que estuvieron entre las diez primeras en los siete días anteriores a la última captura, incluida esa captura. Usa SQL de solo lectura, cuenta cada publicación una sola vez y devuelve su ID y título. Guarda el SQL y el resultado en una pestaña SQL nueva de esta ejecución.
 
-## 2. Crea el Agent Run
+Si falta la conexión, pide al agente que se detenga y enumere las conexiones disponibles. Comprueba el equipo antes de continuar.
 
-El agente llama `dory_create_work` con un título que describa la pregunta y usa el `workId` devuelto en todos los pasos.
+## 2. Revisa la ejecución en Dory
 
-## 3. Selecciona una conexión
+En la barra lateral del equipo, abre **Más → Ejecuciones de agente**. Elige **Ver detalles** en el menú de la ejecución. Comprueba que el agente haya usado los datos de ejemplo, filtrado por la fecha de la captura e indicado si usó una muestra o truncó los resultados.
 
-Llama `dory_list_connections` salvo que exista un `connectionId` verificado. Confirma nombre y tipo de base antes de escribir SQL.
+Selecciona **Abrir espacio** para ver el SQL y las filas guardadas. Ejecuta esta consulta de referencia en otra pestaña.
 
-## 4. Explora primero el esquema
+```sql
+SELECT DISTINCT r.item_id, i.title
+FROM hacker_news.top_rankings AS r
+JOIN hacker_news.items AS i ON i.id = r.item_id
+WHERE r.rank <= 10
+  AND i.domain = 'bbc.com'
+  AND r.snapshot_at > (
+    SELECT MAX(snapshot_at) - INTERVAL '7 days'
+    FROM hacker_news.top_rankings
+  )
+ORDER BY r.item_id;
+```
 
-Usa `dory_explore_schema` para confirmar tablas, columnas, tipos, join keys, fechas y tamaño probable. Previsualiza solo las filas necesarias.
+La consulta devuelve cinco filas con los ID `48933371`, `48933464`, `48939641`, `48947560` y `48968063`. Si hay más filas, busca ID repetidos en varias capturas. Si no hay resultados, comprueba que el filtro use `snapshot_at` y la última captura de la muestra.
 
-## 5. Ejecuta SQL seguro
+## 3. Revisa las llamadas a herramientas
 
-Usa `dory_run_readonly_sql` con columnas explícitas, rangos estrechos, agregación adecuada y límites. Empieza las tablas grandes con una muestra o periodo corto.
-
-## 6. Conserva la evidencia
-
-Guarda SQL y resultados relevantes en una pestaña con nombre claro. Mantén exploraciones puntuales en el Agent Run y crea Saved Query solo para SQL reutilizable.
-
-## 7. Finaliza y revisa
-
-El agente llama `dory_finish_work` con findings, steps, supuestos y muestreo. Abre el Agent Run en Dory y verifica el SQL antes de tomar decisiones.
-
-El flujo está completo cuando una persona puede continuar desde SQL y resultados reales sin reconstruir el chat.
+- `dory_create_work` crea o continúa una ejecución. Reutiliza su `workId` en las llamadas relacionadas.
+- `dory_list_connections` identifica la fuente. `dory_explore_schema` confirma la relación entre `top_rankings.item_id` e `items.id`.
+- `dory_run_readonly_sql` lee los datos de origen. Asigna `create_tab` a `workspaceMode` para guardar el SQL y el resultado en una pestaña nueva de Dory.
+- `dory_finish_work` registra las conclusiones, los pasos y las limitaciones. [Revisa los datos de respaldo](/es/docs/workflows/review-agent-work) antes de reutilizar los resultados.

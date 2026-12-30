@@ -13,6 +13,7 @@ import { DownloadCommandBar } from "@/components/landing/download-command-bar";
 import { buttonVariants } from "@/components/landing/variants";
 import { MarketingLayout } from "@/components/marketing-layout";
 import FooterSection from "@/components/sections/footer";
+import { canonicalPath } from "@/lib/i18n";
 import { getLatestReleaseDownloads } from "@/lib/github-release";
 import { generateMarketingMetadata } from "@/lib/marketing-og";
 import { cn } from "@/lib/utils";
@@ -39,48 +40,47 @@ export default async function DownloadPage({
   ]);
 
   const homebrewCommand = "brew install dorylab/dory/dory";
-  const version = downloads.version ?? "Latest";
 
   const options = [
     {
       title: t("macTitle"),
       badge: t("appleSilicon"),
       description: t("macAppleSiliconDescription"),
-      href: downloads.macAppleSiliconUrl ?? downloads.releaseUrl,
+      href: downloads.macAppleSiliconUrl,
       icon: Apple,
     },
     {
       title: t("macTitle"),
       badge: t("intel"),
       description: t("macIntelDescription"),
-      href: downloads.macIntelUrl ?? downloads.releaseUrl,
+      href: downloads.macIntelUrl,
       icon: Apple,
     },
     {
       title: t("windowsTitle"),
       badge: t("installer"),
       description: t("windowsInstallerDescription"),
-      href: downloads.windowsInstallerUrl ?? downloads.releaseUrl,
+      href: downloads.windowsInstallerUrl,
       icon: Package,
     },
     {
       title: t("windowsTitle"),
       badge: t("portable"),
       description: t("windowsPortableDescription"),
-      href: downloads.windowsPortableUrl ?? downloads.releaseUrl,
+      href: downloads.windowsPortableUrl,
       icon: Package,
     },
   ];
 
   return (
     <MarketingLayout lang={lang}>
-      <main className="min-h-screen bg-dory-page px-4 pt-14 pb-20 text-dory-ink sm:px-6 md:px-10">
+      <div lang={lang} className="min-h-screen bg-dory-page px-4 pt-14 pb-20 text-dory-ink sm:px-6 md:px-10">
         <div className="mx-auto flex w-full max-w-[1300px] flex-col gap-14">
           <section className="grid gap-10 border-b border-slate-950/10 pt-10 pb-14 md:grid-cols-[1fr_360px] md:items-end md:pt-16 md:pb-18 dark:border-white/12">
             <div>
               <div className="mb-5 inline-flex items-center gap-2 border border-dory-brand-line bg-dory-brand-soft px-3 py-1.5 text-xs font-medium tracking-wide text-brand uppercase">
                 <Package className="size-3.5" />
-                {t("latestVersion")} {version}
+                {t("latestVersion")} {downloads.version}
               </div>
               <h1 className="max-w-[780px] text-6xl leading-[0.92] font-semibold tracking-[-0.065em] text-balance md:text-8xl dark:text-white">
                 {t("title")}
@@ -96,10 +96,8 @@ export default async function DownloadPage({
               <DownloadButton
                 macAppleSiliconUrl={downloads.macAppleSiliconUrl}
                 macIntelUrl={downloads.macIntelUrl}
-                macUrl={downloads.macUrl}
                 windowsInstallerUrl={downloads.windowsInstallerUrl}
-                windowsUrl={downloads.windowsUrl}
-                fallbackUrl="/download/redirect"
+                fallbackUrl="#packages"
                 className="w-full"
               />
               <a
@@ -143,14 +141,14 @@ export default async function DownloadPage({
                 </p>
               </div>
 
-              <div className="divide-y divide-slate-950/10 dark:divide-white/12">
+              <div id="packages" className="scroll-mt-20 divide-y divide-slate-950/10 dark:divide-white/12">
                 {options.map((option) => {
                   const Icon = option.icon;
 
                   return (
                     <a
                       key={`${option.title}-${option.badge}`}
-                      href={option.href}
+                      href={option.href ?? downloads.releaseUrl}
                       target="_blank"
                       rel="noreferrer noopener"
                       className="group grid gap-4 p-5 transition hover:bg-slate-950/[0.035] sm:grid-cols-[1fr_auto] sm:items-center md:p-6 dark:hover:bg-white/8"
@@ -174,8 +172,8 @@ export default async function DownloadPage({
                         </div>
                       </div>
                       <span className={cn(buttonVariants({ variant: "secondary" }), "gap-2")}>
-                        {t("downloadAsset")}
-                        <ArrowDownToLine className="size-4" />
+                        {option.href ? t("downloadAsset") : t("chooseOnGitHub")}
+                        {option.href ? <ArrowDownToLine className="size-4" /> : <ArrowRight className="size-4" />}
                       </span>
                     </a>
                   );
@@ -212,7 +210,7 @@ export default async function DownloadPage({
           <section className="grid gap-4 border-t border-slate-950/10 pt-5 text-sm text-slate-600 md:grid-cols-[1fr_auto] md:items-center dark:border-white/12 dark:text-slate-300">
             <p className="max-w-2xl leading-6">{t("tip")}</p>
             <a
-              href="/download/redirect"
+              href={canonicalPath(lang, "/download/redirect")}
               className={cn(buttonVariants({ variant: "secondary" }), "gap-2")}
             >
               {t("autoDetect")}
@@ -220,7 +218,7 @@ export default async function DownloadPage({
             </a>
           </section>
         </div>
-      </main>
+      </div>
       <FooterSection locale={lang} />
     </MarketingLayout>
   );

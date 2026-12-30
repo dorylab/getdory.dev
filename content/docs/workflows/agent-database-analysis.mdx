@@ -1,44 +1,42 @@
 ---
 title: Analyze a Database with an Agent
-description: Use Dory MCP to explore real schema, run bounded read-only SQL, and preserve an auditable Agent Run.
+description: Ask Codex or Claude Code to find the five BBC posts behind a Hacker News ranking, then check the agent’s SQL and results in Dory.
 ---
 
 # Analyze a Database with an Agent
 
-Use this workflow when an agent should answer a data question without guessing schema or losing the SQL and evidence in a chat transcript.
+In the [Hacker News example](/docs/getting-started/first-query-in-3-minutes), `bbc.com` moved from fifth place overall to second in the last seven days. Which five posts put it there? Use an [external MCP client](/docs/agents/mcp-setup) with access to **Hacker News Demo**.
 
-## 1. Define a Bounded Question
+## 1. Ask the agent for the underlying posts
 
-State the business question, preferred time range, acceptable data sensitivity, and whether the agent may only read data. Avoid starting with “analyze everything.”
+> Use only Hacker News Demo. Check the schema and find the bbc.com posts that reached the top ten in the seven days ending at the latest ranking snapshot. Use read-only SQL, count each post once and return its ID and title. Save the query and result in a new SQL tab in this Agent Run.
 
-## 2. Create the Agent Run
+If the connection is missing, ask the agent to stop and list the connections it can access. Confirm the team before proceeding.
 
-The agent calls `dory_create_work` with a title that describes the question. It uses the returned `workId` for every later step.
+## 2. Check the run in Dory
 
-## 3. Select a Connection
+In your team’s sidebar, open **More → Agent Runs**. From the run menu, choose **View Details**. Check that the agent used the demo, filtered on ranking time and reported any sampling or truncation.
 
-The agent calls `dory_list_connections` unless you supplied a verified `connectionId`. Confirm the connection name and database type before SQL is written.
+Select **Open Workspace** to inspect the saved SQL and rows. Try this reference query in a separate tab.
 
-## 4. Explore Schema First
+```sql
+SELECT DISTINCT r.item_id, i.title
+FROM hacker_news.top_rankings AS r
+JOIN hacker_news.items AS i ON i.id = r.item_id
+WHERE r.rank <= 10
+  AND i.domain = 'bbc.com'
+  AND r.snapshot_at > (
+    SELECT MAX(snapshot_at) - INTERVAL '7 days'
+    FROM hacker_news.top_rankings
+  )
+ORDER BY r.item_id;
+```
 
-Use `dory_explore_schema` to find relevant tables and confirm columns, types, join keys, date fields, and likely table size. Preview only the rows needed to understand the data shape.
+The demo returns five rows with post IDs `48933371`, `48933464`, `48939641`, `48947560` and `48968063`. If you get extra rows, check for repeated snapshots of the same ID. If you get none, check that the date filter uses `snapshot_at` and the latest snapshot in the data.
 
-## 5. Run Safe SQL
+## 3. Trace the tool calls
 
-Use `dory_run_readonly_sql` with explicit columns, narrow date ranges, sensible aggregation, and row limits. For large log or event tables, start with a sample or short time range.
-
-## 6. Preserve Evidence
-
-Save decision-relevant SQL and results in a clearly named workspace tab. Keep one-off exploration in the Agent Run; create a Saved Query only when the SQL should be reused.
-
-## 7. Finish and Review
-
-The agent calls `dory_finish_work` with findings, executed steps, assumptions, and any truncation or sampling. Open the resulting Agent Run in Dory and verify the SQL before using the result in a decision.
-
-## Acceptance Checklist
-
-- The agent used real Dory schema metadata.
-- All database SQL was read-only and appropriately bounded.
-- The exact SQL and useful results are available in Dory.
-- Findings identify filters, time ranges, assumptions, and limitations.
-- A person can continue the analysis without reconstructing it from chat.
+- `dory_create_work` creates or continues a run. Reuse its `workId` for related calls.
+- `dory_list_connections` identifies the source. `dory_explore_schema` confirms the join between `top_rankings.item_id` and `items.id`.
+- `dory_run_readonly_sql` reads the source. Use `workspaceMode` set to `create_tab` to save the SQL and result in a new Dory tab.
+- `dory_finish_work` records the findings, steps and limitations. [Review the evidence](/docs/workflows/review-agent-work) before reusing the results.

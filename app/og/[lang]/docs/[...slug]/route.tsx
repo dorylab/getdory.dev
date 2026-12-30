@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 import { notFound } from 'next/navigation';
 
 import { DoryOgImage } from '@/lib/og-image';
-import { getOgLogoDataUrl } from '@/lib/og-logo';
+import { getOgFonts, getOgLogoDataUrl } from '@/lib/og-logo';
 import { getPageImage, source } from '@/lib/source';
 
 const siteName = 'Dory Docs';
@@ -20,7 +20,7 @@ export async function GET(
     notFound();
   }
 
-  const logoSrc = await getOgLogoDataUrl();
+  const [logoSrc, fonts] = await Promise.all([getOgLogoDataUrl(), getOgFonts(lang)]);
 
   return new ImageResponse(
     (
@@ -35,7 +35,8 @@ export async function GET(
     ),
     {
       width: 1200,
-      height: 630
+      height: 630,
+      fonts
     }
   );
 }

@@ -1,116 +1,68 @@
 ---
 title: 3 分钟完成第一条查询
-description: 用几分钟完成连接验证、查看 Schema，并运行你的第一条有价值查询。
+description: 在 Dory 的 Hacker News Demo 里运行 SQL，对比整个样本期和最后七天进入前十的帖子数，找出排名前五的网站。
 ---
 
 # 3 分钟完成第一条查询
 
-这是体验 Dory 价值最快的方式。完成本页步骤后，你将确认数据库连接正常、Schema 已加载，并完成第一轮查询分析。
+哪些网站的帖子最常进入 Hacker News 前十？用内置的 **Hacker News Demo** 跑两条 SQL 就能找出答案。你可以先核对数字，无需连接自己的数据库或配置 AI。
 
-## 开始之前
+## 1. 打开示例库
 
-请先确保你已经完成：
+打开 [Dory 在线版](https://app.getdory.dev/sign-in)或 Dory Desktop。若登录页提供访客入口，可以选择**无需账号试用 Dory**。在**数据源**中打开 **Hacker News Demo**，进入 [SQL 控制台](/zh/docs/core-features/sql-console)，新建查询标签页。
 
-- [安装说明](/zh/docs/getting-started/installation)
-- [连接数据库](/zh/docs/getting-started/connect-your-database)
+## 2. 统计全部 720 次快照中的不同帖子
 
-## 1. 打开 Explorer 查看数据结构
-
-进入 [Explorer](/zh/docs/core-features/explorer)，选择一个数据库与数据表。
-
-建议优先查看：
-
-- 用户表（users）
-- 订单表（orders）
-- 事件表（events）
-- 日志表（logs）
-
-这一步可以帮助你快速理解字段结构与可分析数据。
-
-## 2. 打开 SQL Console
-
-打开当前连接下的 SQL Console，新建一个查询标签页，确认：
-
-- 编辑器已连接当前数据库
-- 表名可以自动补全
-- 字段提示正常显示
-
-如果这些能力正常，说明 Dory 已成功加载上下文。
-
-## 3. 运行第一条安全查询
+同一篇帖子可能连续多次进入前十。按域名统计时，每个 `item_id` 只算一次。把排名表与帖子详情表关联，取出域名，排除没有域名的帖子。运行下面的查询。
 
 ```sql
-SELECT *
-from your_table
-LIMIT 20;
+SELECT i.domain, COUNT(DISTINCT r.item_id) AS distinct_posts
+FROM hacker_news.top_rankings AS r
+JOIN hacker_news.items AS i ON i.id = r.item_id
+WHERE r.rank <= 10
+  AND NULLIF(TRIM(i.domain), '') IS NOT NULL
+GROUP BY i.domain
+ORDER BY distinct_posts DESC, i.domain
+LIMIT 5;
 ```
 
-推荐先使用 `limit` 查询少量数据，快速验证：
+第一行应是 `github.com`，共 110 篇。如果数字大得多，请检查是否保留了 `DISTINCT`。直接统计行数会把同一篇帖子多次上榜都算进去。
 
-- SQL 执行链路正常
-- 表数据可访问
-- 返回结果格式正确
+## 3. 改看样本的最后七天
 
-## 4. 用 AI 生成下一步查询
+在第二个标签页运行下面的查询。时间范围以数据集最新一次排名快照为截止点，即使几个月后运行也能得到相同结果。这里统计的是截至 2026 年 7 月 21 日 17:00 的 168 次快照，发帖时间不影响筛选。
 
-打开 [AI Chat](/zh/docs/core-features/ai-chat)，例如输入：
+```sql
+SELECT i.domain, COUNT(DISTINCT r.item_id) AS distinct_posts
+FROM hacker_news.top_rankings AS r
+JOIN hacker_news.items AS i ON i.id = r.item_id
+WHERE r.rank <= 10
+  AND NULLIF(TRIM(i.domain), '') IS NOT NULL
+  AND r.snapshot_at > (
+    SELECT MAX(snapshot_at) - INTERVAL '7 days'
+    FROM hacker_news.top_rankings
+  )
+GROUP BY i.domain
+ORDER BY distinct_posts DESC, i.domain
+LIMIT 5;
+```
 
-- 帮我统计最近 7 天数据量趋势
-- 找出增长最快的用户来源
-- 按城市统计订单数量
-- 生成适合柱状图展示的 SQL
+| 排名 | 全部快照 | 最后七天 |
+| --- | --- | --- |
+| 1 | github.com · 110 | github.com · 19 |
+| 2 | arxiv.org · 20 | bbc.com · 5 |
+| 3 | ycombinator.com · 19 | arxiv.org · 4 |
+| 4 | economist.com · 14 | spectrum.ieee.org · 4 |
+| 5 | bbc.com · 13 | ycombinator.com · 4 |
 
-此时 AI 会结合当前数据库结构生成更准确的 SQL。
+BBC 从第五升至第二。三个同为 4 篇的网站按域名字母顺序排列。要[绘制柱状图](/zh/docs/core-features/charts-results)，把 `domain` 设为类别，`distinct_posts` 设为数值。你也可以[保存查询](/zh/docs/core-features/saved-queries)以便复用。
 
-## 5. 查看结果并转换图表
+## 4. 在报告中复现这次分析
 
-查询成功后，你可以切换到图表视图，快速生成：
+如果工作区已启用 AI，在**工作**中选择 **Hacker News Demo**，让 Dory 参考 **Hacker News Rankings** 知识库。
 
-- 折线图（趋势）
-- 柱状图（分类对比）
-- 饼图（占比结构）
-- 表格（明细分析）
+> 根据全部快照，找出进入 Hacker News 前十的不同帖子数最多的五个域名，生成一份带柱状图的报告。同一帖子在每个域名下只算一次，数量相同时按域名字母顺序排列。
 
-## 6. 保存你的第一条分析
+在报告中选择**打开 SQL 工作区**，检查图表背后的 SQL。运行上面的七天查询，用新结果更新原图表。选择**更新报告**，保存前核对摘要里的排名和数字。
 
-如果这条查询后续还会复用，建议保存到 [Saved Queries](/zh/docs/core-features/saved-queries)。
-
-这会帮助你逐步沉淀个人或团队的数据工作流。
-
-## 常见问题
-
-### 查询没有返回结果
-
-先确认表名和数据库选择是否正确，再缩小过滤条件。对于分区表，可以先查最近一天或最近一小时的数据。
-
-### 查询报错
-
-把错误信息和当前 SQL 一起交给 AI Chat，让它解释原因并给出修正版。执行前仍然要人工检查 SQL。
-
-### 结果太大
-
-先增加 `LIMIT`，并只选择必要字段。探索阶段不要直接 `SELECT *` 扫描大表。
-
-### 没有自动补全
-
-请确认数据库连接成功，并等待 Schema 加载完成。
-
-### 查询报错
-
-请先检查表名、字段名和当前数据库是否正确。
-
-### AI 结果不准确
-
-连接真实数据库并加载 Schema 后，效果通常会明显提升。
-
-## 交给外部 Agent 继续
-
-连接 MCP 后，可以让 Agent 探索同一个 Schema，并用只读 SQL 继续分析。Dory 会把生成的 SQL、结果快照和 findings 保存在 Agent Run 中，方便你打开工作、验证结果、修改查询并亲自重新运行。
-
-## 下一步推荐
-
-- 深入使用 [SQL Console](/zh/docs/core-features/sql-console)
-- 学习 [AI Chat](/zh/docs/core-features/ai-chat)
-- 连接 [Agent Workspaces](/zh/docs/agents)
-- 浏览 [Explorer](/zh/docs/core-features/explorer)
-- 查看 [Saved Queries](/zh/docs/core-features/saved-queries)
+选择**继续分析**，追问那一周进入前十的是哪五篇 BBC 帖子。也可以[通过 MCP 接入 Codex 或 Claude Code](/zh/docs/agents/mcp-setup)，在 Dory 中[复核外部 Agent 的 SQL 和结果](/zh/docs/workflows/agent-database-analysis)。

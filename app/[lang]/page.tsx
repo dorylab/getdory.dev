@@ -3,13 +3,13 @@ import Image from 'next/image';
 import {
   ArrowRight,
   ArrowUpRight,
-  Download,
   ChartNoAxesCombined,
+  Code2,
+  Laptop,
+  Plus,
+  Server,
   Sparkles,
   Table2,
-  Plus,
-  SquareTerminal,
-  Code2,
 } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { HandoffDemo } from '@/components/landing/handoff-demo';
@@ -34,8 +34,6 @@ const features = [
   [ChartNoAxesCombined, 'results'],
 ] as const;
 
-const brands = ['Apple', 'Google', 'Microsoft', 'OpenAI'] as const;
-
 const databases = [
   ['PostgreSQL', 'postgresql'],
   ['ClickHouse', 'clickhouse'],
@@ -47,23 +45,35 @@ const databases = [
   ['Oracle', 'oracle'],
   ['Neon', 'neon'],
   ['Supabase', 'supabase'],
-  ['Cloudflare D1', 'cloudflare'],
+  ['Cloudflare D1', 'cloudflare-d1', 'cloudflare'],
   ['Snowflake', 'snowflake'],
-];
+] as const;
 
 export default async function Page({ params }: PageProps) {
   const { lang } = await params;
   const t = await getTranslations({ locale: lang, namespace: 'landing.handoffHome' });
   const faq = await getTranslations({ locale: lang, namespace: 'landing.faq' });
-  const actions = (
+  const actions = (placement: 'hero' | 'bottom') => (
     <div className="handoff-actions">
-      <Link className={buttonVariants({ className: 'gap-2' })} href="/download">
-        <Download size={17} />
-        {t('download')}
-      </Link>
-      <Link className={buttonVariants({ variant: 'secondary', className: 'gap-2' })} href="/docs/agents/mcp-setup">
+      <a
+        className={buttonVariants({ className: 'gap-2' })}
+        href="https://app.getdory.dev/"
+        target="_blank"
+        rel="noreferrer"
+        data-site-action="try_online"
+        data-placement={placement}
+      >
+        {t('demo')}
+        <ArrowUpRight size={17} aria-hidden />
+      </a>
+      <Link
+        className={buttonVariants({ variant: 'secondary', className: 'gap-2' })}
+        href="/docs/agents/mcp-setup"
+        data-site-action="agent_setup"
+        data-placement={placement}
+      >
         {t('connect')}
-        <ArrowRight size={16} />
+        <ArrowRight size={16} aria-hidden />
       </Link>
     </div>
   );
@@ -72,26 +82,20 @@ export default async function Page({ params }: PageProps) {
       <div className="handoff-home" lang={lang}>
         <section className="handoff-hero">
           <div className="handoff-intro">
-            <p className="handoff-category">{t('category')}</p>
             <h1>{t('title')}</h1>
             <p className="handoff-lead">{t('lead')}</p>
-            {actions}
+            {actions('hero')}
           </div>
           <HandoffDemo
             question={t('question')}
             labels={[t('inspect'), t('sql'), t('rerun')]}
             notes={[t('inspectNote'), t('sqlNote'), t('rerunNote')]}
-            locale={lang}
+            periods={[t('allSnapshots'), t('lastWeek')]}
           />
-          <a
-            className="handoff-textlink mt-5"
-            href="https://app.getdory.dev"
-            target="_blank"
-            rel="noreferrer"
-          >
-            {t('demo')}
-            <ArrowUpRight size={15} />
-          </a>
+          <Link className="handoff-textlink mt-6" href="/docs/getting-started/first-query-in-3-minutes">
+            {t('tryQuery')}
+            <ArrowRight size={16} aria-hidden />
+          </Link>
         </section>
         <section className="handoff-section handoff-split handoff-client">
           <div>
@@ -119,6 +123,31 @@ export default async function Page({ params }: PageProps) {
             className="handoff-workspace"
           />
         </section>
+        <section className="handoff-section handoff-split">
+          <div>
+            <h2>{t('agent')}</h2>
+            <p>{t('agentText')}</p>
+            <Link className="handoff-textlink mt-6" href="/for-agents">
+              {t('agentLink')}
+              <ArrowRight size={16} aria-hidden />
+            </Link>
+          </div>
+          <div className="handoff-agent-links">
+            {['desktop-mcp', 'hosted-dory-bridge'].map((anchor, index) => (
+              <Link
+                key={anchor}
+                href={`/docs/agents/mcp-setup#${anchor}`}
+                data-site-action="agent_setup"
+                data-placement={anchor}
+              >
+                {index === 0 ? <Laptop aria-hidden /> : <Server aria-hidden />}
+                <strong>{index === 0 ? 'Dory Desktop' : 'Dory Web'}</strong>
+                <span>{index === 0 ? t('desktopMcp') : t('webMcp')}</span>
+                <ArrowRight size={18} aria-hidden />
+              </Link>
+            ))}
+          </div>
+        </section>
         <section id="knowledge" aria-labelledby="knowledge-title" className="handoff-section handoff-knowledge">
           <div>
             <h2 id="knowledge-title">{t('knowledge.title')}</h2>
@@ -133,29 +162,15 @@ export default async function Page({ params }: PageProps) {
             className="handoff-workspace"
           />
         </section>
-        <section className="handoff-section handoff-split">
-          <div>
-            <h2>{t('agent')}</h2>
-            <p>{t('agentText')}</p>
-          </div>
-          <div className="handoff-agent-links">
-            {['Codex CLI', 'Claude Code'].map((agent) => (
-              <Link href="/docs/agents/mcp-setup#desktop-mcp" key={agent}>
-                <SquareTerminal />
-                <strong>{agent}</strong>
-                <span>{t('guide')}</span>
-                <ArrowRight size={18} />
-              </Link>
-            ))}
-          </div>
-        </section>
         <section id="databases" aria-labelledby="databases-title" className="handoff-section">
           <h2 id="databases-title">{t('stack')}</h2>
           <ul className="handoff-databases">
-            {databases.map(([name, slug]) => (
+            {databases.map(([name, slug, icon = slug]) => (
               <li key={slug}>
-                <Image width={40} height={40} alt="" src={`/icons/databases/${slug}.svg`} />
-                {name}
+                <Link href={`/docs/database-support/${slug}`}>
+                  <Image width={40} height={40} alt="" src={`/icons/databases/${icon}.svg`} />
+                  {name}
+                </Link>
               </li>
             ))}
           </ul>
@@ -170,26 +185,19 @@ export default async function Page({ params }: PageProps) {
                   <Plus size={17} aria-hidden />
                 </summary>
                 <p>{t(`a${i}`)}</p>
+                {i === 3 && (
+                  <div className="mt-4 flex flex-wrap gap-5">
+                    <Link className="handoff-textlink" href="/download">{t('download')}</Link>
+                    <Link className="handoff-textlink" href="/docs/deploy">{t('selfhost')}</Link>
+                  </div>
+                )}
               </details>
             ))}
           </div>
         </section>
-        <section id="trusted" aria-labelledby="trusted-heading" className="handoff-section handoff-trust">
-          <h2 id="trusted-heading">{t('trustHeading')}</h2>
-          <ul>
-            {brands.map((brand) => (
-              <li key={brand}>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <use href={`/icons/home-brands.svg#${brand.toLowerCase()}`} />
-                </svg>
-                {brand}
-              </li>
-            ))}
-          </ul>
-        </section>
         <section aria-labelledby="start-title" className="handoff-section handoff-cta">
           <h2 id="start-title">{t('start')}</h2>
-          {actions}
+          {actions('bottom')}
         </section>
       </div>
       <FooterSection locale={lang} />

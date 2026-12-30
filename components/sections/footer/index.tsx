@@ -3,7 +3,7 @@ import { defaultLanguage, isI18nEnabled, locales, type Language } from "@/lib/i1
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 interface FooterProps {
   className?: string;
@@ -26,54 +26,57 @@ function localizeHref(href: string, locale: Language) {
 
 const footerColumns: FooterColumn[] = [
   {
-    title: "Product",
+    title: "product",
     links: [
-      { label: "Download", href: "/download" },
-      { label: "Docs", href: "/docs" },
-      { label: "Blog", href: "/blog" },
-      { label: "Release notes", href: "/docs/release-notes" },
+      { label: "sqlClient", href: "/sql-client" },
+      { label: "forAgents", href: "/for-agents" },
+      { label: "download", href: "/download" },
+      { label: "docs", href: "/docs" },
+      { label: "blog", href: "/blog" },
+      { label: "releases", href: "/docs/release-notes" },
     ],
   },
   {
-    title: "Guides",
+    title: "guides",
     links: [
-      { label: "Quick start", href: "/docs/getting-started/quick-start" },
-      { label: "SQL Workspace", href: "/docs/core-features" },
-      { label: "Agent Workspaces", href: "/docs/agents" },
-      { label: "MCP setup", href: "/docs/agents/mcp-setup" },
+      { label: "quickStart", href: "/docs/getting-started/quick-start" },
+      { label: "firstQuery", href: "/docs/getting-started/first-query-in-3-minutes" },
+      { label: "sqlWorkspace", href: "/docs/core-features" },
+      { label: "agentRuns", href: "/docs/agents/agent-runs" },
+      { label: "mcp", href: "/docs/agents/mcp-setup" },
     ],
   },
   {
-    title: "Deploy",
+    title: "deploy",
     links: [
-      { label: "Self-hosting", href: "/docs/deploy" },
+      { label: "selfHost", href: "/docs/deploy" },
       { label: "Docker", href: "/docs/deploy/docker" },
-      { label: "Environment variables", href: "/docs/deploy/environment-variables" },
-      { label: "Auth", href: "/docs/deploy/auth-sso" },
+      { label: "environment", href: "/docs/deploy/environment-variables" },
+      { label: "auth", href: "/docs/deploy/auth-sso" },
     ],
   },
   {
-    title: "Partner",
+    title: "partners",
     links: [
       { label: "Oumomo", href: "https://www.oumomo.ai/", external: true },
       { label: "FastMoss", href: "https://www.fastmoss.com/dashboard", external: true },
     ],
   },
   {
-    title: "Legal",
+    title: "legal",
     links: [
-      { label: "Policies", href: "/policies" },
-      { label: "Privacy policy", href: "/policies/privacy-policy" },
-      { label: "Terms of service", href: "/policies/terms-of-service" },
-      { label: "Rules and policies", href: "/policies/rules-and-policies" },
+      { label: "policies", href: "/policies" },
+      { label: "privacy", href: "/policies/privacy-policy" },
+      { label: "terms", href: "/policies/terms-of-service" },
+      { label: "rules", href: "/policies/rules-and-policies" },
     ],
   },
   {
-    title: "Connect",
+    title: "contact",
     links: [
       { label: "GitHub", href: siteConfig.links.github, external: true },
       { label: "X", href: siteConfig.links.twitter, external: true },
-      { label: "Email", href: siteConfig.links.email },
+      { label: "email", href: siteConfig.links.email },
     ],
   },
 ];
@@ -83,6 +86,8 @@ export default async function FooterSection({ className, locale: localeProp }: F
   const locale = locales.includes(requestedLocale as Language)
     ? (requestedLocale as Language)
     : defaultLanguage;
+
+  const t = await getTranslations({ locale, namespace: "siteFooter" });
 
   return (
     <footer
@@ -95,17 +100,19 @@ export default async function FooterSection({ className, locale: localeProp }: F
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 pb-10 sm:grid-cols-3 lg:grid-cols-6">
           {footerColumns.map((column) => (
             <div key={column.title}>
-              <h3 className="text-sm font-semibold text-dory-ink">{column.title}</h3>
+              <h3 className="text-sm font-semibold text-dory-ink">{t(column.title)}</h3>
               <ul className="mt-4 space-y-3">
                 {column.links.map((link) => (
                   <li key={link.label}>
                     <a
                       href={link.external ? link.href : localizeHref(link.href, locale)}
+                      data-site-action={link.label === "mcp" ? "agent_setup" : undefined}
+                      data-placement={link.label === "mcp" ? "footer" : undefined}
                       target={link.external ? "_blank" : undefined}
                       rel={link.external ? "noreferrer noopener" : undefined}
                       className="group inline-flex items-center gap-1.5 text-sm text-dory-muted transition-colors hover:text-dory-ink"
                     >
-                      {link.label}
+                      {t.has(link.label) ? t(link.label) : link.label}
                       {link.external ? (
                         <ArrowUpRight className="size-3.5 opacity-55 transition-opacity group-hover:opacity-100" />
                       ) : null}
@@ -126,16 +133,16 @@ export default async function FooterSection({ className, locale: localeProp }: F
               rel="noreferrer noopener"
               className="transition-colors hover:text-dory-ink"
             >
-              Open source
+              {t("openSource")}
             </a>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 sm:justify-end">
-            <a href="https://siftfox.com/tool/dory" target="_blank">
-              <img src="https://siftfox.com/badges/live-light.svg" alt="Live on SiftFox" width="168" height="56" />
+            <a href="https://siftfox.com/tool/dory" target="_blank" rel="noopener noreferrer">
+              <img loading="lazy" src="https://siftfox.com/badges/live-light.svg" alt="Live on SiftFox" width="168" height="56" />
             </a>
             <a href="https://newtoolsweekly.com/tool/dory" target="_blank" title="Ranked on NewToolsWeekly">
-              <img src="https://newtoolsweekly.com/badge/ranked-light.svg" alt="Ranked on NewToolsWeekly" width="258" height="56" />
+              <img loading="lazy" src="https://newtoolsweekly.com/badge/ranked-light.svg" alt="Ranked on NewToolsWeekly" width="258" height="56" />
             </a>
             {isI18nEnabled ? <LanguageSwitcher /> : null}
           </div>

@@ -63,21 +63,21 @@ export function baseOptions(locale: string): BaseLayoutProps {
     },
     zh: {
       sqlClient: 'SQL 客户端',
-      forAgents: 'For Agents',
+      forAgents: 'Agent 接入',
       docs: '文档',
       blog: '博客',
       download: '下载'
     },
     ja: {
       sqlClient: 'SQL クライアント',
-      forAgents: 'For Agents',
+      forAgents: 'エージェント連携',
       docs: 'ドキュメント',
       blog: 'ブログ',
       download: 'ダウンロード'
     },
     es: {
       sqlClient: 'Cliente SQL',
-      forAgents: 'For Agents',
+      forAgents: 'Para agentes',
       docs: 'Documentación',
       blog: 'Blog',
       download: 'Descargar'

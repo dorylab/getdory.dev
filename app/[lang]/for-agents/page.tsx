@@ -1,8 +1,5 @@
 import {
-  ArrowDown,
   ArrowRight,
-  Bot,
-  Boxes,
   Braces,
   ChartNoAxesCombined,
   Check,
@@ -15,16 +12,12 @@ import {
   FolderClock,
   GitBranch,
   HardDrive,
-  History,
   Laptop,
   LockKeyhole,
-  Network,
   PanelTop,
   Server,
   ShieldCheck,
   Table2,
-  TerminalSquare,
-  Workflow,
 } from "lucide-react";
 import Image from "next/image";
 import type { StaticImageData } from "next/image";
@@ -84,15 +77,6 @@ function ProductFrame({
   );
 }
 
-function FlowArrow({ className }: { className?: string }) {
-  return (
-    <div className={cn("flex items-center justify-center text-dory-muted", className)} aria-hidden="true">
-      <ArrowDown className="size-4 lg:hidden" />
-      <ArrowRight className="hidden size-4 lg:block" />
-    </div>
-  );
-}
-
 function SectionHeading({
   eyebrow,
   title,
@@ -107,7 +91,7 @@ function SectionHeading({
   return (
     <div className={cn("max-w-3xl", className)}>
       <p className="text-[11px] font-medium tracking-[0.16em] text-dory-muted uppercase">{eyebrow}</p>
-      <h2 className="mt-4 text-[clamp(2.3rem,4.4vw,4.75rem)] leading-[0.98] font-medium tracking-[-0.05em] text-balance">
+      <h2 className="mt-4 text-[clamp(1.95rem,3.8vw,3.65rem)] leading-[1.08] font-medium tracking-[-0.05em] text-balance">
         {title}
       </h2>
       <p className="mt-5 max-w-2xl text-base leading-7 text-pretty text-dory-muted md:text-lg md:leading-8">
@@ -126,21 +110,18 @@ export default async function ForAgentsPage({ params }: PageProps) {
   const artifactActions = t.raw("agentHome.agents.artifacts.actions") as string[];
   const runFeatures = t.raw("agentHome.agents.runs.features") as string[];
   const handoffSteps = t.raw("agentHome.agents.handoff.steps") as string[];
-  const runtimeAgents = t.raw("agentHome.agents.runtime.agents") as string[];
-  const runtimeTransports = t.raw("agentHome.agents.runtime.transports") as string[];
-  const runtimeModes = t.raw("agentHome.agents.runtime.modes") as TextItem[];
+  const runtime = await getTranslations({ locale: lang, namespace: "landing.agentHome.agents.runtime" });
   const capabilities = t.raw("agentHome.agents.capabilities.items") as CapabilityItem[];
   const controls = t.raw("agentHome.agents.privacy.items") as TextItem[];
 
   return (
     <MarketingLayout lang={lang}>
-      <main
-        id="main-content"
+      <div
         lang={lang}
         className="min-h-screen overflow-x-clip bg-dory-page px-4 pb-20 text-dory-ink sm:px-6 md:px-8 lg:px-10"
       >
         <div className="mx-auto w-full max-w-[1240px]">
-          <header className="relative isolate border-b border-dory-line pt-20 pb-16 sm:pt-24 md:pt-32 md:pb-24">
+          <header className="relative isolate border-b border-dory-line pt-14 pb-12 md:pt-20 md:pb-16">
             <div className="pointer-events-none absolute top-0 left-1/2 -z-10 h-[620px] w-screen -translate-x-1/2 bg-[radial-gradient(circle_at_68%_0%,rgba(47,108,255,0.16),transparent_42%)] dark:bg-[radial-gradient(circle_at_68%_0%,rgba(136,182,255,0.12),transparent_42%)]" />
             <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-end">
               <div className="max-w-5xl">
@@ -149,8 +130,8 @@ export default async function ForAgentsPage({ params }: PageProps) {
                 </p>
                 <h1
                   className={cn(
-                    "mt-6 max-w-[1120px] text-[clamp(3.5rem,7.6vw,7.8rem)] leading-[0.88] font-medium tracking-[-0.068em] text-balance",
-                    isCjk && "max-w-[980px] text-[clamp(3.1rem,7vw,7rem)] leading-[0.98] tracking-[-0.055em]",
+                    "mt-6 max-w-[1120px] text-[clamp(2.5rem,6vw,5.75rem)] leading-[1.04] font-medium tracking-[-0.055em] text-balance",
+                    isCjk && "max-w-[980px] text-[clamp(2.3rem,5.4vw,5.2rem)] leading-[1.12] tracking-[-0.045em]",
                   )}
                 >
                   {t("agentHome.agents.hero.title")}
@@ -162,6 +143,8 @@ export default async function ForAgentsPage({ params }: PageProps) {
               <div className="flex flex-col gap-3 lg:items-stretch lg:pb-2">
                 <Link
                   href="/docs/agents/mcp-setup"
+                  data-site-action="agent_setup"
+                  data-placement="hero"
                   className={cn(buttonVariants(), "min-h-11 justify-between gap-3 px-4 motion-reduce:transition-none")}
                 >
                   {t("agentHome.agents.hero.primaryCta")}
@@ -180,7 +163,7 @@ export default async function ForAgentsPage({ params }: PageProps) {
               </div>
             </div>
 
-            <div className="relative mt-12 md:mt-16">
+            <div className="relative mt-10">
               <div className="absolute -top-4 right-4 z-10 hidden items-center gap-2 border border-dory-line bg-dory-page px-3 py-2 text-xs font-medium md:flex">
                 <span className="size-1.5 rounded-full bg-emerald-500" />
                 {t("agentHome.agents.hero.runBadge")}
@@ -197,173 +180,42 @@ export default async function ForAgentsPage({ params }: PageProps) {
             </div>
           </header>
 
-          <section id="workspace-context" className="border-b border-dory-line py-16 md:py-24">
-            <SectionHeading
-              eyebrow={t("agentHome.agents.context.eyebrow")}
-              title={t("agentHome.agents.context.title")}
-              description={t("agentHome.agents.context.description")}
-            />
-
-            <div className="mt-12 grid overflow-hidden border border-dory-line lg:grid-cols-[0.72fr_1.28fr]">
-              <article className="bg-dory-surface-soft p-5 sm:p-7 lg:border-r lg:border-dory-line lg:p-8">
-                <div className="flex items-center justify-between gap-4">
-                  <p className="text-xs font-medium tracking-[0.13em] text-dory-muted uppercase">
-                    {t("agentHome.agents.context.temporaryLabel")}
-                  </p>
-                  <span className="font-mono text-[10px] text-dory-muted">REQUEST / RESPONSE</span>
-                </div>
-                <div className="mt-10 flex flex-col items-stretch gap-3">
-                  <div className="flex min-h-12 items-center justify-center gap-2 border border-dory-line bg-dory-page px-4 text-sm font-medium">
-                    <Bot className="size-4" />
-                    Agent
-                  </div>
-                  <ArrowDown className="mx-auto size-4 text-dory-muted" aria-hidden="true" />
-                  <div className="border border-dory-line bg-dory-page px-4 py-4 font-mono text-xs">run_sql(&quot;select …&quot;)</div>
-                  <ArrowDown className="mx-auto size-4 text-dory-muted" aria-hidden="true" />
-                  <div className="flex min-h-12 items-center justify-center gap-2 border border-dory-line bg-dory-page px-4 text-sm font-medium">
-                    <Database className="size-4" />
-                    Database
-                  </div>
-                  <ArrowDown className="mx-auto size-4 text-dory-muted" aria-hidden="true" />
-                  <div className="border border-dashed border-dory-line px-4 py-4 text-center text-sm text-dory-muted">
-                    {t("agentHome.agents.context.temporaryResult")}
-                  </div>
-                </div>
+          <section className="border-b border-dory-line py-14 md:py-20">
+            <SectionHeading eyebrow={runtime("eyebrow")} title={runtime("title")} description={runtime("description")} />
+            <div className="mt-8 grid gap-px border border-dory-line bg-dory-line md:grid-cols-2">
+              <article className="flex flex-col items-start bg-dory-surface-soft p-6 md:p-8">
+                <Laptop className="size-6 text-dory-muted" aria-hidden="true" />
+                <h3 className="mt-5 text-xl font-medium">Dory Desktop</h3>
+                <p className="mt-3 mb-6 text-base leading-7 text-dory-muted">{runtime("desktop")}</p>
+                <Link
+                  href="/docs/agents/mcp-setup#desktop-mcp"
+                  data-site-action="agent_setup"
+                  data-placement="desktop_setup"
+                  className="mt-auto inline-flex items-center gap-2 font-medium hover:underline"
+                >
+                  {runtime("desktopGuide")}
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
               </article>
-
-              <article className="bg-[#171615] p-5 text-[#f7f1e8] sm:p-7 lg:p-8">
-                <div className="flex items-center justify-between gap-4">
-                  <p className="text-xs font-medium tracking-[0.13em] text-[#b7b1a7] uppercase">
-                    {t("agentHome.agents.context.doryLabel")}
-                  </p>
-                  <Workflow className="size-5 text-[#d9c48b]" />
-                </div>
-                <div className="mt-8 grid items-stretch gap-3 lg:grid-cols-[132px_20px_minmax(0,1fr)_20px_132px]">
-                  <div className="flex min-h-14 items-center justify-center gap-2 border border-white/12 bg-white/[0.035] px-4 text-sm font-medium">
-                    <Bot className="size-4" />
-                    Agent
-                  </div>
-                  <FlowArrow className="text-[#736f68]" />
-                  <div className="border border-white/12 bg-white/[0.035] p-4">
-                    <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
-                      <div className="flex items-center gap-2 text-sm font-medium">
-                        <Boxes className="size-4 text-[#d9c48b]" />
-                        Dory MCP
-                      </div>
-                      <span className="font-mono text-[9px] tracking-[0.12em] text-[#8e8980] uppercase">Workspace context</span>
-                    </div>
-                    <div className="mt-3 grid gap-px bg-white/10 sm:grid-cols-2">
-                      {contextItems.map((item, index) => {
-                        const ContextIcon = contextIcons[index] ?? FileStack;
-                        return (
-                          <div key={item.title} className="min-h-24 bg-[#171615] p-3.5">
-                            <ContextIcon className="size-4 text-[#9f9a91]" />
-                            <h3 className="mt-4 text-sm font-medium">{item.title}</h3>
-                            <p className="mt-1 text-xs leading-5 text-[#9f9a91]">{item.description}</p>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                  <FlowArrow className="text-[#736f68]" />
-                  <div className="flex min-h-14 items-center justify-center gap-2 border border-white/12 bg-white/[0.035] px-4 text-center text-sm font-medium">
-                    <Database className="size-4" />
-                    Database
-                  </div>
-                </div>
+              <article className="flex flex-col items-start bg-dory-surface-soft p-6 md:p-8">
+                <Server className="size-6 text-dory-muted" aria-hidden="true" />
+                <h3 className="mt-5 text-xl font-medium">Dory Web</h3>
+                <p className="mt-3 mb-6 text-base leading-7 text-dory-muted">{runtime("web")}</p>
+                <Link
+                  href="/docs/agents/mcp-setup#hosted-dory-bridge"
+                  data-site-action="agent_setup"
+                  data-placement="web_setup"
+                  className="mt-auto inline-flex items-center gap-2 font-medium hover:underline"
+                >
+                  {runtime("webGuide")}
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
               </article>
             </div>
-          </section>
-
-          <section className="relative left-1/2 w-screen -translate-x-1/2 bg-[#171615] px-4 py-20 text-[#f7f1e8] sm:px-6 md:px-10 md:py-28">
-            <div className="mx-auto w-full max-w-[1240px]">
-              <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
-                <div>
-                  <p className="text-[11px] font-medium tracking-[0.16em] text-[#9f9a91] uppercase">
-                    {t("agentHome.agents.artifacts.eyebrow")}
-                  </p>
-                  <h2 className="mt-4 text-[clamp(2.4rem,4.5vw,4.9rem)] leading-[0.96] font-medium tracking-[-0.05em] text-balance">
-                    {t("agentHome.agents.artifacts.title")}
-                  </h2>
-                </div>
-                <p className="max-w-2xl text-base leading-7 text-[#aaa49b] md:text-lg md:leading-8">
-                  {t("agentHome.agents.artifacts.description")}
-                </p>
-              </div>
-
-              <div className="mt-14 grid gap-4 lg:grid-cols-[0.62fr_1.38fr]">
-                <article className="border border-white/12 p-5 sm:p-7">
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="text-xs font-medium tracking-[0.13em] text-[#9f9a91] uppercase">
-                      {t("agentHome.agents.artifacts.transientLabel")}
-                    </span>
-                    <History className="size-4 text-[#77736c]" />
-                  </div>
-                  <div className="mt-10 space-y-3 text-sm">
-                    {["SQL result", "JSON response", t("agentHome.agents.artifacts.lostLabel")].map((item, index) => (
-                      <div key={item}>
-                        <div
-                          className={cn(
-                            "border border-white/12 px-4 py-4",
-                            index === 2 && "border-dashed text-[#8c877f] line-through decoration-[#8c877f]/70",
-                          )}
-                        >
-                          {item}
-                        </div>
-                        {index < 2 ? <ArrowDown className="mx-auto my-3 size-4 text-[#66625c]" /> : null}
-                      </div>
-                    ))}
-                  </div>
-                </article>
-
-                <article className="border border-white/12 bg-white/[0.025] p-5 sm:p-7">
-                  <div className="flex flex-col gap-8 xl:grid xl:grid-cols-[minmax(0,1fr)_300px]">
-                    <div>
-                      <div className="flex items-center justify-between gap-4">
-                        <span className="text-xs font-medium tracking-[0.13em] text-[#d9c48b] uppercase">ResultSet Artifact</span>
-                        <FileArchive className="size-4 text-[#d9c48b]" />
-                      </div>
-                      <div className="mt-6 border-l border-white/14 pl-5">
-                        {artifactFiles.map((file, index) => {
-                          const ArtifactIcon = artifactIcons[index] ?? FileStack;
-                          return (
-                            <div key={file.title} className="relative grid grid-cols-[20px_1fr] gap-3 border-b border-white/10 py-3.5 last:border-b-0">
-                              <span className="absolute top-1/2 -left-[21px] h-px w-4 bg-white/14" aria-hidden="true" />
-                              <ArtifactIcon className="mt-0.5 size-4 text-[#8e8980]" />
-                              <div>
-                                <h3 className="font-mono text-xs text-[#eee9df]">{file.title}</h3>
-                                <p className="mt-1 text-xs leading-5 text-[#8e8980]">{file.description}</p>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    <div className="border border-white/14 bg-[#11100f] p-4">
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-2 text-xs text-[#aaa49b]">
-                          <CircleCheck className="size-4 text-emerald-400" />
-                          {t("agentHome.agents.artifacts.createdBy")}
-                        </div>
-                        <span className="font-mono text-[9px] tracking-[0.1em] text-[#77736c] uppercase">Parquet</span>
-                      </div>
-                      <h3 className="mt-8 font-mono text-sm text-[#f7f1e8]">customer_revenue.parquet</h3>
-                      <p className="mt-2 text-xs leading-5 text-[#9f9a91]">
-                        {t("agentHome.agents.artifacts.exampleMeta")}
-                      </p>
-                      <div className="mt-6 grid grid-cols-2 gap-px bg-white/10">
-                        {artifactActions.map((action) => (
-                          <div key={action} className="bg-[#11100f] px-2 py-2.5 text-center text-[10px] text-[#c9c3b8]">
-                            {action}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              </div>
-            </div>
+            <Link href="/docs/agents/cli-headless" className="mt-6 inline-flex items-center gap-2 text-sm hover:underline">
+              {runtime("headlessGuide")}
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
           </section>
 
           <section className="border-b border-dory-line py-16 md:py-24">
@@ -374,6 +226,9 @@ export default async function ForAgentsPage({ params }: PageProps) {
                   title={t("agentHome.agents.runs.title")}
                   description={t("agentHome.agents.runs.description")}
                 />
+                <blockquote className="mt-6 border-l-2 border-dory-line pl-4 text-base leading-7">
+                  {t("agentHome.agents.runs.prompt")}
+                </blockquote>
                 <div className="mt-8 border-t border-dory-line">
                   {runFeatures.map((feature, index) => (
                     <div key={feature} className="grid grid-cols-[32px_1fr] gap-3 border-b border-dory-line py-4">
@@ -382,6 +237,10 @@ export default async function ForAgentsPage({ params }: PageProps) {
                     </div>
                   ))}
                 </div>
+                <Link href="/sql-client#first-query" className="mt-6 inline-flex items-center gap-2 font-medium hover:underline">
+                  {t("agentHome.agents.runs.exampleLink")}
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
               </div>
               <ProductFrame src="/images/agent-runs/agent-runs-list.png" alt={t("agentHome.agents.runs.imageAlt")} />
             </div>
@@ -416,53 +275,87 @@ export default async function ForAgentsPage({ params }: PageProps) {
             />
           </section>
 
-          <section className="border-b border-dory-line py-16 md:py-24">
-            <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
-              <SectionHeading
-                eyebrow={t("agentHome.agents.runtime.eyebrow")}
-                title={t("agentHome.agents.runtime.title")}
-                description={t("agentHome.agents.runtime.description")}
-              />
+          <section id="workspace-context" className="border-b border-dory-line py-16 md:py-24">
+            <SectionHeading
+              eyebrow={t("agentHome.agents.context.eyebrow")}
+              title={t("agentHome.agents.context.title")}
+              description={t("agentHome.agents.context.description")}
+            />
 
-              <div className="border border-dory-line bg-dory-surface-soft p-4 sm:p-6">
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  {runtimeAgents.map((agent) => (
-                    <div key={agent} className="flex min-h-12 items-center justify-center border border-dory-line bg-dory-page px-3 text-center text-xs font-medium">
-                      {agent}
-                    </div>
-                  ))}
+            <div className="mt-10 grid gap-px border border-dory-line bg-dory-line sm:grid-cols-2 lg:grid-cols-3">
+              {contextItems.map((item, index) => {
+                const ContextIcon = contextIcons[index] ?? FileStack;
+                return (
+                  <article key={item.title} className="bg-dory-surface-soft p-6">
+                    <ContextIcon className="size-5 text-dory-muted" aria-hidden="true" />
+                    <h3 className="mt-5 font-medium">{item.title}</h3>
+                    <p className="mt-1 text-sm leading-6 text-dory-muted">{item.description}</p>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+
+          <section className="relative left-1/2 w-screen -translate-x-1/2 bg-[#171615] px-4 py-20 text-[#f7f1e8] sm:px-6 md:px-10 md:py-28">
+            <div className="mx-auto w-full max-w-[1240px]">
+              <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
+                <div>
+                  <p className="text-[11px] font-medium tracking-[0.16em] text-[#9f9a91] uppercase">
+                    {t("agentHome.agents.artifacts.eyebrow")}
+                  </p>
+                  <h2 className="mt-4 text-[clamp(1.95rem,3.8vw,3.65rem)] leading-[1.08] font-medium tracking-[-0.05em] text-balance">
+                    {t("agentHome.agents.artifacts.title")}
+                  </h2>
                 </div>
-                <ArrowDown className="mx-auto my-4 size-4 text-dory-muted" aria-hidden="true" />
-                <div className="bg-[#171615] px-5 py-6 text-[#f7f1e8]">
-                  <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex items-center gap-3">
-                      <TerminalSquare className="size-5 text-[#d9c48b]" />
-                      <div>
-                        <p className="font-mono text-sm">@getdory/cli</p>
-                        <p className="mt-1 text-xs text-[#8e8980]">Dory Headless Runtime</p>
-                      </div>
+                <p className="max-w-2xl text-base leading-7 text-[#aaa49b] md:text-lg md:leading-8">
+                  {t("agentHome.agents.artifacts.description")}
+                </p>
+              </div>
+
+              <div className="mt-10 border border-white/12 bg-white/[0.025] p-5 sm:p-7">
+                <div className="flex flex-col gap-8 xl:grid xl:grid-cols-[minmax(0,1fr)_300px]">
+                  <div>
+                    <div className="flex items-center justify-between gap-4">
+                      <span className="text-xs font-medium tracking-[0.13em] text-[#d9c48b] uppercase">ResultSet Artifact</span>
+                      <FileArchive className="size-4 text-[#d9c48b]" />
                     </div>
-                    <div className="flex flex-wrap gap-2">
-                      {runtimeTransports.map((transport) => (
-                        <span key={transport} className="border border-white/14 px-2.5 py-1.5 font-mono text-[10px] text-[#c9c3b8]">
-                          {transport}
-                        </span>
+                    <div className="mt-6 border-l border-white/14 pl-5">
+                      {artifactFiles.map((file, index) => {
+                        const ArtifactIcon = artifactIcons[index] ?? FileStack;
+                        return (
+                          <div key={file.title} className="relative grid grid-cols-[20px_1fr] gap-3 border-b border-white/10 py-3.5 last:border-b-0">
+                            <span className="absolute top-1/2 -left-[21px] h-px w-4 bg-white/14" aria-hidden="true" />
+                            <ArtifactIcon className="mt-0.5 size-4 text-[#8e8980]" />
+                            <div>
+                              <h3 className="font-mono text-xs text-[#eee9df]">{file.title}</h3>
+                              <p className="mt-1 text-xs leading-5 text-[#8e8980]">{file.description}</p>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="border border-white/14 bg-[#11100f] p-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-2 text-xs text-[#aaa49b]">
+                        <CircleCheck className="size-4 text-emerald-400" />
+                        {t("agentHome.agents.artifacts.createdBy")}
+                      </div>
+                      <span className="font-mono text-[9px] tracking-[0.1em] text-[#77736c] uppercase">Parquet</span>
+                    </div>
+                    <h3 className="mt-8 font-mono text-sm break-all text-[#f7f1e8]">hn_top_domains.parquet</h3>
+                    <p className="mt-2 text-xs leading-5 text-[#9f9a91]">
+                      {t("agentHome.agents.artifacts.exampleMeta")}
+                    </p>
+                    <div className="mt-6 grid grid-cols-2 gap-px bg-white/10">
+                      {artifactActions.map((action) => (
+                        <div key={action} className="bg-[#11100f] px-2 py-2.5 text-center text-[10px] text-[#c9c3b8]">
+                          {action}
+                        </div>
                       ))}
                     </div>
                   </div>
-                </div>
-                <ArrowDown className="mx-auto my-4 size-4 text-dory-muted" aria-hidden="true" />
-                <div className="grid gap-px bg-dory-line sm:grid-cols-3">
-                  {runtimeModes.map((mode, index) => {
-                    const RuntimeIcon = [Laptop, Server, Network][index] ?? Server;
-                    return (
-                      <div key={mode.title} className="min-h-40 bg-dory-page p-4">
-                        <RuntimeIcon className="size-4 text-dory-muted" />
-                        <h3 className="mt-8 font-mono text-xs">{mode.title}</h3>
-                        <p className="mt-2 text-xs leading-5 text-dory-muted">{mode.description}</p>
-                      </div>
-                    );
-                  })}
                 </div>
               </div>
             </div>
@@ -545,7 +438,7 @@ export default async function ForAgentsPage({ params }: PageProps) {
                   <p className="text-[11px] font-medium tracking-[0.16em] text-[#9f9a91] uppercase">
                     {t("agentHome.agents.cta.eyebrow")}
                   </p>
-                  <h2 className="mt-4 max-w-3xl text-[clamp(2.7rem,5.4vw,5.8rem)] leading-[0.94] font-medium tracking-[-0.055em] text-balance">
+                  <h2 className="mt-4 max-w-3xl text-[clamp(2rem,4vw,4rem)] leading-[1.08] font-medium tracking-[-0.055em] text-balance">
                     {t("agentHome.agents.cta.title")}
                   </h2>
                   <p className="mt-5 max-w-xl text-base leading-7 text-[#aaa49b]">
@@ -562,6 +455,8 @@ export default async function ForAgentsPage({ params }: PageProps) {
                   </Link>
                   <Link
                     href="/docs/agents/mcp-setup"
+                    data-site-action="agent_setup"
+                    data-placement="closing"
                     className="inline-flex min-h-12 items-center justify-between gap-3 border border-white/16 px-4 text-sm font-medium text-[#f7f1e8] transition-colors hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f7f1e8] motion-reduce:transition-none"
                   >
                     {t("agentHome.agents.cta.secondary")}
@@ -572,7 +467,7 @@ export default async function ForAgentsPage({ params }: PageProps) {
             </div>
           </section>
         </div>
-      </main>
+      </div>
       <FooterSection locale={lang} />
     </MarketingLayout>
   );

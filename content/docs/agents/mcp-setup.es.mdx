@@ -1,67 +1,128 @@
 ---
-title: MCP Setup
-description: Conecta Dory a clientes MCP mediante Desktop, stdio, HTTP o un hosted bridge.
+title: Configuración de MCP
+description: Conecta Codex CLI o Claude Code a Dory Desktop o Web, comprueba el acceso y revisa el SQL y los resultados de cada ejecución.
 ---
 
-# MCP Setup
+# Configuración de MCP
 
-Elige según dónde residan los datos de Dory y cómo inicie procesos el cliente MCP.
+Abre **Configuración → Servidor MCP** para que un cliente externo como Codex CLI o Claude Code use las herramientas de Dory. **MCP externo** sirve para conectar otros servidores a Dory. Puedes usar la IA integrada en **Trabajo** sin registrar un cliente externo.
 
-| Configuración | Adecuada para | Transport | Autenticación |
-| --- | --- | --- | --- |
-| Desktop MCP | Agentes locales que reutilizan conexiones de Desktop | HTTP | Grant administrado por Dory Desktop |
-| Standalone stdio | Codex/Claude local, CI o servidor de un usuario | stdio | Credencial del runtime local |
-| HTTP headless runtime | Endpoint MCP estable o compartido | HTTP | Bearer Token |
-| Hosted Dory bridge | Despliegue Dory Web existente | stdio a hosted HTTP | Token personal autorizado en navegador |
+Elige la opción según dónde guardes tus conexiones.
 
-![Agent Access y configuración MCP de Dory](/mcp.png)
+| Ubicación de las conexiones | Cómo se conecta el cliente |
+| --- | --- |
+| [Dory Desktop en este equipo](#desktop-mcp) | HTTP local con autorización gestionada por Desktop |
+| [Una instancia de Dory Web](#hosted-dory-bridge) | Aprobación en el navegador y un puente local |
+| [Un espacio independiente de la CLI](#standalone-stdio) | El cliente inicia un proceso local |
+| [Un servidor sin interfaz gráfica](#http-headless-runtime) | Acceso por HTTP con un token de tipo Bearer |
+
+El acceso por MCP puede incluir permisos de escritura. Comprueba el equipo y los permisos antes de conectar un cliente. Para el análisis, usa una cuenta de base de datos de solo lectura. La herramienta `dory_run_readonly_sql` lee la base de datos de origen y puede guardar el SQL y los resultados en Dory.
 
 ## Desktop MCP
 
-Usa esta opción cuando Dory Desktop y el cliente agente estén en la misma máquina.
+Mantén Dory Desktop abierto en el mismo ordenador que el cliente.
 
-1. Abre **Settings → Agent Access** en Dory Desktop.
-2. Activa MCP.
-3. Añade el endpoint mostrado al cliente.
+1. Selecciona el equipo al que pertenece la fuente de datos. En **Configuración → Servidor MCP**, pulsa **Activar**. Desktop gestiona la autorización del usuario y del equipo actuales.
+2. Elige **Codex** o **Claude Code** y copia el comando del cliente. Los ejemplos usan la dirección predeterminada. Si **Endpoint** muestra otra dirección, usa la que aparece en pantalla.
+
+**Codex CLI**
 
 ```bash
 codex mcp add dory --url http://127.0.0.1:3318/api/mcp
 codex mcp list
 ```
 
+**Claude Code**
+
 ```bash
 claude mcp add --transport http dory http://127.0.0.1:3318/api/mcp
 claude mcp list
 ```
 
-Dory Desktop crea y renueva el grant local. No crees un Bearer Token manual para este flujo normal.
+![Configuración MCP de Dory Desktop con la dirección local y las pestañas de los clientes](/mcp.png)
+
+[Verifica la conexión](#verifica-la-conexión) antes de ejecutar SQL. Para detener el acceso local, desactiva el interruptor **Activar**.
+
+## Hosted Dory Bridge
+
+En Dory Web, tanto alojado como autogestionado, abre **Configuración → Servidor MCP**. Sustituye `https://your-dory-host` en cada comando por la dirección de **Servidor**, sin añadir `/api/mcp`. Necesitas Node.js 20 o posterior y `npx` para usar el puente.
+
+```bash
+npx -y @getdory/cli mcp login --url https://your-dory-host
+```
+
+En el navegador, comprueba la cuenta, el equipo y los permisos solicitados. Pulsa **Aprobar** solo si iniciaste la solicitud. La CLI guarda una credencial personal en el ordenador. Comprueba que el siguiente comando devuelva `"ok": true` y la lista de herramientas de Dory.
+
+```bash
+npx -y @getdory/cli mcp status --url https://your-dory-host
+```
+
+Registra el puente en uno de los clientes. Estos ejemplos lo llaman `dory-hosted` para conservar cualquier configuración de Desktop que ya tengas.
+
+**Codex CLI**
+
+```bash
+codex mcp add dory-hosted -- npx -y @getdory/cli mcp bridge --url https://your-dory-host
+codex mcp list
+```
+
+**Claude Code**
+
+```bash
+claude mcp add dory-hosted -- npx -y @getdory/cli mcp bridge --url https://your-dory-host
+claude mcp list
+```
+
+[Verifica la conexión](#verifica-la-conexión). Para revocar el acceso, pulsa **Revocar** en **Clientes MCP conectados** en Dory Web. Para eliminar la credencial local, ejecuta `npx -y @getdory/cli mcp logout --url https://your-dory-host`.
+
+## Verifica la conexión
+
+El comando `mcp list` del cliente muestra el servidor registrado. Pide al agente que llame a una herramienta de Dory para comprobar el acceso.
+
+> Usa Dory para enumerar las conexiones a las que tengo acceso. Espera a que elija una antes de ejecutar SQL.
+
+Comprueba que reconozcas las conexiones del equipo. Si la lista no coincide, revisa el equipo activo en Desktop o el servidor y la cuenta que autorizaste en Web. Si ves **Hacker News Demo**, continúa con esta petición.
+
+> Usa solo Hacker News Demo. Crea una ejecución de agente, inspecciona el esquema y usa SQL de solo lectura para contar los valores distintos de snapshot_at en hacker_news.top_rankings. Guarda el SQL y el resultado en una pestaña nueva del espacio de trabajo y finaliza la ejecución.
+
+En el mismo equipo, abre **Más → Ejecuciones de agente**. En el menú de la ejecución, elige **Ver detalles** y comprueba la fuente de datos y el SQL ejecutado. Selecciona **Abrir espacio** y vuelve a ejecutar la consulta. El ejemplo incluye **720** capturas. Si el botón está desactivado, comprueba si el agente guardó una pestaña SQL.
+
+Prueba el [ejemplo de análisis](/es/docs/workflows/agent-database-analysis) o consulta las [herramientas y permisos de MCP](/es/docs/agents/tools-actions).
 
 ## Standalone Stdio
 
-Requiere Node.js 20 o posterior. El cliente inicia Dory en la misma máquina.
+Para crear un espacio independiente, usa Node.js 20 o posterior y `npx`. Inicializa el almacenamiento y elige un cliente. El cliente inicia y detiene el proceso. Las conexiones de Desktop y Web permanecen en sus propios espacios.
 
 ```bash
 npx -y @getdory/cli init --data standalone
 npx -y @getdory/cli doctor --data standalone
+```
+
+**Codex CLI**
+
+```bash
 codex mcp add dory -- npx -y @getdory/cli mcp serve --stdio --data standalone
 codex mcp list
 ```
 
-Para Claude Code usa `claude mcp add dory -- npx -y @getdory/cli mcp serve --stdio --data standalone`. El cliente inicia y detiene el proceso stdio.
+**Claude Code**
+
+```bash
+claude mcp add dory -- npx -y @getdory/cli mcp serve --stdio --data standalone
+claude mcp list
+```
 
 ## HTTP Headless Runtime
 
-Crea un Token de solo lectura y arranca el servidor:
+Para mantener una dirección local estable, crea un token con el permiso `read`. El ejemplo usa `jq`. Inicia Codex desde una terminal con la variable `DORY_MCP_TOKEN` definida.
 
 ```bash
 export DORY_MCP_TOKEN="$(
   npx -y @getdory/cli mcp token create \
-    --data standalone --name "agent-http" --scope read | jq -r '.token'
+    --data standalone \
+    --name "agent-http" \
+    --scope read | jq -r '.token'
 )"
-
-npx -y @getdory/cli mcp serve \
-  --http --host 127.0.0.1 --port 3318 \
-  --token "$DORY_MCP_TOKEN" --data standalone
 ```
 
 ```bash
@@ -71,21 +132,13 @@ codex mcp add \
   dory
 ```
 
-Un bind remoto requiere `--host 0.0.0.0`, `--allow-remote`, un Token existente y TLS delante de Dory. No publiques HTTP sin cifrar directamente.
-
-## Hosted Dory Bridge
-
-Úsalo cuando Dory Web ya exponga `/api/mcp`.
-
 ```bash
-npx -y @getdory/cli mcp login --url https://your-dory-host
-npx -y @getdory/cli mcp status --url https://your-dory-host
-codex mcp add dory-hosted -- npx -y @getdory/cli mcp bridge --url https://your-dory-host
-codex mcp list
+npx -y @getdory/cli mcp serve \
+  --http \
+  --host 127.0.0.1 \
+  --port 3318 \
+  --token "$DORY_MCP_TOKEN" \
+  --data standalone
 ```
 
-El login autoriza en el navegador y guarda una credencial MCP personal. Elimínala con `mcp logout` o revócala desde Agent Access.
-
-## Verifica la conexión
-
-Pide al cliente que enumere herramientas, cree un work context pequeño y liste conexiones visibles. No empieces ejecutando SQL en producción. Consulta [MCP Tools & Dory Actions](/es/docs/agents/tools-actions).
+Para el acceso remoto, configura `--host 0.0.0.0`, `--allow-remote` y un token existente. Usa un proxy inverso con TLS delante de Dory y mantén el puerto HTTP sin cifrar fuera de la red pública.

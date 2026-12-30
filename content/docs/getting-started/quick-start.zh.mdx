@@ -1,51 +1,34 @@
 ---
 title: 快速开始
-description: 把 Dory 用作 SQL 工作台，或通过 MCP 连接 Agent。
+description: 用 Hacker News 示例数据体验 Dory，连接自己的数据库，或通过 MCP 授权 Codex CLI 和 Claude Code 访问。
 ---
 
 # 快速开始
 
-根据你的目标选择最短路径。
-
 ## 体验在线 SQL 工作台
 
-打开 [Dory 在线 Demo](https://app.getdory.dev)，选择 **Sign in as demo**，使用内置数据探索 Schema、运行 SQL、检查结果并创建图表，无需安装。
+打开 [Dory 在线版](https://app.getdory.dev/sign-in)，选择**无需账号试用 Dory**。在**数据源**中选择 **Hacker News Demo**，[运行第一条查询](/zh/docs/getting-started/first-query-in-3-minutes)，比较全部快照和最后七天排名前五的域名。
 
 ## 启动本地 SQL 工作台
 
-安装 Dory Desktop：
+[下载 Dory Desktop](/zh/download)，支持 macOS、Windows 和 Linux。在 macOS 上也可以用 Homebrew 安装。
 
 ```bash
 brew install dorylab/dory/dory
 ```
 
-也可以从 [GitHub Releases](https://github.com/dorylab/dory/releases) 下载 macOS 或 Windows 版本。然后：
-
-1. 打开 Dory。
-2. 使用只读凭据创建连接。
-3. 继续阅读[连接数据库](/zh/docs/getting-started/connect-your-database)。
+打开 Dory，选择示例库，或使用只读账号[连接自己的数据库](/zh/docs/getting-started/connect-your-database)。
 
 ## 连接本地 Agent
 
-如果已经安装 Dory Desktop，打开 **Settings → Agent Access**，启用 MCP，并将显示的端点添加到客户端。默认端点是：
+如果 Codex CLI 或 Claude Code 与 Dory Desktop 在同一台电脑上运行，请在 Desktop 的**设置 → MCP 服务器**中打开**启用**开关。Desktop 会管理当前用户在该团队的授权。复制对应客户端的命令，按 [Desktop MCP 指南](/zh/docs/agents/mcp-setup#desktop-mcp)验证连接。
 
-```text
-http://127.0.0.1:3318/api/mcp
-```
-
-Codex CLI 示例：
-
-```bash
-codex mcp add dory --url http://127.0.0.1:3318/api/mcp
-codex mcp list
-```
-
-Dory 会管理 Desktop 授权，普通 Desktop 用户无需复制 Bearer Token。standalone、headless 或 hosted 接入方式请阅读 [MCP Setup](/zh/docs/agents/mcp-setup)。
+如果连接保存在 Dory Web，请使用 [Web 桥接程序](/zh/docs/agents/mcp-setup#hosted-dory-bridge)，在浏览器里核对并批准所请求的权限。MCP 授权可能包括写入权限。使用**工作**中的内置 AI 无需配置外部客户端。
 
 ## 运行 Dory Web
 
-团队需要浏览器访问时使用 Web Docker 镜像。请从[Docker 指南](/zh/docs/deploy/docker)开始，其中包含必需密钥、持久化和公网 URL 配置。
+团队需要共享实例时，请参考 [Docker 指南](/zh/docs/deploy/docker)，配置密钥、持久化存储和对外访问地址。
 
 ## 完成标准
 
-你应当得到可用的 SQL 工作台或已连接的 MCP 客户端。接下来阅读[三分钟完成第一个查询](/zh/docs/getting-started/first-query-in-3-minutes)或 [Agent Runs](/zh/docs/agents/agent-runs)。
+示例查询中，`github.com` 在整个样本期和最后七天均排第一，分别有 110 篇和 19 篇不同的帖子。如果接入了 Agent，请先让它列出可访问的连接，再[运行分析并复核结果](/zh/docs/workflows/agent-database-analysis)。

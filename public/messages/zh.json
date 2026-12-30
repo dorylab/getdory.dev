@@ -1,4 +1,32 @@
 {
+  "siteFooter": {
+    "product": "产品",
+    "sqlClient": "SQL 客户端",
+    "forAgents": "Agent 接入",
+    "download": "下载",
+    "docs": "文档",
+    "blog": "博客",
+    "releases": "版本说明",
+    "guides": "指南",
+    "quickStart": "快速开始",
+    "firstQuery": "第一次运行 SQL",
+    "sqlWorkspace": "SQL 工作空间",
+    "agentRuns": "Agent 运行记录",
+    "mcp": "MCP 设置",
+    "deploy": "部署",
+    "selfHost": "自托管",
+    "environment": "环境变量",
+    "auth": "身份验证",
+    "partners": "合作伙伴",
+    "legal": "法律条款",
+    "policies": "政策",
+    "privacy": "隐私政策",
+    "terms": "服务条款",
+    "rules": "规则与政策",
+    "contact": "联系我们",
+    "email": "邮箱",
+    "openSource": "开源项目"
+  },
   "communityBanner": {
     "intro": "喜欢 Dory？",
     "star": "在 GitHub 上点星",
@@ -25,21 +53,19 @@
     "viewOnGitHub": "在 GitHub 上查看",
     "handoffHome": {
       "shareTagline": "你与 AI 智能体协作的数据分析工作空间。",
-      "trustHeading": "信赖 Dory 的人，也信赖这些品牌",
-      "category": "面向人和 Agent 的 SQL 客户端",
-      "title": "Agent 开始工作，你随时接手。",
-      "lead": "让 Agent 在 Work 中生成报告。打开图表背后的 SQL，调整查询，用新结果重新生成报告。",
+      "title": "你和 AI Agent 的数据工作空间",
+      "lead": "自己写 SQL，或让 Agent 生成报告。\n打开图表背后的查询，改完就能重新运行。",
       "download": "下载 Dory",
-      "connect": "连接我的 Agent",
-      "demo": "在线体验 Dory",
-      "question": "六月退款与净收入",
-      "inspect": "Work",
-      "sql": "打开 SQL",
-      "rerun": "修改并重新生成报告",
-      "inspectNote": "从 Work 打开六月退款与净收入报告，查看按周汇总的趋势。",
-      "sqlNote": "将 SQL 从按周汇总改为按天汇总，重新运行后，结果从 4 行变为 28 行。",
-      "rerunNote": "你把 Agent 周报里的 SQL 改为按天汇总，再重新生成报告，就能看到每天的退款额和净收入。",
-      "human": "每天写 SQL，也在这里。",
+      "connect": "接入 Agent",
+      "demo": "在线体验",
+      "question": "哪些网站的帖子登上了 Hacker News 前十？",
+      "inspect": "Agent 报告",
+      "sql": "修改 SQL",
+      "rerun": "更新图表",
+      "inspectNote": "Agent 统计了 720 次快照，同一篇帖子只算一次。GitHub 以 110 篇排第一，BBC 以 13 篇排第五。",
+      "sqlNote": "打开图表背后的 SQL，把时间范围改为示例数据的最后 7 天，仍然按帖子去重。",
+      "rerunNote": "重新运行查询，更新报告里的图表。GitHub 以 19 篇保持第一，BBC 以 5 篇升到第二。",
+      "human": "自己写 SQL，直接看结果",
       "workspaceAlt": "SQL 编辑器中打开了多个查询标签，左侧是数据库表，当前查询的结果显示在编辑器下方。",
       "humanLink": "探索 SQL 客户端",
       "clientFeatures": {
@@ -65,19 +91,25 @@
         "description": "把 Notion 导出的指标口径、Google Drive 里的复盘文档和 GitHub 仓库中的数据字典放进同一个知识库。关联数据源并保存验证过的 SQL，Agent 在 Work 中就能参考团队的口径做分析。",
         "imageAlt": "Dory 电商分析知识库中展开了 GitHub、Google Drive 和 Notion 导出目录，右侧是净收入的定义和计算 SQL。"
       },
-      "agent": "用你熟悉的 Agent 连接数据库。",
-      "agentText": "通过 MCP 探索表结构、执行只读 SQL。在 Dory 的 Agent Runs 中查看查询、结果和执行记录。",
-      "guide": "配置 MCP",
+      "agent": "让 Codex 或 Claude Code 在 Dory 里查数据",
+      "agentText": "通过 MCP 接入 Agent，设置它能访问的资源。运行后，在 Agent Runs 中查看它执行的 SQL 和查询结果。",
       "stack": "连接你的数据库。",
-      "clickhouse": "探索 ClickHouse 功能",
       "selfhost": "自托管 Dory Web",
       "start": "开始使用 Dory",
-      "q1": "可以直接手写 SQL 吗？",
-      "a1": "可以。打开数据库连接，新建 SQL 标签页，即可自行编写并运行查询。",
-      "q2": "Agent 可以执行哪些操作？",
-      "a2": "Agent 可以查看表结构并对数据库执行只读查询。它在 Dory 中的权限决定了可以创建或修改哪些工作区资源。",
+      "q1": "没有自己的数据库，也能试用吗？",
+      "a1": "可以。在线打开 Dory，在登录页选择访客体验，再打开 Hacker News Demo。运行示例 SQL 无需配置 AI 模型。",
+      "q2": "使用 Dory 一定要接入 Agent 吗？",
+      "a2": "写 SQL 和绘制图表都可以独立完成。在 Work 中生成报告需要可用的 AI 模型。使用外部 Agent 时，需通过 MCP 接入并授权。",
       "q3": "桌面版和自托管 Web 版怎么选？",
-      "a3": "个人电脑上使用可下载桌面版。团队需要在自己的基础设施上共享实例时可部署 Dory Web。"
+      "a3": "个人电脑上使用可下载桌面版。团队需要在自己的基础设施上共享实例时可部署 Dory Web。",
+      "allSnapshots": "全部 720 次快照中的去重帖子数",
+      "lastWeek": "样本最后 7 天",
+      "tryQuery": "在 Dory 里运行这条查询",
+      "agentLink": "了解 Agent 如何使用 Dory",
+      "desktopMcp": "本地 MCP 服务",
+      "webMcp": "授权桥接",
+      "sqlTagline": "编写 SQL，分析数据。",
+      "agentTagline": "通过 MCP 接入 Codex 或 Claude Code。"
     },
     "agentHome": {
       "hero": {
@@ -115,8 +147,8 @@
       },
       "humans": {
         "label": "SQL 客户端",
-        "title": "AI 增强的 SQL 客户端",
-        "description": "浏览数据库、编写 SQL、管理查询结果，并使用 AI 探索数据、优化查询和完成分析。",
+        "title": "用 SQL 查询数据",
+        "description": "连接 PostgreSQL、MySQL、ClickHouse、DuckDB 等数据源。写 SQL 时自动补全表名和列名，运行后逐行检查结果，或把数据画成图表。",
         "cta": {
           "label": "准备好开始下一次查询",
           "title": "用 Dory 开始你的下一次查询",
@@ -124,8 +156,19 @@
           "download": "下载 Dory",
           "github": "在 GitHub 上查看"
         },
-        "metaTitle": "Dory SQL 客户端 — AI 数据库工作台",
-        "metaDescription": "使用 Dory 浏览数据库、编写和保存 SQL、重开查询历史、检查完整 ResultSet、创建图表、导出数据，并继续 Agent 的工作。",
+        "metaTitle": "Dory SQL 客户端，支持 PostgreSQL、MySQL、ClickHouse 和 DuckDB",
+        "metaDescription": "在 Dory 中用自动补全编写 SQL，核对结果并生成图表。在线运行 Hacker News 示例查询，或下载桌面版 SQL 客户端。",
+        "example": {
+          "support": "查看支持的数据库",
+          "tryOnline": "在线体验",
+          "imageAlt": "Dory SQL 编辑器中的 Hacker News 查询和示例数据最后七天的域名排名",
+          "title": "哪些域名进入 Hacker News 前十的帖子最多？",
+          "instructions": "在 Dory 中打开 Hacker News Demo，新建查询标签页并运行下面的 SQL。720 次快照中，同一篇帖子可能多次上榜。用 DISTINCT 让每篇帖子只计一次，再按帖子数取前五个域名。",
+          "queryLabel": "按进入前十的不同帖子数给域名排名的 SQL",
+          "caption": "去重后的帖子数，2026 年 6 月 21 日至 7 月 21 日",
+          "followUp": "把时间范围缩短到样本的最后七天，bbc.com 就会以 5 篇帖子从第五升到第二。用 domain 作分类、distinct_posts 作数值，画一张条形图对比排名。",
+          "guide": "跟着三分钟指南运行两次查询"
+        },
         "workspace": {
           "completionTitle": "智能感知上下文的 SQL Editor",
           "completionDescription": "Dory 将 Monaco Editor、ANTLR4 驱动的解析器、实时连接元数据和方言感知的语言支持结合起来。建议会跟随你正在编写的语句变化，而不是来自一份固定词表。",
@@ -390,23 +433,22 @@
         "statement": "人类和 Agent 不需要交换截图、复制的 SQL 或聊天摘要。他们使用的是同一个底层工作区。"
       },
       "agents": {
-        "label": "For Agents",
+        "metaTitle": "通过 Dory MCP 接入 Codex 和 Claude Code，查看 Agent 执行的 SQL",
+        "metaDescription": "通过 MCP 将 Codex 或 Claude Code 接入 Dory 桌面版，或用本地桥接连接 Dory Web。在 Agent 运行记录中打开工作区，检查保存的 SQL 和查询结果。",
+        "label": "外部 Agent",
         "hero": {
-          "title": "为 AI Agent 打造的数据工作区",
-          "description": "为 AI Agent 提供持久数据库访问、结构化产物，以及真正用于理解和推理数据的空间。",
-          "primaryCta": "安装 Dory MCP",
-          "secondaryCta": "查看 Agent Runs",
+          "title": "将 Codex 或 Claude Code 接入 Dory",
+          "description": "通过 MCP 让 Agent 查询你指定的数据库。请它把 SQL 和结果留在 Dory 工作区，你就能核对数字、修改条件并重新运行。",
+          "primaryCta": "查看 MCP 接入指南",
+          "secondaryCta": "了解 Agent 运行记录",
           "runBadge": "已完成的 Agent Run",
           "imageAlt": "包含结论、执行步骤、ResultSet 和打开工作区操作的 Dory Agent Run 详情",
-          "imageCaption": "一次完成的 Agent Run 会把结论、SQL 和工作区保存在一起。"
+          "imageCaption": "打开已完成的任务，查看分析结论和 Agent 保存的工作区标签页。"
         },
         "context": {
-          "eyebrow": "带工作区上下文的 MCP",
-          "title": "给 Agent 上下文，而不只是连接。",
-          "description": "数据库连接只是起点。Dory 为每个任务建立正在工作的上下文，把 Schema、SQL、结果和可复用的工作区状态保存在一起。",
-          "temporaryLabel": "临时数据库 MCP",
-          "temporaryResult": "数据行返回聊天，然后上下文终止。",
-          "doryLabel": "Dory Agent 工作流",
+          "eyebrow": "工作区信息",
+          "title": "Agent 可以使用哪些信息？",
+          "description": "Dory 根据当前用户和授权范围提供连接和工具。Agent 可以参考这些信息编写查询，保存分析步骤，供你复核。",
           "items": [
             { "title": "连接", "description": "可见的数据源和权限" },
             { "title": "Schema 元数据", "description": "表、字段、类型与关系" },
@@ -417,11 +459,9 @@
           ]
         },
         "artifacts": {
-          "eyebrow": "一等数据产物",
-          "title": "ResultSet 是一等 AI 产物",
-          "description": "Agent 不只是返回答案。每条有价值的查询都能创建持久 ResultSet，并继续关联它的 SQL、执行上下文和工作区。",
-          "transientLabel": "普通 MCP 的响应",
-          "lostLabel": "聊天结束后丢失",
+          "eyebrow": "保存查询结果",
+          "title": "追溯每份结果的来源",
+          "description": "结果集将返回的数据行与 SQL 和数据源关联起来。制图或导出前，可以先查看数据预览和元数据。",
           "files": [
             { "title": "manifest.json", "description": "状态、来源、行数和文件映射" },
             { "title": "schema.arrow", "description": "带类型的字段 Schema" },
@@ -430,53 +470,43 @@
             { "title": "metadata / lineage", "description": "SQL、执行者、连接与父级结果" }
           ],
           "createdBy": "由 Agent 创建",
-          "exampleMeta": "前 100 位客户 · 分析了 1000 万笔订单",
+          "exampleMeta": "5 个域名 · 720 次排名快照",
           "actions": ["在 Dory 中打开", "筛选", "图表", "导出", "继续分析", "查看元数据"]
         },
         "runs": {
-          "eyebrow": "持久运行历史",
-          "title": "每次 Agent Run 都留下可检查的轨迹。",
-          "description": "查询、ResultSet 引用、结论、执行步骤和失败记录都保存在同一个可读 Run 中，而不是埋在 Agent 聊天记录里。",
+          "eyebrow": "Hacker News Demo",
+          "title": "在 Dory 里核对 Agent 的答案",
+          "description": "如果 Agent 能看到示例连接，在 Codex 或 Claude Code 中试试这段提示词。",
+          "prompt": "在 Dory 中创建一次 Agent 运行，连接 Hacker News Demo。用只读 SQL 统计所有快照中进入过前十的帖子，每篇只计一次，列出帖子数最多的五个域名。把 SQL 和结果保存到工作区的标签页中，然后结束任务。",
+          "exampleLink": "对照示例 SQL 和结果",
           "features": [
-            "检查每条查询、失败记录和中间尝试",
-            "打开生成的结论与 ResultSet 引用",
-            "查看连接、状态、耗时和生成的 Tab",
-            "从同一个持久工作上下文继续任务"
+            "在 Dory 的「Agent 运行记录」里选择刚完成的任务。",
+            "点击「打开工作区」，找到 Agent 保存的标签页。",
+            "确认同一篇帖子只计一次。第一行应为 github.com，共 110 篇。"
           ],
           "imageAlt": "包含 Run 状态、数据源、结论预览和打开工作区操作的 Dory Agent Runs 列表"
         },
         "handoff": {
           "eyebrow": "交给人类继续",
-          "title": "从 Agent 推理到人类协作",
-          "description": "当人类能检查同一份上下文时，Agent 才能工作得更快。打开生成的工作区，验证 SQL、调整分析并交付结果。",
+          "title": "改一下查询条件，看看排名怎么变",
+          "description": "把查询范围缩短到最后七天的快照，重新运行 SQL。看看 bbc.com 是否从第五升到第二，再找出这五篇上榜的帖子。",
           "steps": ["Agent 分析", "打开工作区", "人类检查", "编辑 SQL", "筛选或制图", "导出或继续"],
           "imageAlt": "以可编辑 SQL 工作区打开的 Dory Agent Run，包含生成的 Tab 和交接控件"
         },
         "runtime": {
-          "eyebrow": "CLI 与 Headless Runtime",
-          "title": "Agent 在哪里运行，Dory 就在哪里运行",
-          "description": "无论是本地编程 Agent、长期运行的 HTTP 服务、CI，还是共享的自托管环境，都能使用同一套 Dory 工作流。",
-          "agents": ["Codex", "Claude Code", "Cursor", "自定义 Agent"],
-          "transports": ["stdio MCP", "HTTP MCP"],
-          "modes": [
-            {
-              "title": "standalone",
-              "description": "状态独立保存在 ~/.dory，适合 Headless Server、CI 和自动化。"
-            },
-            {
-              "title": "desktop",
-              "description": "通过本地 Runtime 复用 Dory Desktop 的连接和工作区状态。"
-            },
-            {
-              "title": "self-hosted",
-              "description": "与 Dory Web 共享应用数据库和加密连接状态。"
-            }
-          ]
+          "eyebrow": "MCP 接入",
+          "title": "你的数据源在哪个版本的 Dory 里？",
+          "description": "选择当前账号有权访问的数据源。执行查询前，先确认 Agent 能看到哪些连接。",
+          "desktop": "让桌面版和 Agent 在同一台电脑上运行。进入「设置 → MCP 服务器」，打开「启用」，把界面显示的本地 HTTP 地址添加到 Codex 或 Claude Code。使用期间保持桌面版运行。",
+          "desktopGuide": "查看桌面版配置步骤",
+          "web": "在「设置 → MCP 服务器」复制服务器地址。用 Dory CLI 登录，在浏览器中核对授权范围并批准，再配置 Agent 为该实例启动本地桥接进程。",
+          "webGuide": "查看 Web 桥接步骤",
+          "headlessGuide": "通过 CLI 独立运行 Dory"
         },
         "capabilities": {
           "eyebrow": "为 AI 数据工作流而生",
-          "title": "从发现数据到交付结果，只用一层",
-          "description": "Dory 覆盖从 Agent 提问到产出可被人类信任、编辑和分享结果的完整路径。",
+          "title": "可以让 Agent 做哪些事？",
+          "description": "可用操作取决于你开放的工具和授予的权限。",
           "taskLabel": "任务",
           "detailLabel": "Dory 如何完成",
           "supportLabel": "支持情况",
@@ -494,10 +524,10 @@
         },
         "privacy": {
           "eyebrow": "隐私与控制",
-          "title": "你的数据始终由你控制",
+          "title": "控制 Agent 的访问范围",
           "description": "由你决定 Dory 在哪里运行、Agent 可以使用哪些凭据，以及哪个 AI Provider 会接收上下文。",
           "items": [
-            { "title": "强制只读 SQL", "description": "Agent SQL 会经过只读校验；生产环境仍应使用数据库只读凭据作为最终边界。" },
+            { "title": "数据库权限", "description": "分析数据时建议使用只读数据库账号。其他工具如果同时拥有相应授权和数据库权限，就可以修改数据。" },
             { "title": "本地或自托管", "description": "可在 Agent 旁、Desktop、本地 Headless 容器或自己的 Dory Web 部署中运行。" },
             { "title": "自带模型", "description": "选择组织级 AI Provider、模型、Endpoint，或自托管的兼容服务。" },
             { "title": "分级权限与审计", "description": "分离 read、write 与 AI Scope，并保留 Agent Run 和 SQL 执行轨迹。" }
@@ -506,10 +536,10 @@
         },
         "cta": {
           "eyebrow": "从真实工作流开始",
-          "title": "构建你的第一个数据 Agent",
+          "title": "试着让 Agent 分析一次数据",
           "description": "连接一个数据库、检查 Schema、运行只读分析，然后在 Dory 中打开完成的工作。",
-          "primary": "开始使用",
-          "secondary": "查看 MCP 文档"
+          "primary": "查看分析教程",
+          "secondary": "查看 MCP 接入指南"
         }
       },
       "workspace": {
@@ -940,6 +970,8 @@
     "viewAllReleases": "查看所有下载"
   },
   "downloadCenter": {
+    "chooseOnGitHub": "前往 GitHub 选择版本",
+    "choosePlatform": "选择安装版本",
     "shareTagline": "在桌面上与 AI 智能体协作，编写 SQL 并分析数据。",
     "eyebrow": "全平台",
     "title": "下载 Dory",

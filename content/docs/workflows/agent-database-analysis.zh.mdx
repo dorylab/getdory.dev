@@ -1,44 +1,42 @@
 ---
 title: 使用 Agent 分析数据库
-description: 通过 Dory MCP 探索真实 Schema、运行有范围限制的只读 SQL，并保留可审计的 Agent Run。
+description: 让 Codex 或 Claude Code 找出 Hacker News 榜单中 BBC 的五篇帖子，在 Dory 中复核 Agent 实际执行的 SQL 和返回结果。
 ---
 
 # 使用 Agent 分析数据库
 
-当 Agent 需要回答数据问题，同时不能猜测 Schema 或让 SQL 与证据消失在聊天记录中时，使用这个工作流。
+在 [Hacker News 示例](/zh/docs/getting-started/first-query-in-3-minutes)中，`bbc.com` 从整个样本期的第五升至最后七天的第二。是哪五篇帖子进入了前十？使用有权访问 **Hacker News Demo** 的[外部 MCP 客户端](/zh/docs/agents/mcp-setup)继续分析。
 
-## 1. 定义有边界的问题
+## 1. 让 Agent 找出具体帖子
 
-说明业务问题、时间范围、允许的数据敏感度，以及 Agent 是否只能读取数据。不要从“分析所有内容”开始。
+> 只使用 Hacker News Demo。先检查表结构，找出截至最新排名快照的七天内进入前十的 bbc.com 帖子。只运行只读 SQL，每篇帖子只算一次，返回帖子 ID 和标题。把 SQL 和结果保存在本次运行的新 SQL 标签页中。
 
-## 2. 创建 Agent Run
+如果找不到示例库，请让 Agent 暂停分析，列出它能访问的连接。确认团队正确后再继续。
 
-Agent 使用描述问题的标题调用 `dory_create_work`，后续步骤都使用返回的 `workId`。
+## 2. 在 Dory 中复核运行记录
 
-## 3. 选择连接
+在团队侧栏中打开**更多 → Agent 运行记录**，从本次运行的菜单中选择**查看详情**。核对数据源是否为示例库、筛选条件是否使用排名快照时间，以及 Agent 是否说明了采样或截断情况。
 
-除非你提供了验证过的 `connectionId`，否则 Agent 先调用 `dory_list_connections`。编写 SQL 前确认连接名称和数据库类型。
+选择**打开工作区**，查看保存的 SQL 和结果。在单独的标签页里执行下面的查询进行对比。
 
-## 4. 先探索 Schema
+```sql
+SELECT DISTINCT r.item_id, i.title
+FROM hacker_news.top_rankings AS r
+JOIN hacker_news.items AS i ON i.id = r.item_id
+WHERE r.rank <= 10
+  AND i.domain = 'bbc.com'
+  AND r.snapshot_at > (
+    SELECT MAX(snapshot_at) - INTERVAL '7 days'
+    FROM hacker_news.top_rankings
+  )
+ORDER BY r.item_id;
+```
 
-使用 `dory_explore_schema` 查找相关表，并确认字段、类型、Join Key、时间字段和大致数据量。只预览理解数据结构所需的少量行。
+内置示例应返回五行，帖子 ID 分别是 `48933371`、`48933464`、`48939641`、`48947560` 和 `48968063`。如果行数偏多，检查同一个帖子 ID 是否在多个快照中重复出现。如果结果为空，检查是否按 `snapshot_at` 筛选，并以数据集中的最新快照为准。
 
-## 5. 运行安全 SQL
+## 3. 核对工具调用
 
-使用 `dory_run_readonly_sql`，明确选择字段、缩小时间范围、合理聚合并限制行数。大日志或事件表应从采样或短时间范围开始。
-
-## 6. 保留证据
-
-把影响决策的 SQL 和结果保存在命名清晰的工作区标签页。一次性探索留在 Agent Run 中，只有可复用 SQL 才创建 Saved Query。
-
-## 7. 完成并审阅
-
-Agent 使用 `dory_finish_work` 记录 findings、steps、假设、截断和采样。在 Dory 中打开 Agent Run，并在用于决策前验证 SQL。
-
-## 完成清单
-
-- Agent 使用了真实 Dory Schema。
-- 所有数据库 SQL 都是只读且范围合理。
-- 准确 SQL 和有用结果保存在 Dory 中。
-- Findings 说明过滤条件、时间范围、假设和限制。
-- 人类无需重建聊天上下文即可继续分析。
+- `dory_create_work` 创建或继续一次运行。相关调用使用同一个 `workId`。
+- `dory_list_connections` 确认数据源。`dory_explore_schema` 核对关联字段 `top_rankings.item_id` 和 `items.id`。
+- `dory_run_readonly_sql` 读取源数据库。将 `workspaceMode` 设为 `create_tab`，把 SQL 和结果保存到 Dory 的新标签页。
+- `dory_finish_work` 记录结论、步骤和局限。复用结果前，请先[检查分析依据](/zh/docs/workflows/review-agent-work)。

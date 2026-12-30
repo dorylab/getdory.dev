@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: '%s | Dory'
   },
   description:
-    'Dory is an AI-native data workspace for querying databases, understanding spreadsheets, and talking with data.',
+    'Dory is a data workspace for people and AI agents. Write SQL, review queries, and turn results into reports.',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },

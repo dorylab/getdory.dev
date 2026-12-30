@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import type { StaticImageData } from "next/image";
@@ -10,13 +10,12 @@ import { MarketingLayout } from "@/components/marketing-layout";
 import { PaintedProductFrame } from "@/components/painted-product-frame";
 import FooterSection from "@/components/sections/footer";
 import { Link } from "@/i18n/navigation";
-import { canonicalPath } from "@/lib/i18n";
-import { getMarketingOgImage } from "@/lib/marketing-og";
+import { fullRankings, rankingQuery } from "@/lib/hacker-news-example";
+import { generateMarketingMetadata } from "@/lib/marketing-og";
 import { cn } from "@/lib/utils";
 import ActionsPreview from "@/public/actions-focus.png";
 import AutoCompletePreview from "@/public/auto-complete.png";
 import AskPreview from "@/public/ask-focus.png";
-import HeroPreview from "@/public/hero.png";
 import ChartsPreview from "@/public/charts.png";
 import ContextPreview from "@/public/context-focus.png";
 import EditDataPreview from "@/public/images/for-humans/dory-edit-data-pending-changes.png";
@@ -35,18 +34,7 @@ const aiWorkflowItems = [
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { lang } = await params;
-  const t = await getTranslations({ locale: lang, namespace: "landing" });
-  const title = t("agentHome.humans.metaTitle");
-  const description = t("agentHome.humans.metaDescription");
-  const image = getMarketingOgImage("home", lang);
-
-  return {
-    title: { absolute: title },
-    description,
-    alternates: { canonical: canonicalPath(lang, "/sql-client") },
-    openGraph: { title, description, images: [image] },
-    twitter: { card: "summary_large_image", title, description, images: [image.url] },
-  };
+  return generateMarketingMetadata({ page: "sql-client", lang });
 }
 
 function ProductFrame({
@@ -89,6 +77,7 @@ export default async function SqlClientPage({ params }: PageProps) {
   const { lang } = await params;
   const t = await getTranslations({ locale: lang, namespace: "landing" });
   const isCjk = lang === "zh" || lang === "ja";
+  const example = await getTranslations({ locale: lang, namespace: "landing.agentHome.humans.example" });
   const completionFeatures = t.raw("agentHome.humans.workspace.completionFeatures") as TextItem[];
   const resultFeatures = t.raw("agentHome.humans.results.features") as TextItem[];
   const editDataFeatures = t.raw("agentHome.humans.editData.features") as TextItem[];
@@ -98,43 +87,104 @@ export default async function SqlClientPage({ params }: PageProps) {
 
   return (
     <MarketingLayout lang={lang}>
-      <main lang={lang} className="min-h-screen overflow-x-clip bg-dory-page px-4 pb-20 text-dory-ink sm:px-6 md:px-8 lg:px-10">
+      <div lang={lang} className="min-h-screen overflow-x-clip bg-dory-page px-4 pb-20 text-dory-ink sm:px-6 md:px-8 lg:px-10">
         <div className="mx-auto w-full max-w-[1200px]">
-          <header className="relative isolate w-full border-b border-dory-line pt-20 pb-16 sm:pt-24 md:pt-28 md:pb-20">
+          <header className="relative isolate w-full border-b border-dory-line pt-14 pb-12 md:pt-20 md:pb-16">
             <div className="pointer-events-none absolute top-0 left-1/2 h-[480px] w-screen -translate-x-1/2 bg-[radial-gradient(circle_at_30%_0%,rgba(47,108,255,0.13),transparent_40%)] dark:bg-[radial-gradient(circle_at_30%_0%,rgba(136,182,255,0.11),transparent_40%)]" />
-            <div className="relative max-w-4xl">
+            <div className="relative max-w-5xl">
               <h1
                 className={cn(
-                  "max-w-[920px] text-[clamp(3.2rem,6vw,5.75rem)] leading-[0.94] font-medium tracking-[-0.055em] text-balance",
+                  "text-[clamp(2.625rem,6vw,5.75rem)] leading-[1.04] font-medium tracking-[-0.055em] text-balance",
                   isCjk &&
-                    "max-w-[850px] text-[clamp(3rem,5.4vw,5.2rem)] leading-[1.02] tracking-[-0.045em]",
+                    "max-w-[850px] text-[clamp(2.3rem,5.4vw,5.2rem)] leading-[1.12] tracking-[-0.045em]",
                 )}
               >
                 {t("agentHome.humans.title")}
               </h1>
               <p className="mt-6 max-w-2xl text-base leading-7 text-pretty text-dory-muted md:text-lg md:leading-8">
-                {t("agentHome.humans.description")}
+                {t("agentHome.humans.description")}{" "}
+                <Link href="/docs/database-support" className="text-dory-ink underline underline-offset-4">
+                  {example("support")}
+                </Link>
               </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a
+                  href="https://app.getdory.dev/"
+                  target="_blank"
+                  rel="noreferrer"
+                  data-site-action="try_online"
+                  data-placement="hero"
+                  className={buttonVariants({ className: "gap-2" })}
+                >
+                  {example("tryOnline")}
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+                <Link href="/download" className={buttonVariants({ variant: "secondary", className: "gap-2" })}>
+                  <Download size={16} aria-hidden="true" />
+                  {t("agentHome.humans.cta.download")}
+                </Link>
+              </div>
             </div>
             <ProductFrame
-              src={HeroPreview}
-              alt={t("agentHome.hero.imageAlt")}
+              src="/images/hacker-news/hn-sql.png"
+              alt={example("imageAlt")}
+              width={1800}
+              height={1121}
               priority
-              className="relative mt-10 md:mt-12"
+              className="relative mt-10"
             />
           </header>
+
+          <section id="first-query" className="scroll-mt-20 border-b border-dory-line py-14 md:py-20">
+            <p className="text-xs font-medium tracking-[0.14em] text-dory-muted uppercase">Hacker News Demo</p>
+            <h2 className="mt-3 max-w-4xl text-[clamp(1.9rem,3.5vw,3.25rem)] leading-[1.12] font-medium tracking-tight text-balance">
+              {example("title")}
+            </h2>
+            <p className="mt-4 max-w-3xl text-base leading-7 text-dory-muted">{example("instructions")}</p>
+            <div className="mt-8 grid divide-y divide-dory-line overflow-hidden rounded-2xl border border-dory-line bg-dory-surface lg:grid-cols-[1.12fr_1fr] lg:divide-x lg:divide-y-0">
+              <pre
+                aria-label={example("queryLabel")}
+                tabIndex={0}
+                className="min-w-0 overflow-x-auto bg-dory-surface-soft p-5 font-mono text-[13px] leading-7 outline-offset-[-3px] select-all sm:p-8"
+              >
+                <code>{rankingQuery}</code>
+              </pre>
+              <figure className="grid min-w-0 content-center gap-5 p-5 sm:p-8">
+                <figcaption className="text-sm font-medium">{example("caption")}</figcaption>
+                <ol className="space-y-3">
+                  {fullRankings.map(([domain, posts]) => (
+                    <li key={domain} className="grid grid-cols-[8rem_1fr_2rem] items-center gap-2 text-sm tabular-nums">
+                      <span>{domain}</span>
+                      <span aria-hidden="true" className="h-3 rounded-sm bg-dory-brand-soft">
+                        <span
+                          className="block h-full rounded-sm bg-brand-secondary"
+                          style={{ width: `${(posts / fullRankings[0][1]) * 100}%` }}
+                        />
+                      </span>
+                      <span className="text-right">{posts}</span>
+                    </li>
+                  ))}
+                </ol>
+              </figure>
+            </div>
+            <p className="mt-6 max-w-3xl text-base leading-7 text-dory-muted">{example("followUp")}</p>
+            <Link href="/docs/getting-started/first-query-in-3-minutes" className="mt-4 inline-flex items-center gap-2 font-medium hover:underline">
+              {example("guide")}
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </section>
 
           <section className="border-b border-dory-line py-16 md:py-24">
             <div className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center lg:gap-12">
               <div>
-                <h3
+                <h2
                   className={cn(
                     "max-w-xl text-[clamp(2rem,3vw,2.75rem)] leading-[1.1] font-medium tracking-[-0.03em] text-balance",
                     isCjk && "text-[clamp(1.875rem,2.8vw,2.5rem)] leading-[1.16] tracking-[-0.025em]",
                   )}
                 >
                   {t("agentHome.humans.workspace.completionTitle")}
-                </h3>
+                </h2>
                 <p className="mt-4 max-w-xl text-base leading-7 text-pretty text-dory-muted">
                   {t("agentHome.humans.workspace.completionDescription")}
                 </p>
@@ -146,7 +196,7 @@ export default async function SqlClientPage({ params }: PageProps) {
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <div>
-                        <h4 className="text-sm font-medium tracking-[-0.01em]">{item.title}</h4>
+                        <h3 className="text-sm font-medium tracking-[-0.01em]">{item.title}</h3>
                         <p className="mt-1.5 text-sm leading-6 text-dory-muted">{item.description}</p>
                       </div>
                     </article>
@@ -474,7 +524,7 @@ export default async function SqlClientPage({ params }: PageProps) {
           </section>
 
         </div>
-      </main>
+      </div>
       <FooterSection locale={lang} />
     </MarketingLayout>
   );

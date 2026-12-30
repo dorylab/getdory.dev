@@ -1,65 +1,120 @@
 ---
-title: MCP Setup
-description: 通过 Desktop、stdio、HTTP 或 hosted bridge 把 Dory 连接到 MCP 客户端。
+title: MCP 设置
+description: 将 Codex CLI 或 Claude Code 连接到 Dory Desktop 或 Web，验证访问权限，并在 Agent 运行记录里复核 SQL 和结果。
 ---
 
-# MCP Setup
+# MCP 设置
 
-根据 Dory 数据所在位置，以及 MCP 客户端如何启动进程，选择一种接入方式。
+要让 Codex CLI 或 Claude Code 等外部客户端使用 Dory 工具，请打开**设置 → MCP 服务器**。**外部 MCP** 用于把其他服务器接入 Dory。使用**工作**中的内置 AI 无需注册外部客户端。
 
-| 方式 | 适合场景 | Transport | 身份验证 |
-| --- | --- | --- | --- |
-| Desktop MCP | 复用 Dory Desktop 连接的本地 Agent | HTTP | Dory Desktop 管理授权 |
-| Standalone stdio | 本地 Codex/Claude、CI、单用户服务器 | stdio | 本地 Runtime 凭据 |
-| HTTP headless runtime | 稳定或共享的 MCP 端点 | HTTP | Bearer Token |
-| Hosted Dory bridge | 已有 Dory Web 部署 | stdio 转 hosted HTTP | 浏览器授权的个人 Token |
+根据数据源连接保存的位置选择接入方式。
 
-![Dory Agent Access 与 MCP 设置](/mcp.png)
+| 连接保存在哪里 | 客户端如何接入 |
+| --- | --- |
+| [本机 Dory Desktop](#desktop-mcp) | 通过本地 HTTP 接入，由 Desktop 管理授权 |
+| [已有的 Dory Web 实例](#hosted-dory-bridge) | 在浏览器中批准授权，再通过本地桥接程序接入 |
+| [独立的 CLI 工作区](#standalone-stdio) | 由客户端启动本地进程 |
+| [无界面服务器](#http-headless-runtime) | 使用带 Bearer Token 的 HTTP 端点 |
+
+MCP 授权可能包含写入权限。接入前请核对团队和权限范围。分析数据时，建议使用只有读取权限的数据库账号。`dory_run_readonly_sql` 只读取源数据库，同时可以在 Dory 中保存 SQL 和结果。
 
 ## Desktop MCP
 
-适用于 Dory Desktop 和 Agent 客户端运行在同一台机器的场景。
+让 Dory Desktop 和客户端在同一台电脑上运行，并保持 Desktop 开启。
 
-1. 在 Dory Desktop 打开 **Settings → Agent Access**。
-2. 启用 MCP。
-3. 把显示的端点添加到 MCP 客户端。
+1. 切换到数据源所在团队，在**设置 → MCP 服务器**中打开**启用**开关。Desktop 会管理当前用户在该团队的本地授权。
+2. 选择 **Codex** 或 **Claude Code**，复制对应的命令。下方示例使用默认地址。如果 **Endpoint** 显示其他地址，请使用界面中的地址。
+
+**Codex CLI**
 
 ```bash
 codex mcp add dory --url http://127.0.0.1:3318/api/mcp
 codex mcp list
 ```
 
+**Claude Code**
+
 ```bash
 claude mcp add --transport http dory http://127.0.0.1:3318/api/mcp
 claude mcp list
 ```
 
-Dory Desktop 会为当前用户创建并刷新本地授权。这个正常 Desktop 流程不需要手动创建 Bearer Token。
+![Dory Desktop 的 MCP 设置、本地端点和客户端选项卡](/mcp.png)
+
+运行 SQL 前先[验证连接](#验证连接)。要停止本地访问，请关闭**启用**开关。
+
+## Hosted Dory Bridge
+
+使用托管版或自托管的 Dory Web 时，打开**设置 → MCP 服务器**。将下方命令中的 `https://your-dory-host` 替换为页面显示的 **Server** 地址，末尾无需添加 `/api/mcp`。桥接程序需要 Node.js 20 或更高版本及 `npx`。
+
+```bash
+npx -y @getdory/cli mcp login --url https://your-dory-host
+```
+
+在浏览器里核对账号、团队和请求的权限，只对自己发起的请求选择**批准**。CLI 会将个人凭据保存在本机。运行下面的命令，确认返回 `"ok": true` 和 Dory 工具列表。
+
+```bash
+npx -y @getdory/cli mcp status --url https://your-dory-host
+```
+
+选择一个客户端注册桥接程序。示例使用名称 `dory-hosted`，方便保留已有的 Desktop 配置。
+
+**Codex CLI**
+
+```bash
+codex mcp add dory-hosted -- npx -y @getdory/cli mcp bridge --url https://your-dory-host
+codex mcp list
+```
+
+**Claude Code**
+
+```bash
+claude mcp add dory-hosted -- npx -y @getdory/cli mcp bridge --url https://your-dory-host
+claude mcp list
+```
+
+接下来[验证连接](#验证连接)。如需撤销授权，请在 Dory Web 的**已连接的 MCP client** 列表中选择**撤销**。要移除本地凭据，请运行 `npx -y @getdory/cli mcp logout --url https://your-dory-host`。
+
+## 验证连接
+
+客户端的 `mcp list` 会显示注册的服务器。让 Agent 实际调用一次 Dory 工具，检查它能访问哪些连接。
+
+> 请用 Dory 列出我可以访问的连接。等我选择后再运行 SQL。
+
+确认列表中的连接属于目标团队。如果不一致，请核对 Desktop 的当前团队，或 Web 的服务器地址和授权账号。如果能看到 **Hacker News Demo**，继续提问。
+
+> 只使用 Hacker News Demo。创建一条 Agent 运行记录，检查表结构，用只读 SQL 统计 hacker_news.top_rankings 表中不同 snapshot_at 的数量。把 SQL 和结果保存在新的工作区标签页中，然后结束这次运行。
+
+回到同一团队，打开**更多 → Agent 运行记录**。从该记录的菜单中选择**查看详情**，核对数据源和执行的 SQL。选择**打开工作区**重新运行查询，内置示例应返回 **720** 次快照。如果按钮不可用，请检查这次运行是否保存了 SQL 标签页。
+
+接下来可以尝试[完整的分析示例](/zh/docs/workflows/agent-database-analysis)，或了解 [MCP 工具与权限](/zh/docs/agents/tools-actions)。
 
 ## Standalone Stdio
 
-适用于 MCP 客户端可以在同一台机器启动 Dory 的场景，需要 Node.js 20 或更高版本。
+使用 Node.js 20 或更高版本及 `npx` 创建独立工作区。初始化存储后选择一个客户端，由它启动和停止进程。Desktop 和 Web 的连接仍保存在各自的工作区。
 
 ```bash
 npx -y @getdory/cli init --data standalone
 npx -y @getdory/cli doctor --data standalone
 ```
 
+**Codex CLI**
+
 ```bash
 codex mcp add dory -- npx -y @getdory/cli mcp serve --stdio --data standalone
 codex mcp list
 ```
+
+**Claude Code**
 
 ```bash
 claude mcp add dory -- npx -y @getdory/cli mcp serve --stdio --data standalone
 claude mcp list
 ```
 
-客户端负责启动和停止 stdio 进程，不需要长期运行的服务。
-
 ## HTTP Headless Runtime
 
-客户端需要稳定端点时使用 HTTP。先创建只读 Token，再启动服务器：
+如果需要持续运行的本地端点，先创建权限范围为 `read` 的令牌。示例使用 `jq`，启动 Codex 的终端需要设置 `DORY_MCP_TOKEN`。
 
 ```bash
 export DORY_MCP_TOKEN="$(
@@ -71,6 +126,13 @@ export DORY_MCP_TOKEN="$(
 ```
 
 ```bash
+codex mcp add \
+  --url http://127.0.0.1:3318/api/mcp \
+  --bearer-token-env-var DORY_MCP_TOKEN \
+  dory
+```
+
+```bash
 npx -y @getdory/cli mcp serve \
   --http \
   --host 127.0.0.1 \
@@ -79,31 +141,4 @@ npx -y @getdory/cli mcp serve \
   --data standalone
 ```
 
-```bash
-codex mcp add \
-  --url http://127.0.0.1:3318/api/mcp \
-  --bearer-token-env-var DORY_MCP_TOKEN \
-  dory
-```
-
-远程监听需要同时设置 `--host 0.0.0.0`、`--allow-remote` 和现有 Token，并在 Dory 前终止 TLS。不要把明文 HTTP 服务器直接暴露到公网。
-
-## Hosted Dory Bridge
-
-已有 Dory Web 部署提供 `/api/mcp` 时使用：
-
-```bash
-npx -y @getdory/cli mcp login --url https://your-dory-host
-npx -y @getdory/cli mcp status --url https://your-dory-host
-```
-
-```bash
-codex mcp add dory-hosted -- npx -y @getdory/cli mcp bridge --url https://your-dory-host
-codex mcp list
-```
-
-登录会打开浏览器授权，并在本地保存个人 MCP 凭据。可以使用 `mcp logout` 删除，或在 Dory Agent Access 设置中撤销。
-
-## 验证连接
-
-让客户端列出 Dory 工具、创建一个小型 work context 并列出可见连接。不要从生产数据库 SQL 开始测试。工具顺序与权限请参阅 [MCP Tools & Dory Actions](/zh/docs/agents/tools-actions)。
+远程访问需要设置 `--host 0.0.0.0`、`--allow-remote` 和已有令牌。请在 Dory 前配置 TLS 反向代理，避免将明文 HTTP 端口暴露到公网。

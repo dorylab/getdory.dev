@@ -1,38 +1,42 @@
 ---
 title: エージェントでデータベースを分析する
-description: Dory MCP で実際の Schema を探索し、限定した読み取り専用 SQL を実行して Agent Run を保存します。
+description: Hacker News のランキングに入った BBC の投稿 5 件を Codex や Claude Code で特定し、実行した SQL と結果を Dory で確認します。
 ---
 
 # エージェントでデータベースを分析する
 
-Schema を推測せず、SQL と証拠をチャットだけに残さずにデータ質問へ答えるワークフローです。
+[Hacker News の例](/ja/docs/getting-started/first-query-in-3-minutes)では、`bbc.com` が全期間の 5 位から最後の 7 日間で 2 位に上がりました。トップ 10 に入った 5 件はどの投稿でしょうか。**Hacker News Demo** にアクセスできる[外部 MCP クライアント](/ja/docs/agents/mcp-setup)を使って確認します。
 
-## 1. 問いを限定する
+## 1. 該当する投稿をエージェントに尋ねる
 
-ビジネス上の問い、期間、データ機密性、読み取り専用の条件を明示します。「すべて分析する」から始めないでください。
+> Hacker News Demo だけを使ってください。スキーマを確認し、最新のランキングのスナップショットまでの 7 日間にトップ 10 に入った bbc.com の投稿を探してください。読み取り専用 SQL で投稿の重複を除き、ID とタイトルを返してください。今回の実行に新しい SQL タブを作成し、SQL と結果を保存してください。
 
-## 2. Agent Run を作成する
+接続が見つからなければ、分析を中断して利用可能な接続の一覧を表示するよう依頼します。チームを確認してから続けてください。
 
-エージェントは問いを表すタイトルで `dory_create_work` を呼び、返された `workId` を後続のすべての処理に使います。
+## 2. Dory で実行内容を確認する
 
-## 3. 接続を選ぶ
+チームのサイドバーで **その他 → エージェント実行** を開き、該当する実行のメニューから **詳細を表示** を選びます。データソースがサンプルであること、スナップショットの時刻で絞り込んでいること、サンプリングや結果の省略があれば明記されていることを確認します。
 
-検証済み `connectionId` がなければ `dory_list_connections` を使い、接続名と DB 種別を確認します。
+**ワークスペースを開く** を選び、保存された SQL と結果を確認します。別のタブで次のクエリを実行し、結果を比較します。
 
-## 4. Schema を先に探索する
+```sql
+SELECT DISTINCT r.item_id, i.title
+FROM hacker_news.top_rankings AS r
+JOIN hacker_news.items AS i ON i.id = r.item_id
+WHERE r.rank <= 10
+  AND i.domain = 'bbc.com'
+  AND r.snapshot_at > (
+    SELECT MAX(snapshot_at) - INTERVAL '7 days'
+    FROM hacker_news.top_rankings
+  )
+ORDER BY r.item_id;
+```
 
-`dory_explore_schema` でテーブル、列、型、join key、日付列、規模を確認します。必要最小限の行だけ preview します。
+投稿 ID が `48933371`、`48933464`、`48939641`、`48947560`、`48968063` の 5 行が返ります。行数が多ければ、複数のスナップショットで同じ ID が重複していないか確認します。結果が空なら、`snapshot_at` を使ってデータ内の最新のスナップショットを基準にしているか確認してください。
 
-## 5. 安全な SQL を実行する
+## 3. ツールの呼び出しを確認する
 
-`dory_run_readonly_sql` で明示的な列、狭い期間、適切な集計、行数制限を使います。大きなログ テーブルは sample または短期間から始めます。
-
-## 6. 証拠を保存する
-
-意思決定に必要な SQL と結果をわかりやすいタブへ保存します。一度限りの探索は Agent Run に残し、再利用する SQL だけを Saved Query にします。
-
-## 7. 完了してレビューする
-
-`dory_finish_work` に findings、steps、前提、sample や切り詰めを記録します。Dory で Agent Run を開き、意思決定の前に SQL を確認してください。
-
-人間がチャットを再構築せずに、正確な SQL と結果から続けられれば完了です。
+- `dory_create_work` で実行を開始または再開します。関連する呼び出しには同じ `workId` を使います。
+- `dory_list_connections` でデータソースを特定し、`dory_explore_schema` で `top_rankings.item_id` と `items.id` の結合条件を確認します。
+- `dory_run_readonly_sql` で接続先を読み取ります。`workspaceMode` を `create_tab` に設定すると、新しい Dory タブに SQL と結果を保存できます。
+- `dory_finish_work` で結論、手順、制約を記録します。結果を再利用する前に[根拠を確認](/ja/docs/workflows/review-agent-work)してください。

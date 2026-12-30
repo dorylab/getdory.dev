@@ -1,65 +1,120 @@
 ---
 title: MCP Setup
-description: Connect Dory to local or hosted MCP clients through Desktop, stdio, HTTP, or a hosted bridge.
+description: Connect Codex CLI or Claude Code to Dory Desktop or Web, verify access and review the SQL and results in Agent Runs.
 ---
 
 # MCP Setup
 
-Choose one setup based on where Dory data lives and how the MCP client starts processes.
+Use **Settings → MCP Server** to let an external client such as Codex CLI or Claude Code use Dory tools. **External MCP** connects other servers to Dory. You can use Dory’s built-in AI in **Work** without registering an external client.
 
-| Setup | Best for | Transport | Authentication |
-| --- | --- | --- | --- |
-| Desktop MCP | Local agents reusing Dory Desktop connections | HTTP | Grant managed by Dory Desktop |
-| Standalone stdio | Local Codex/Claude, CI, or a single-user server | stdio | Local runtime credential |
-| HTTP headless runtime | Stable or shared MCP endpoint | HTTP | Bearer token |
-| Hosted Dory bridge | Existing Dory Web deployment | stdio to hosted HTTP | Browser-authorized personal token |
+Choose the setup that has the connections you want to use.
 
-![Dory Agent Access and MCP settings](/mcp.png)
+| Where your connections live | How the client connects |
+| --- | --- |
+| [Dory Desktop on this computer](#desktop-mcp) | Local HTTP with access managed by Desktop |
+| [An existing Dory Web instance](#hosted-dory-bridge) | Browser approval and a local bridge |
+| [An independent CLI workspace](#standalone-stdio) | The client starts a local process |
+| [A headless server](#http-headless-runtime) | An HTTP endpoint with a bearer token |
+
+MCP access can include writes. Check the team and permissions before connecting a client. For analysis, use a database account with read-only access. The `dory_run_readonly_sql` tool reads the source database and can save SQL and results in Dory.
 
 ## Desktop MCP
 
-Use this when Dory Desktop and the agent client run on the same machine.
+Keep Dory Desktop running on the same computer as your client.
 
-1. Open **Settings → Agent Access** in Dory Desktop.
-2. Enable MCP access.
-3. Add the displayed endpoint to the MCP client.
+1. Select the team with your data source. In **Settings → MCP Server**, turn on **Enable**. Desktop manages the grant for the active user and team.
+2. Choose **Codex** or **Claude Code** and copy the command for your client. The examples use the default address. If **Endpoint** shows another address, use that instead.
+
+**Codex CLI**
 
 ```bash
 codex mcp add dory --url http://127.0.0.1:3318/api/mcp
 codex mcp list
 ```
 
+**Claude Code**
+
 ```bash
 claude mcp add --transport http dory http://127.0.0.1:3318/api/mcp
 claude mcp list
 ```
 
-Dory Desktop creates and refreshes the local grant for the active user. Do not create a manual bearer token for this normal Desktop flow.
+![Dory Desktop MCP settings with the local endpoint and client tabs](/mcp.png)
+
+[Verify the connection](#verify-the-connection) before running SQL. To stop local access, turn off **Enable**.
+
+## Hosted Dory Bridge
+
+For hosted or self-hosted Dory Web, open **Settings → MCP Server**. In each command, replace `https://your-dory-host` with the **Server** address shown there, without `/api/mcp`. The bridge requires Node.js 20 or later and `npx`.
+
+```bash
+npx -y @getdory/cli mcp login --url https://your-dory-host
+```
+
+In the browser, check the account, team and requested access. Choose **Approve** only for the request you started. The CLI stores a personal credential locally. Check that the following command returns `"ok": true` and lists Dory tools.
+
+```bash
+npx -y @getdory/cli mcp status --url https://your-dory-host
+```
+
+Register the bridge with one client. These examples name it `dory-hosted` so you can keep a separate Desktop entry.
+
+**Codex CLI**
+
+```bash
+codex mcp add dory-hosted -- npx -y @getdory/cli mcp bridge --url https://your-dory-host
+codex mcp list
+```
+
+**Claude Code**
+
+```bash
+claude mcp add dory-hosted -- npx -y @getdory/cli mcp bridge --url https://your-dory-host
+claude mcp list
+```
+
+[Verify the connection](#verify-the-connection). To revoke access, choose **Revoke** under **Connected MCP clients** in Dory Web. To remove the local credential, run `npx -y @getdory/cli mcp logout --url https://your-dory-host`.
+
+## Verify the Connection
+
+The client’s `mcp list` command shows the registered server. Ask the agent to test access with a real tool call.
+
+> Use Dory to list the connections I can access. Wait for me to choose one before running any SQL.
+
+Check that you recognize the team’s connections. If the list is wrong, check the active Desktop team or the Web server and account you authorized. If **Hacker News Demo** is available, try this follow-up.
+
+> Use only Hacker News Demo. Create an Agent Run, inspect the schema and run read-only SQL to count distinct snapshot_at values in hacker_news.top_rankings. Save the SQL and result in a new workspace tab and finish the run.
+
+In the same team, open **More → Agent Runs**. Choose **View Details** from the run menu to check the data source and executed SQL. Select **Open Workspace** and rerun the query. The bundled demo returns **720** snapshots. If the workspace button is disabled, check whether the run saved a SQL tab.
+
+Continue with [a worked analysis](/docs/workflows/agent-database-analysis) or [MCP tools and permissions](/docs/agents/tools-actions).
 
 ## Standalone Stdio
 
-Use this when the MCP client can start Dory on the same machine. Node.js 20 or newer is required.
+Use Node.js 20 or later and `npx` for an independent workspace. Initialize storage, then choose one client. It starts and stops the process. Desktop and Web connections stay in their own workspaces.
 
 ```bash
 npx -y @getdory/cli init --data standalone
 npx -y @getdory/cli doctor --data standalone
 ```
 
+**Codex CLI**
+
 ```bash
 codex mcp add dory -- npx -y @getdory/cli mcp serve --stdio --data standalone
 codex mcp list
 ```
+
+**Claude Code**
 
 ```bash
 claude mcp add dory -- npx -y @getdory/cli mcp serve --stdio --data standalone
 claude mcp list
 ```
 
-The client starts and stops the stdio process. No long-running server is required.
-
 ## HTTP Headless Runtime
 
-Use HTTP when clients need a stable endpoint. Create a read-only token, then start the server:
+For a persistent local endpoint, create a token with the `read` scope. This shell example uses `jq`. Start Codex from a shell that has `DORY_MCP_TOKEN` set.
 
 ```bash
 export DORY_MCP_TOKEN="$(
@@ -71,6 +126,13 @@ export DORY_MCP_TOKEN="$(
 ```
 
 ```bash
+codex mcp add \
+  --url http://127.0.0.1:3318/api/mcp \
+  --bearer-token-env-var DORY_MCP_TOKEN \
+  dory
+```
+
+```bash
 npx -y @getdory/cli mcp serve \
   --http \
   --host 127.0.0.1 \
@@ -79,33 +141,4 @@ npx -y @getdory/cli mcp serve \
   --data standalone
 ```
 
-Add the endpoint to Codex CLI:
-
-```bash
-codex mcp add \
-  --url http://127.0.0.1:3318/api/mcp \
-  --bearer-token-env-var DORY_MCP_TOKEN \
-  dory
-```
-
-Remote binds require `--host 0.0.0.0`, `--allow-remote`, an existing token, and TLS in front of Dory. Never expose the plain HTTP server directly to the public internet.
-
-## Hosted Dory Bridge
-
-Use this when an existing Dory Web deployment exposes `/api/mcp`.
-
-```bash
-npx -y @getdory/cli mcp login --url https://your-dory-host
-npx -y @getdory/cli mcp status --url https://your-dory-host
-```
-
-```bash
-codex mcp add dory-hosted -- npx -y @getdory/cli mcp bridge --url https://your-dory-host
-codex mcp list
-```
-
-The login opens browser authorization and stores a personal MCP credential locally. Remove it with `mcp logout` or revoke it in Dory Agent Access settings.
-
-## Verify the Connection
-
-Ask the client to list Dory tools, create a small work context, and list visible connections. Do not start by running SQL against production data. For tool order and permissions, continue with [MCP Tools & Dory Actions](/docs/agents/tools-actions).
+For remote access, configure `--host 0.0.0.0`, `--allow-remote` and an existing token. Put a TLS reverse proxy in front of Dory and keep the plain HTTP port private.

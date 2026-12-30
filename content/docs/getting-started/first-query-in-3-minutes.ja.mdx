@@ -1,84 +1,68 @@
 ---
-title: 3 分以内に最初のクエリ
-description: Dory で最初の安全なクエリを実行し、AI を使用して分析を続けます。
+title: 3 分で最初のクエリを実行する
+description: Hacker News Demo で SQL を実行し、トップ 10 に入った投稿数が多い上位 5 ドメインを、全期間と最後の 7 日間で比較します。
 ---
 
-# 3 分以内に最初のクエリ
+# 3 分で最初のクエリを実行する
 
-このガイドは、データベース接続がすでに機能していることを前提としています。
+Hacker News のトップ 10 に入った投稿が最も多いのはどのサイトでしょうか。Dory に付属する **Hacker News Demo** で 2 つのクエリを実行して確かめます。データベースの接続設定や AI の設定は不要です。
 
-## 始める前に
+## 1. サンプルデータを開く
 
-- 開発データベース、デモデータベース、または読み取り専用データベースを選択します。
-- 接続を含むワークスペースを開きます。
-- エクスプローラーでテーブルと列を表示できることを確認します。
+[Dory オンライン版](https://app.getdory.dev/sign-in)または Dory Desktop を開きます。ゲストとして試す場合は、ログイン画面に表示されていれば **アカウントなしで Dory を試す** を選びます。**データソース** から **Hacker News Demo** を開き、[SQL コンソール](/ja/docs/core-features/sql-console)でクエリ用のタブを作成します。
 
-## 1. エクスプローラーを開いてスキーマを検査する
+## 2. 全 720 回のスナップショットで投稿の重複を除いて数える
 
-エクスプローラーで起動します。テーブルを選択し、その列、サンプル行、名前またはキーによって暗示される関係を確認します。
-
-## 2.SQL コンソールを開きます
-
-同じ接続から SQL コンソールを開きます。SQL の書き込み中にテーブルと列の名前を確認できるように、エクスプローラーを使用可能な状態にしておきます。
-
-## 3. 最初の安全なクエリを実行する
-
-限定されたクエリから始めます。
+同じ投稿が複数回トップ 10 に入ることがあります。ドメインごとに同じ `item_id` を 1 件と数えます。次の SQL ではランキングと投稿の詳細を結合して、ドメインが不明な投稿を除きます。
 
 ```sql
-select *
-from your_table
-limit 20;
+SELECT i.domain, COUNT(DISTINCT r.item_id) AS distinct_posts
+FROM hacker_news.top_rankings AS r
+JOIN hacker_news.items AS i ON i.id = r.item_id
+WHERE r.rank <= 10
+  AND NULLIF(TRIM(i.domain), '') IS NOT NULL
+GROUP BY i.domain
+ORDER BY distinct_posts DESC, i.domain
+LIMIT 5;
 ```
 
-フィルター、結合、または集計を作成する前に、結果の列を確認してください。
+先頭の行は `github.com` の 110 件です。件数が大幅に多ければ、`DISTINCT` が入っているか確認してください。行数を数えると同じ投稿の再登場も含まれます。
 
-## 4. AI を使用して次のクエリを生成する
+## 3. 最後の 7 日間と比較する
 
-より具体的なクエリについては、Dory AI に尋ねてください。テーブル名、必要なメトリック、フィルター、および予期される出力列を含めます。
+別のタブで次のクエリを実行します。データセットの最新のスナップショットを基準にするため、何か月後に実行しても同じ結果になります。対象は 2026 年 7 月 21 日 17:00 までの 168 回のスナップショットです。投稿日時は絞り込みに使いません。
 
-例：
+```sql
+SELECT i.domain, COUNT(DISTINCT r.item_id) AS distinct_posts
+FROM hacker_news.top_rankings AS r
+JOIN hacker_news.items AS i ON i.id = r.item_id
+WHERE r.rank <= 10
+  AND NULLIF(TRIM(i.domain), '') IS NOT NULL
+  AND r.snapshot_at > (
+    SELECT MAX(snapshot_at) - INTERVAL '7 days'
+    FROM hacker_news.top_rankings
+  )
+GROUP BY i.domain
+ORDER BY distinct_posts DESC, i.domain
+LIMIT 5;
+```
 
-過去 7 日間のステータスごとに行をカウントし、ステータスとカウントを返すように AI に依頼します。
+| 順位 | 全期間 | 最後の 7 日間 |
+| --- | --- | --- |
+| 1 | github.com · 110 | github.com · 19 |
+| 2 | arxiv.org · 20 | bbc.com · 5 |
+| 3 | ycombinator.com · 19 | arxiv.org · 4 |
+| 4 | economist.com · 14 | spectrum.ieee.org · 4 |
+| 5 | bbc.com · 13 | ycombinator.com · 4 |
 
-## 5. 結果を確認してグラフを作成する
+BBC は 5 位から 2 位に上がります。4 件で並ぶ 3 サイトはドメイン名のアルファベット順に表示されます。[棒グラフを作る](/ja/docs/core-features/charts-results)には、カテゴリに `domain`、値に `distinct_posts` を指定します。[クエリを保存](/ja/docs/core-features/saved-queries)して再利用することもできます。
 
-結果が時間、カテゴリ、またはステータスごとに集計されている場合は、結果領域からグラフを開き、データの形状に一致するグラフの種類を選択します。
+## 4. レポートで同じ分析を試す
 
-## 6. 最初の分析を保存する
+ワークスペースで AI を利用できる場合は、**作業** で **Hacker News Demo** を選び、ナレッジベース **Hacker News Rankings** を参照するよう Dory に依頼します。
 
-クエリが役立つ場合は、明確なビジネス名と前提条件の短い説明を付けて保存します。
+> 全期間を通じて Hacker News のトップ 10 に入った投稿数が多い上位 5 ドメインを、棒グラフ付きのレポートにまとめてください。同じ投稿はドメインごとに 1 件とし、同数の場合はドメイン名のアルファベット順にしてください。
 
-## 一般的なトラブルシューティング
+レポートで **SQL Workspace を開く** を選び、グラフの SQL を確認します。上の 7 日間のクエリを実行して、既存のグラフを新しい結果で更新します。**レポートを更新** を選び、要約と新しい順位が一致することを確認してから保存します。
 
-### クエリは行を返しません
-
-フィルターと時間範囲を確認してください。より小規模な条件セットから始めます。
-
-### クエリは失敗します
-
-AI にエラーの説明を依頼し、提案された修正を Explorer スキーマと比較します。
-
-### 結果が大きすぎます
-
-` limit `を追加するか、時間範囲を狭めるか、行を返す前に集計します。
-
-### オートコンプリートがありません
-
-選択した接続とスキーマが正しいことを確認してください。
-
-### 変更後にクエリが失敗する
-
-変更された SQL を最後に動作していたバージョンと比較し、特定のエラー メッセージのみを AI に説明してもらいます。
-
-### AI の結果は不正確です
-
-AI に正確なテーブル名、列、必要なフィルター、予期される出力形状を与えます。
-
-## 外部エージェントで続ける
-
-MCP を接続した後、エージェントに同じ Schema を調査し、読み取り専用 SQL で分析を続けるよう依頼できます。Dory は生成 SQL、結果スナップショット、findings を Agent Run に保存するため、人間が開いて検証、編集、再実行できます。
-
-## 次のステップ
-
-[SQL コンソール](/ja/docs/core-features/sql-console)、[AI チャット](/ja/docs/core-features/ai-chat)、または [Agent Workspaces](/ja/docs/agents) に進みます。
+**分析を続ける** を選び、その週にトップ 10 に入った BBC の投稿 5 件を尋ねてみましょう。[MCP で Codex や Claude Code を接続](/ja/docs/agents/mcp-setup)すると、[外部エージェントが実行した SQL を Dory で確認](/ja/docs/workflows/agent-database-analysis)できます。
