@@ -1,8 +1,9 @@
 import { llms } from 'fumadocs-core/source';
 
 import { getBlogPostBySlug, getBlogSlugs } from '@/lib/blog';
+import { siteHref } from '@/lib/docs-url';
 import { defaultLanguage, locales, type Language } from '@/lib/i18n';
-import { llmsConfig } from '@/lib/llms';
+import { llmsConfig, rewriteLLMLinks } from '@/lib/llms';
 import { source } from '@/lib/source';
 
 export const revalidate = false;
@@ -23,7 +24,7 @@ async function getBlogLLMIndex() {
           return null;
         }
 
-        return `- [${post.title}](${localizedBlogLLMPath(slug, locale)}): ${post.description}`;
+        return `- [${post.title}](${siteHref(localizedBlogLLMPath(slug, locale))}): ${post.description}`;
       })
     )
   );
@@ -38,7 +39,7 @@ async function getBlogLLMIndex() {
 
 export async function GET() {
   const [docsIndex, blogIndex] = await Promise.all([
-    Promise.resolve(llms(source, llmsConfig).index()),
+    Promise.resolve(rewriteLLMLinks(llms(source, llmsConfig).index())),
     getBlogLLMIndex()
   ]);
 

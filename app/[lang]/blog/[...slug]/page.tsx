@@ -16,8 +16,9 @@ import {
   getReleaseNoteBySlug,
   resolveBlogCategory,
 } from "@/lib/blog";
+import { docsLinkHref } from "@/lib/docs-url";
 import { defaultLanguage, locales, type Language } from "@/lib/i18n";
-import { getCanonicalDocUrl, source } from "@/lib/source";
+import { getDocAlternates, source } from "@/lib/source";
 import { Link } from "@/i18n/navigation";
 
 function resolveLanguage(lang: string): Language {
@@ -82,7 +83,7 @@ export async function generateMetadata({
     return {
       title: releaseNotePage.data.title,
       description: releaseNotePage.data.description,
-      alternates: { canonical: getCanonicalDocUrl(releaseNotePage) },
+      alternates: getDocAlternates(releaseNotePage),
       openGraph: {
         title: releaseNotePage.data.title,
         description: releaseNotePage.data.description,
@@ -185,7 +186,7 @@ export default async function BlogPostPage({
           <Link
             href={
               isReleaseNote
-                ? "/docs/release-notes"
+                ? docsLinkHref(locale, "/docs/release-notes")
                 : blogCategory === "partner"
                   ? "/blog?category=partner"
                   : "/blog"

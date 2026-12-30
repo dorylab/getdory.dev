@@ -17,6 +17,7 @@ import { buttonVariants } from '@/components/landing/variants';
 import { MarketingLayout } from '@/components/marketing-layout';
 import FooterSection from '@/components/sections/footer';
 import { Link } from '@/i18n/navigation';
+import { docsLinkHref } from '@/lib/docs-url';
 import { generateMarketingMetadata } from '@/lib/marketing-og';
 import workspace from '@/public/actions.png';
 import './handoff-home.css';
@@ -61,7 +62,7 @@ export default async function Page({ params }: PageProps) {
         <Download size={17} />
         {t('download')}
       </Link>
-      <Link className={buttonVariants({ variant: 'secondary', className: 'gap-2' })} href="/docs/agents/mcp-setup">
+      <Link className={buttonVariants({ variant: 'secondary', className: 'gap-2' })} href={docsLinkHref(lang, '/docs/agents/mcp-setup')}>
         {t('connect')}
         <ArrowRight size={16} />
       </Link>
@@ -140,7 +141,7 @@ export default async function Page({ params }: PageProps) {
           </div>
           <div className="handoff-agent-links">
             {['Codex CLI', 'Claude Code'].map((agent) => (
-              <Link href="/docs/agents/mcp-setup#desktop-mcp" key={agent}>
+              <Link href={docsLinkHref(lang, '/docs/agents/mcp-setup#desktop-mcp')} key={agent}>
                 <SquareTerminal />
                 <strong>{agent}</strong>
                 <span>{t('guide')}</span>

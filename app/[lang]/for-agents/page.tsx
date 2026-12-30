@@ -35,6 +35,7 @@ import { buttonVariants } from "@/components/landing/variants";
 import { MarketingLayout } from "@/components/marketing-layout";
 import FooterSection from "@/components/sections/footer";
 import { Link } from "@/i18n/navigation";
+import { docsLinkHref } from "@/lib/docs-url";
 import { generateMarketingMetadata } from "@/lib/marketing-og";
 import { cn } from "@/lib/utils";
 
@@ -161,14 +162,14 @@ export default async function ForAgentsPage({ params }: PageProps) {
               </div>
               <div className="flex flex-col gap-3 lg:items-stretch lg:pb-2">
                 <Link
-                  href="/docs/agents/mcp-setup"
+                  href={docsLinkHref(lang, "/docs/agents/mcp-setup")}
                   className={cn(buttonVariants(), "min-h-11 justify-between gap-3 px-4 motion-reduce:transition-none")}
                 >
                   {t("agentHome.agents.hero.primaryCta")}
                   <ArrowRight className="size-4" />
                 </Link>
                 <Link
-                  href="/docs/agents/agent-runs"
+                  href={docsLinkHref(lang, "/docs/agents/agent-runs")}
                   className={cn(
                     buttonVariants({ variant: "secondary" }),
                     "min-h-11 justify-between gap-3 px-4 motion-reduce:transition-none",
@@ -554,14 +555,14 @@ export default async function ForAgentsPage({ params }: PageProps) {
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
                   <Link
-                    href="/docs/workflows/agent-database-analysis"
+                    href={docsLinkHref(lang, "/docs/workflows/agent-database-analysis")}
                     className="inline-flex min-h-12 items-center justify-between gap-3 bg-[#f7f1e8] px-4 text-sm font-medium text-[#171615] transition-transform duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f7f1e8] motion-reduce:transform-none motion-reduce:transition-none"
                   >
                     {t("agentHome.agents.cta.primary")}
                     <ArrowRight className="size-4" />
                   </Link>
                   <Link
-                    href="/docs/agents/mcp-setup"
+                    href={docsLinkHref(lang, "/docs/agents/mcp-setup")}
                     className="inline-flex min-h-12 items-center justify-between gap-3 border border-white/16 px-4 text-sm font-medium text-[#f7f1e8] transition-colors hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f7f1e8] motion-reduce:transition-none"
                   >
                     {t("agentHome.agents.cta.secondary")}

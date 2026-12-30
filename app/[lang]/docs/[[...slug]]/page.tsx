@@ -8,9 +8,10 @@ import {
 import { MDXRemote } from 'next-mdx-remote/rsc';
 
 import { Feedback } from '@/components/feedback/client';
-import { getMDXComponents } from '@/mdx-components';
+import { getDocsMDXComponents, DocsAnchor } from '@/mdx-components';
 import { getReleaseNoteBySlug } from '@/lib/blog';
-import { getCanonicalDocUrl, getPageImage, source } from '@/lib/source';
+import { docsHref } from '@/lib/docs-url';
+import { getDocAlternates, getPageImage, source } from '@/lib/source';
 
 function getReleaseNoteSlug(slug?: string[]) {
   return slug?.[0] === 'release-notes' && slug.length === 2 ? slug[1] : null;
@@ -35,7 +36,9 @@ export async function generateMetadata({
       const releaseNote = await getReleaseNoteBySlug(releaseNoteSlug);
 
       if (releaseNote) {
+        const canonical = docsHref('/docs/release-notes/' + releaseNoteSlug);
         return {
+          alternates: { canonical },
           title: releaseNote.title,
           description: releaseNote.description,
           openGraph: {
@@ -55,12 +58,14 @@ export async function generateMetadata({
   }
 
   const image = getPageImage(page);
+  const alternates = getDocAlternates(page);
 
   return {
     title: page.data.title,
     description: page.data.description,
-    alternates: { canonical: getCanonicalDocUrl(page) },
+    alternates,
     openGraph: {
+      url: alternates.canonical,
       title: page.data.title,
       description: page.data.description,
       images: [image.url]
@@ -102,7 +107,7 @@ export default async function DocPage({
           <MDXRemote
             source={releaseNote.body}
             options={{ parseFrontmatter: true }}
-            components={getMDXComponents()}
+            components={getDocsMDXComponents()}
           />
           <Feedback locale={lang} />
         </DocsBody>
@@ -116,8 +121,8 @@ export default async function DocPage({
     <DocsPage toc={page.data.toc} full={false}>
       <DocsBody>
         <MDX
-          components={getMDXComponents({
-            a: createRelativeLink(source, page)
+          components={getDocsMDXComponents({
+            a: createRelativeLink(source, page, DocsAnchor)
           })}
         />
         <Feedback locale={lang} />

@@ -1,11 +1,13 @@
 import type { MetadataRoute } from 'next';
+import { headers } from 'next/headers';
 
 import { getBlogLocales, getBlogSlugs } from '@/lib/blog';
+import { docsHref, docsSplit, isDocsHost, siteOrigin } from '@/lib/docs-url';
 import { canonicalPath, defaultLanguage, locales } from '@/lib/i18n';
 import { policySlugs } from '@/lib/policies';
 import { getCanonicalDocUrl, source } from '@/lib/source';
 
-const siteUrl = 'https://getdory.dev';
+export const dynamic = 'force-dynamic';
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
 type SitemapLanguage = (typeof locales)[number] | 'x-default';
@@ -16,7 +18,7 @@ type SourcePage = {
 };
 
 function absoluteUrl(pathname: string) {
-  return new URL(pathname, siteUrl).toString();
+  return new URL(pathname, siteOrigin).toString();
 }
 
 function getDocPriority(slugs: string[]) {
@@ -45,7 +47,7 @@ function buildAlternates(
   };
 }
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+function getDocsEntries(): MetadataRoute.Sitemap {
   const pagesBySlug = new Map<
     string,
     SourcePage[]
@@ -57,7 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
       const sourcePage = {
         language,
-        url: page.url,
+        url: docsHref(page.url),
         slugs: page.slugs
       };
 
@@ -69,7 +71,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  const docEntries = Array.from(pagesBySlug.values())
+  return Array.from(pagesBySlug.values())
     .flatMap((pages) =>
       pages.map<SitemapEntry>((page) => {
         const alternates = pages.map((alternate) => ({
@@ -95,6 +97,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         };
       })
     );
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if (isDocsHost((await headers()).get('host'))) {
+    return docsSplit ? getDocsEntries() : [];
+  }
 
   const marketingPaths = [
     { pathname: '', priority: 1 },
@@ -177,7 +185,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...marketingEntries,
     ...policyEntries,
     ...blogPostEntries,
-    ...docEntries
+    ...(docsSplit ? [] : getDocsEntries())
   ]) {
     uniqueEntries.set(entry.url, entry);
   }
