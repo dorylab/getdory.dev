@@ -10,11 +10,11 @@ import {
 import posthog from "posthog-js";
 
 import { usePathname, useRouter } from "@/i18n/navigation";
-import { Language, languages } from "@/lib/i18n";
+import { canonicalPath, type Language, languages } from "@/lib/i18n";
 import { Globe } from "lucide-react";
 import { useLocale } from "next-intl";
 
-export function LanguageSwitcher() {
+export function LanguageSwitcher({ onDocsHost = false }: { onDocsHost?: boolean }) {
   const router = useRouter();
   const pathname = usePathname();
   const locale = useLocale() as Language;
@@ -22,6 +22,13 @@ export function LanguageSwitcher() {
   const handleSelect = (nextLocale: Language) => {
     if (nextLocale === locale) return;
     posthog.capture("language_changed", { from: locale, to: nextLocale });
+    if (onDocsHost) {
+      // next-intl strips the current locale from the public path, including on rewritten docs pages.
+      const url = new URL(window.location.href);
+      url.pathname = canonicalPath(nextLocale, pathname === "/" ? "" : pathname);
+      window.location.assign(url.href);
+      return;
+    }
     router.push(pathname, { locale: nextLocale });
   };
 

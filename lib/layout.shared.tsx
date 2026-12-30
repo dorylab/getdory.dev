@@ -2,6 +2,7 @@ import { defineI18nUI } from 'fumadocs-ui/i18n';
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 
 import Github from '@/components/logos/github';
+import { docsHref, docsSplit, siteHref } from '@/lib/docs-url';
 import { defaultLanguage, i18n } from '@/lib/i18n';
 
 export const i18nUI = defineI18nUI(i18n, {
@@ -51,7 +52,7 @@ export const i18nUI = defineI18nUI(i18n, {
   }
 });
 
-export function baseOptions(locale: string): BaseLayoutProps {
+export function baseOptions(locale: string, docs = false): BaseLayoutProps {
   const localePrefix = locale === defaultLanguage ? '' : `/${locale}`;
   const navCopy = {
     en: {
@@ -89,14 +90,14 @@ export function baseOptions(locale: string): BaseLayoutProps {
     blog: 'Blog',
     download: 'Download'
   };
-  const homeUrl = localePrefix || '/';
+  const productHref = (href: string) => docs ? siteHref(href) : href;
 
   return {
     i18n: false,
     githubUrl: undefined,
     nav: {
       transparentMode: 'always',
-      url: homeUrl,
+      url: productHref(localePrefix || '/'),
       title: (
         <span className="flex items-center gap-2 font-semibold">
           <img
@@ -112,25 +113,29 @@ export function baseOptions(locale: string): BaseLayoutProps {
       {
         type: 'main',
         text: navCopy.sqlClient,
-        url: `${localePrefix}/sql-client`,
+        url: productHref(`${localePrefix}/sql-client`),
+        external: false,
         active: 'nested-url'
       },
       {
         type: 'main',
         text: navCopy.forAgents,
-        url: `${localePrefix}/for-agents`,
+        url: productHref(`${localePrefix}/for-agents`),
+        external: false,
         active: 'nested-url'
       },
       {
         type: 'main',
         text: navCopy.docs,
-        url: `${localePrefix}/docs`,
+        url: docs && docsSplit ? localePrefix || '/' : docsHref(`${localePrefix}/docs`),
+        external: false,
         active: 'nested-url'
       },
       {
         type: 'main',
         text: navCopy.blog,
-        url: `${localePrefix}/blog`,
+        url: productHref(`${localePrefix}/blog`),
+        external: false,
         active: 'nested-url'
       },
       {
@@ -146,7 +151,8 @@ export function baseOptions(locale: string): BaseLayoutProps {
       {
         type: 'button',
         text: navCopy.download,
-        url: `${localePrefix}/download`,
+        url: productHref(`${localePrefix}/download`),
+        external: false,
         active: 'nested-url',
         secondary: true
       }

@@ -1,5 +1,6 @@
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { defaultLanguage, isI18nEnabled, locales, type Language } from "@/lib/i18n";
+import { docsHref, docsSplit, siteHref } from "@/lib/docs-url";
+import { canonicalPath, defaultLanguage, isI18nEnabled, locales, type Language } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
@@ -8,6 +9,7 @@ import { getLocale } from "next-intl/server";
 interface FooterProps {
   className?: string;
   locale?: string;
+  docs?: boolean;
 }
 
 type FooterColumn = {
@@ -19,9 +21,11 @@ type FooterColumn = {
   }[];
 };
 
-function localizeHref(href: string, locale: Language) {
+function localizeHref(href: string, locale: Language, docs: boolean) {
   if (!href.startsWith("/")) return href;
-  return locale === defaultLanguage ? href : `/${locale}${href}`;
+  const localized = canonicalPath(locale, href);
+  if (href === "/docs" || href.startsWith("/docs/")) return docsHref(localized);
+  return docs ? siteHref(localized) : localized;
 }
 
 const footerColumns: FooterColumn[] = [
@@ -78,7 +82,7 @@ const footerColumns: FooterColumn[] = [
   },
 ];
 
-export default async function FooterSection({ className, locale: localeProp }: FooterProps) {
+export default async function FooterSection({ className, locale: localeProp, docs = false }: FooterProps) {
   const requestedLocale = localeProp ?? await getLocale();
   const locale = locales.includes(requestedLocale as Language)
     ? (requestedLocale as Language)
@@ -100,7 +104,7 @@ export default async function FooterSection({ className, locale: localeProp }: F
                 {column.links.map((link) => (
                   <li key={link.label}>
                     <a
-                      href={link.external ? link.href : localizeHref(link.href, locale)}
+                      href={link.external ? link.href : localizeHref(link.href, locale, docs)}
                       target={link.external ? "_blank" : undefined}
                       rel={link.external ? "noreferrer noopener" : undefined}
                       className="group inline-flex items-center gap-1.5 text-sm text-dory-muted transition-colors hover:text-dory-ink"
@@ -137,7 +141,7 @@ export default async function FooterSection({ className, locale: localeProp }: F
             <a href="https://newtoolsweekly.com/tool/dory" target="_blank" title="Ranked on NewToolsWeekly">
               <img src="https://newtoolsweekly.com/badge/ranked-light.svg" alt="Ranked on NewToolsWeekly" width="258" height="56" />
             </a>
-            {isI18nEnabled ? <LanguageSwitcher /> : null}
+            {isI18nEnabled ? <LanguageSwitcher onDocsHost={docs && docsSplit} /> : null}
           </div>
         </div>
       </div>

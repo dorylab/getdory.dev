@@ -11,6 +11,7 @@ import {
   getBlogCategories,
   getReleaseNotes,
 } from "@/lib/blog";
+import { docsLinkHref } from "@/lib/docs-url";
 import { defaultLanguage, locales, type Language } from "@/lib/i18n";
 import { generateMarketingMetadata } from "@/lib/marketing-og";
 
@@ -155,7 +156,7 @@ export default async function BlogIndexPage({
                     ? "/blog"
                     : category.slug === "partner"
                       ? "/blog?category=partner"
-                      : "/docs/release-notes"
+                      : docsLinkHref(locale, "/docs/release-notes")
                 }
                 locale={linkLocale}
                 className={
@@ -213,7 +214,7 @@ export default async function BlogIndexPage({
             </div>
             {latestPost ? (
               <Link
-                href="/docs/release-notes"
+                href={docsLinkHref(locale, "/docs/release-notes")}
                 locale={linkLocale}
                 className="inline-flex items-center gap-2 text-sm font-semibold text-slate-950 dark:text-white"
               >

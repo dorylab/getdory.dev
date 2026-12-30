@@ -1,15 +1,17 @@
 import type { InferPageType } from 'fumadocs-core/source';
 
 import { getBlogPostBySlug } from '@/lib/blog';
+import { docsHref, siteHref } from '@/lib/docs-url';
 import { defaultLanguage, type Language } from '@/lib/i18n';
+import { rewriteLLMLinks } from '@/lib/llms';
 import { source } from '@/lib/source';
 
 export async function getLLMText(page: InferPageType<typeof source>) {
   const processed = await page.data.getText('processed');
 
-  return `# ${page.data.title} (${page.url})
+  return `# ${page.data.title} (${docsHref(page.url)})
 
-${processed}`;
+${rewriteLLMLinks(processed)}`;
 }
 
 function localizedBlogPath(slug: string, locale: Language) {
@@ -28,7 +30,7 @@ export async function getBlogLLMText(
 
   const processed = await post.getText('processed');
 
-  return `# ${post.title} (${localizedBlogPath(slug, locale)})
+  return `# ${post.title} (${siteHref(localizedBlogPath(slug, locale))})
 
-${processed}`;
+${rewriteLLMLinks(processed)}`;
 }

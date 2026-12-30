@@ -1,8 +1,13 @@
 import type { MetadataRoute } from 'next';
+import { headers } from 'next/headers';
 
-const siteUrl = 'https://getdory.dev';
+import { docsOrigin, docsSplit, isDocsHost, siteOrigin } from '@/lib/docs-url';
 
-export default function robots(): MetadataRoute.Robots {
+export const dynamic = 'force-dynamic';
+
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const onDocs = isDocsHost((await headers()).get('host'));
+  const siteUrl = onDocs ? docsOrigin : siteOrigin;
   return {
     rules: [
       {
@@ -10,6 +15,6 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/'
       }
     ],
-    sitemap: `${siteUrl}/sitemap.xml`
+    sitemap: onDocs && !docsSplit ? undefined : `${siteUrl}/sitemap.xml`
   };
 }
