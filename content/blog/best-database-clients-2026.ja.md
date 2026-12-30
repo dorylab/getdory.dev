@@ -42,7 +42,7 @@ description: "2026 年に検討したいデータベースクライアントと 
 
 ## 1. Dory
 
-[Dory](https://getdory.dev/) は、SQL、schema 探索、結果、チャート、AI 支援分析を 1 つの流れにまとめた AI ネイティブなデータワークスペース兼データベースクライアントです。
+Dory は、SQL、schema 探索、結果、チャート、AI 支援分析を 1 つの流れにまとめた AI ネイティブなデータワークスペース兼[データベースクライアント](/ja/sql-client)です。
 
 Dory は ClickHouse、PostgreSQL、Neon、MySQL、MariaDB、SQL Server、Oracle、SQLite、DuckDB、MotherDuck、クラウド DB 構成に対応しています。接続を作成した後、Explorer でデータベースと schema を閲覧し、SQL Console で SQL を書き、結果テーブルを確認し、チャートを作成し、再利用可能なクエリを保存し、schema コンテキストを使って AI に質問できます。
 

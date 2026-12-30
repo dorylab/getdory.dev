@@ -16,7 +16,6 @@ type PaintedProductFrameProps = {
   sizes?: string;
   width?: number;
   height?: number;
-  priority?: boolean;
 };
 
 export function PaintedProductFrame({
@@ -28,7 +27,6 @@ export function PaintedProductFrame({
   sizes = "(max-width: 1023px) calc(100vw - 48px), 700px",
   width = 3024,
   height = 1730,
-  priority = false,
 }: PaintedProductFrameProps) {
   const magnifierZoom = magnifier?.zoom ?? 2.2;
   const magnifierWidthRatio = 0.68;
@@ -45,7 +43,6 @@ export function PaintedProductFrame({
         alt=""
         fill
         aria-hidden="true"
-        priority={priority}
         sizes={sizes}
         className="-z-10 object-cover object-center dark:brightness-[0.42] dark:saturate-[0.78]"
       />
@@ -54,8 +51,6 @@ export function PaintedProductFrame({
           src={src}
           alt={alt}
           {...(typeof src === "string" ? { width, height } : {})}
-          priority={priority}
-          unoptimized
           sizes={sizes}
           className={cn(
             "h-auto w-full rounded-[14px] shadow-[0_14px_30px_rgba(47,108,255,0.16)] dark:shadow-[0_14px_30px_rgba(0,0,0,0.48)]",
@@ -74,7 +69,6 @@ export function PaintedProductFrame({
               src={src}
               alt=""
               {...(typeof src === "string" ? { width, height } : {})}
-              unoptimized
               sizes={sizes}
               className="absolute -bottom-0.5 left-0 h-auto max-w-none lg:-bottom-1"
               style={{

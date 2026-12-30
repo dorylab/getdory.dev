@@ -66,7 +66,7 @@
         "imageAlt": "Base de conocimiento de ventas de Dory con las carpetas de GitHub, Google Drive y la exportación de Notion abiertas junto a la definición de ingresos netos y su consulta SQL."
       },
       "agent": "Conecta el agente que ya utilizas.",
-      "agentText": "Usa MCP para explorar esquemas y ejecutar SQL de solo lectura. En Agent Runs puedes revisar las consultas, los resultados y el historial.",
+      "agentText": "Usa MCP para explorar esquemas y ejecutar SQL de solo lectura. Abre Agent Runs en Dory para <agents>revisar las consultas y los resultados de tu agente</agents>.",
       "guide": "Configurar MCP",
       "stack": "Conecta tu base de datos.",
       "clickhouse": "Explorar funciones de ClickHouse",
@@ -115,17 +115,17 @@
       },
       "humans": {
         "label": "Cliente SQL",
-        "title": "Cliente SQL con IA",
-        "description": "Explora bases de datos, escribe SQL, gestiona los resultados de las consultas y usa la IA para explorar datos, optimizar consultas y completar análisis.",
+        "title": "Cliente SQL para grandes volúmenes de datos",
+        "description": "Conecta PostgreSQL, MySQL, DuckDB y otras bases de datos. Obtén sugerencias de tablas y columnas al escribir, filtra las filas y crea gráficos.",
         "cta": {
           "label": "¿Listo para tu próxima consulta?",
           "title": "Empieza tu próxima consulta con Dory.",
-          "description": "Descarga Dory para trabajar con tu base de datos real o explora el proyecto open source en GitHub.",
+          "description": "Escribe tu propio SQL o <agents>revisa las consultas de tu agente</agents> en el mismo espacio de trabajo.",
           "download": "Descargar Dory",
           "github": "Ver en GitHub"
         },
-        "metaTitle": "Cliente SQL de Dory — Espacio de trabajo con IA para bases de datos",
-        "metaDescription": "Explora bases de datos, escribe y guarda SQL, reabre el historial, revisa ResultSets completos, crea gráficos, exporta datos y continúa el trabajo de agentes en Dory.",
+        "metaTitle": "Cliente SQL Dory para PostgreSQL, MySQL y DuckDB",
+        "metaDescription": "Escribe SQL con autocompletado para PostgreSQL, MySQL, DuckDB y más. Filtra, ordena y grafica millones de filas sin volver a ejecutar la consulta.",
         "workspace": {
           "completionTitle": "Un editor SQL que entiende el contexto",
           "completionDescription": "Dory combina Monaco Editor con un analizador basado en ANTLR4, metadatos en vivo de la conexión y soporte consciente del dialecto. Las sugerencias se adaptan a la sentencia que estás escribiendo en lugar de venir de una lista estática.",
@@ -177,21 +177,21 @@
         },
         "results": {
           "label": "Result Set Engine",
-          "title": "Millones de filas, todavía fluidas de explorar",
-          "description": "Después de consultar millones de filas, puedes seguir filtrando, ordenando, buscando y analizando con rapidez. Dory usa DuckDB y Parquet para construir una capa de resultados de alto rendimiento y hacer que los ResultSets grandes se exploren con la fluidez de los datos locales.",
+          "title": "Explora un millón de filas con una consulta",
+          "description": "En una conexión local a DuckDB, selecciona No limit y ejecuta esta consulta de ejemplo. <code>{query}</code>",
           "imageAlt": "ResultSet grande y persistente en Dory con exploración rápida, filtros y acciones de fila",
           "features": [
             {
-              "title": "Exploración de grandes resultados",
-              "description": "Carga millones de filas de resultados con desplazamiento fluido y navegación rápida, sin esperar a que se rendericen todos los datos."
+              "title": "Explora el resultado completo",
+              "description": "Obtendrás un millón de filas, cada una con un identificador y un valor de bucket entre 0 y 9. Desplázate por las filas u ordénalas por cualquiera de las dos columnas."
             },
             {
-              "title": "Filtrado, búsqueda y ordenación completas",
-              "description": "Filtra, busca, ordena y sigue analizando directamente el ResultSet sin volver a ejecutar el SQL."
+              "title": "Filtra sin volver a ejecutar SQL",
+              "description": "Filtra por bucket = 7 para ver 100.000 filas. Quita el filtro para volver al millón de filas. El filtro solo se aplica a las filas que devolvió la consulta."
             },
             {
-              "title": "Resultados persistentes para continuar",
-              "description": "Los resultados se guardan automáticamente para seguir analizando después de cerrar la pestaña o reabrir el historial."
+              "title": "Vuelve a abrir el resultado guardado",
+              "description": "Dory guarda las filas en Parquet y las consulta con DuckDB. Abre el resultado desde el historial para seguir trabajando sin consultar de nuevo la base de datos de origen."
             }
           ]
         },
@@ -391,10 +391,12 @@
       },
       "agents": {
         "label": "For Agents",
+        "metaTitle": "MCP de bases de datos para Codex y Claude Code",
+        "metaDescription": "Conecta Codex o Claude Code a tu base de datos con Dory MCP. Ejecuta SQL de solo lectura, revisa los resultados en Agent Runs y edita la consulta en Dory.",
         "hero": {
-          "title": "El workspace de datos creado para agentes de IA",
-          "description": "Ofrece a los agentes de IA acceso persistente a bases de datos, artefactos estructurados y un lugar para razonar sobre los datos.",
-          "primaryCta": "Instalar Dory MCP",
+          "title": "Revisa el SQL que ejecuta tu agente",
+          "description": "Conecta Codex o Claude Code con Dory MCP. Explora esquemas, ejecuta SQL de solo lectura y revisa los resultados en Dory.",
+          "primaryCta": "Configurar MCP en Desktop",
           "secondaryCta": "Ver Agent Runs",
           "runBadge": "Agent Run completado",
           "imageAlt": "Detalle de un Agent Run de Dory con conexión, exploración de esquema, SQL, ResultSet y hallazgos",
@@ -402,8 +404,8 @@
         },
         "context": {
           "eyebrow": "MCP con contexto del workspace",
-          "title": "Dales contexto a los agentes, no solo conexiones.",
-          "description": "Un MCP convencional ejecuta SQL y devuelve filas. Dory mantiene el trabajo actual, el esquema, el conocimiento guardado y las referencias de resultados en el mismo workspace.",
+          "title": "Empieza con una pregunta concreta",
+          "description": "Pregúntale al agente «¿Qué 100 clientes generaron más ingresos netos en los pedidos de junio tras descontar los reembolsos?». Dory guarda el esquema, el SQL y los resultados en un mismo Agent Run.",
           "temporaryLabel": "MCP de base de datos temporal",
           "temporaryResult": "Devuelve filas y pierde el contexto",
           "doryLabel": "Dory Workspace Context",
@@ -418,8 +420,8 @@
         },
         "artifacts": {
           "eyebrow": "Resultados de primera clase",
-          "title": "Los Result Sets son artefactos de IA de primera clase",
-          "description": "Los agentes no solo devuelven respuestas. Crean artefactos de datos estructurados que se pueden inspeccionar, reutilizar, visualizar y exportar.",
+          "title": "Guarda el resultado junto con su SQL",
+          "description": "Suma los reembolsos de cada pedido de junio, réstalos del importe de ese pedido y ordena a los clientes por ingresos netos. Abre el resultado guardado para ver el SQL que generó la clasificación.",
           "transientLabel": "MCP convencional",
           "lostLabel": "se pierde",
           "files": [
@@ -430,13 +432,13 @@
             { "title": "metadata / lineage", "description": "Trazabilidad hasta el SQL, la conexión y el Run de origen." }
           ],
           "createdBy": "Creado por Agent",
-          "exampleMeta": "Top 100 clientes · 10 M de pedidos analizados",
+          "exampleMeta": "Ejemplo · Los 100 clientes con más ingresos netos en junio",
           "actions": ["Abrir en Dory", "Filtrar", "Gráfico", "Exportar", "Continuar análisis"]
         },
         "runs": {
           "eyebrow": "Historial persistente",
           "title": "Cada Agent Run deja un rastro que puedes inspeccionar.",
-          "description": "Un Run reúne pasos de ejecución, fallos e intentos intermedios, SQL generado, referencias a Result Sets y hallazgos finales en un único registro legible.",
+          "description": "Abre Agent Runs para rastrear la clasificación hasta las tablas de pedidos y reembolsos. Revisa las consultas, los resultados intermedios y los intentos fallidos.",
           "features": [
             "Sigue la exploración del esquema y las llamadas a herramientas",
             "Revisa fallos e intentos intermedios de SQL",
@@ -447,8 +449,8 @@
         },
         "handoff": {
           "eyebrow": "Continuidad con humanos",
-          "title": "Del razonamiento del Agent a la colaboración humana",
-          "description": "El Agent y la persona abren el mismo SQL, ResultSet y contexto del Run. La persona puede revisar el razonamiento, editar la consulta y continuar el análisis.",
+          "title": "Comprueba cómo se calcularon los reembolsos",
+          "description": "Abre la consulta en el <client>cliente SQL</client>. Si un pedido tiene dos reembolsos, comprueba que el importe del pedido se haya contado una sola vez. Edita el SQL y vuelve a ejecutarlo para verificar la clasificación.",
           "steps": ["Análisis del Agent", "Abrir workspace", "Revisión humana", "Editar SQL", "Ajustar filtros / gráfico", "Exportar o continuar"],
           "imageAlt": "Workspace de Dory donde una persona revisa el SQL y ResultSet creados por un Agent"
         },
@@ -488,10 +490,10 @@
           "title": "Tus datos permanecen bajo tu control",
           "description": "Elige cómo acceden los agentes a los datos, qué proveedor de modelos usas y dónde se ejecuta Dory, dentro de límites explícitos.",
           "items": [
-            { "title": "SQL de solo lectura", "description": "El SQL del Agent se valida como solo lectura y se ejecuta con límites. También recomendamos cuentas de base de datos de solo lectura." },
+            { "title": "Consultas de solo lectura", "description": "La herramienta SQL de solo lectura puede guardar pestañas y resultados en Dory sin modificar los datos de origen. En producción, usa una cuenta de base de datos de solo lectura." },
             { "title": "Local o headless", "description": "Ejecuta junto a Dory Desktop, en la CLI standalone o en un entorno gestionado por ti." },
             { "title": "Tu proveedor de IA", "description": "Usa tu propio proveedor y modelo de IA para ajustarte a los requisitos de tu organización." },
-            { "title": "Límites de control independientes", "description": "Gestiona permisos de base de datos, ejecución de Dory y auditoría del proveedor de IA como capas separadas." }
+            { "title": "Límites de control independientes", "description": "Escribir en el espacio de trabajo de Dory requiere los permisos correspondientes. Revisa las consultas y acciones en Agent Runs." }
           ],
           "providerNote": "Cuando habilitas un proveedor de IA externo, se aplican sus políticas de tratamiento, retención y entrenamiento de datos."
         },
@@ -500,7 +502,7 @@
           "title": "Crea tu primer agente de datos",
           "description": "Conecta Dory MCP y deja que tu agente explore la base, ejecute análisis y conserve trabajo inspeccionable.",
           "primary": "Empezar",
-          "secondary": "Ver documentación MCP"
+          "secondary": "Conectar Dory autoalojado"
         }
       },
       "workspace": {
@@ -936,7 +938,7 @@
     "title": "Descargar Dory",
     "description": "Descargue la última versión de{product}para su máquina, instálela a través de Homebrew o abra el archivo de versión completo en GitHub.",
     "latestVersion": "Última versión",
-    "tip": "¿Necesita una transferencia rápida? Utilice la página de detección automática y deje que Dory elija el mejor instalador para este dispositivo.",
+    "tip": "Dory puede elegir el instalador para este equipo. Tras la instalación, <client>escribe tu primera consulta</client> o <agents>conecta tu agente de IA</agents>.",
     "autoDetect": "Abrir descarga de detección automática",
     "homebrewTitle": "Instalar a través de Homebrew",
     "homebrewDescription": "¿Prefieres una instalación de terminal en macOS? Utilice el barril de Dory y mantenga las actualizaciones alineadas con Homebrew.",

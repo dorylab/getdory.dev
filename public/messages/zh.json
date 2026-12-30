@@ -66,7 +66,7 @@
         "imageAlt": "Dory 电商分析知识库中展开了 GitHub、Google Drive 和 Notion 导出目录，右侧是净收入的定义和计算 SQL。"
       },
       "agent": "用你熟悉的 Agent 连接数据库。",
-      "agentText": "通过 MCP 探索表结构、执行只读 SQL。在 Dory 的 Agent Runs 中查看查询、结果和执行记录。",
+      "agentText": "通过 MCP 查看表结构、执行只读 SQL。在 Dory 的 Agent Runs 中<agents>复核 Agent 执行的查询和结果</agents>。",
       "guide": "配置 MCP",
       "stack": "连接你的数据库。",
       "clickhouse": "探索 ClickHouse 功能",
@@ -115,17 +115,17 @@
       },
       "humans": {
         "label": "SQL 客户端",
-        "title": "AI 增强的 SQL 客户端",
-        "description": "浏览数据库、编写 SQL、管理查询结果，并使用 AI 探索数据、优化查询和完成分析。",
+        "title": "处理海量数据的 SQL 客户端",
+        "description": "连接 PostgreSQL、MySQL、DuckDB 等数据库。编辑时自动补全表名和列名，查询后直接筛选结果、绘制图表。",
         "cta": {
           "label": "准备好开始下一次查询",
           "title": "用 Dory 开始你的下一次查询",
-          "description": "下载 Dory，连接真实数据库开始工作；也可以前往 GitHub 查看开源项目。",
+          "description": "在同一个工作区里编写 SQL，或<agents>复核 Agent 执行过的查询</agents>。",
           "download": "下载 Dory",
           "github": "在 GitHub 上查看"
         },
-        "metaTitle": "Dory SQL 客户端 — AI 数据库工作台",
-        "metaDescription": "使用 Dory 浏览数据库、编写和保存 SQL、重开查询历史、检查完整 ResultSet、创建图表、导出数据，并继续 Agent 的工作。",
+        "metaTitle": "Dory SQL 客户端，支持 PostgreSQL、MySQL 和 DuckDB",
+        "metaDescription": "使用 Dory 连接 PostgreSQL、MySQL、DuckDB 等数据库，按实际表结构补全 SQL。在百万行查询结果中筛选、排序和绘图，无需重复查询源数据库。",
         "workspace": {
           "completionTitle": "智能感知上下文的 SQL Editor",
           "completionDescription": "Dory 将 Monaco Editor、ANTLR4 驱动的解析器、实时连接元数据和方言感知的语言支持结合起来。建议会跟随你正在编写的语句变化，而不是来自一份固定词表。",
@@ -177,21 +177,21 @@
         },
         "results": {
           "label": "Result Set Engine",
-          "title": "百万行数据，依然流畅探索",
-          "description": "查询数百万行数据后，依然可以快速筛选、排序、搜索和分析。Dory 使用 DuckDB 与 Parquet 构建高性能结果层，让大型 Result Set 像本地数据一样流畅浏览。",
+          "title": "一次查询，探索百万行数据",
+          "description": "在本地 DuckDB 连接中选择 No limit，运行这条示例 SQL。<code>{query}</code>",
           "imageAlt": "Dory 中支持快速浏览、筛选和行操作的持久化大型 Result Set",
           "features": [
             {
-              "title": "大规模结果集浏览",
-              "description": "一次加载数百万行查询结果，保持流畅滚动和快速定位，无需等待完整数据渲染。"
+              "title": "浏览完整结果",
+              "description": "查询会生成 100 万行。每行都有一个编号和一个取值为 0 到 9 的 bucket。你可以滚动浏览，也可以按任意一列排序。"
             },
             {
-              "title": "全量筛选、搜索与排序",
-              "description": "直接在结果集上进行过滤、搜索、排序和进一步分析，无需重新执行 SQL。"
+              "title": "筛选时无需重新执行 SQL",
+              "description": "设置筛选条件 bucket = 7，就能看到 10 万行。清除筛选后会恢复到 100 万行。筛选范围仅限原查询实际返回的行。"
             },
             {
-              "title": "结果持久化，随时继续探索",
-              "description": "查询结果自动保存，即使关闭 Tab 或重新打开历史记录，也可以继续分析。"
+              "title": "重新打开已保存的结果",
+              "description": "Dory 用 Parquet 保存结果，通过 DuckDB 查询这些数据。从历史记录重新打开结果，就能继续分析，无需再次查询源数据库。"
             }
           ]
         },
@@ -391,10 +391,12 @@
       },
       "agents": {
         "label": "For Agents",
+        "metaTitle": "适用于 Codex 和 Claude Code 的数据库 MCP",
+        "metaDescription": "通过 Dory MCP 让 Codex 或 Claude Code 连接数据库，查看表结构、执行只读 SQL。在 Agent Runs 中核对结果，打开工作区继续编辑查询。",
         "hero": {
-          "title": "为 AI Agent 打造的数据工作区",
-          "description": "为 AI Agent 提供持久数据库访问、结构化产物，以及真正用于理解和推理数据的空间。",
-          "primaryCta": "安装 Dory MCP",
+          "title": "复核 Agent 执行的 SQL",
+          "description": "通过 Dory MCP 接入 Codex 或 Claude Code。让 Agent 查看表结构、执行只读查询，你随时可以打开 SQL 和结果进行核对。",
+          "primaryCta": "配置桌面端 MCP",
           "secondaryCta": "查看 Agent Runs",
           "runBadge": "已完成的 Agent Run",
           "imageAlt": "包含结论、执行步骤、ResultSet 和打开工作区操作的 Dory Agent Run 详情",
@@ -402,8 +404,8 @@
         },
         "context": {
           "eyebrow": "带工作区上下文的 MCP",
-          "title": "给 Agent 上下文，而不只是连接。",
-          "description": "数据库连接只是起点。Dory 为每个任务建立正在工作的上下文，把 Schema、SQL、结果和可复用的工作区状态保存在一起。",
+          "title": "从一个具体的问题开始",
+          "description": "让 Agent 找出六月订单中扣除退款后净收入最高的 100 位客户。Dory 会把用到的表结构、SQL 和查询结果保存在同一次 Agent Run 中。",
           "temporaryLabel": "临时数据库 MCP",
           "temporaryResult": "数据行返回聊天，然后上下文终止。",
           "doryLabel": "Dory Agent 工作流",
@@ -418,8 +420,8 @@
         },
         "artifacts": {
           "eyebrow": "一等数据产物",
-          "title": "ResultSet 是一等 AI 产物",
-          "description": "Agent 不只是返回答案。每条有价值的查询都能创建持久 ResultSet，并继续关联它的 SQL、执行上下文和工作区。",
+          "title": "把结果和生成它的 SQL 保存在一起",
+          "description": "先按订单汇总退款，从每笔六月订单的金额中扣除相应退款，再按客户净收入排名。打开保存的结果，就能查看这份排名背后的 SQL。",
           "transientLabel": "普通 MCP 的响应",
           "lostLabel": "聊天结束后丢失",
           "files": [
@@ -430,13 +432,13 @@
             { "title": "metadata / lineage", "description": "SQL、执行者、连接与父级结果" }
           ],
           "createdBy": "由 Agent 创建",
-          "exampleMeta": "前 100 位客户 · 分析了 1000 万笔订单",
+          "exampleMeta": "示例 · 六月净收入排名前 100 的客户",
           "actions": ["在 Dory 中打开", "筛选", "图表", "导出", "继续分析", "查看元数据"]
         },
         "runs": {
           "eyebrow": "持久运行历史",
           "title": "每次 Agent Run 都留下可检查的轨迹。",
-          "description": "查询、ResultSet 引用、结论、执行步骤和失败记录都保存在同一个可读 Run 中，而不是埋在 Agent 聊天记录里。",
+          "description": "打开 Agent Runs，从客户排名追溯到订单表和退款表。你可以逐条检查查询、中间结果和失败的尝试。",
           "features": [
             "检查每条查询、失败记录和中间尝试",
             "打开生成的结论与 ResultSet 引用",
@@ -447,8 +449,8 @@
         },
         "handoff": {
           "eyebrow": "交给人类继续",
-          "title": "从 Agent 推理到人类协作",
-          "description": "当人类能检查同一份上下文时，Agent 才能工作得更快。打开生成的工作区，验证 SQL、调整分析并交付结果。",
+          "title": "检查退款是否导致订单金额重复计算",
+          "description": "在 <client>SQL 客户端</client>中打开查询。如果一笔订单有两次退款，检查订单金额是否只计入了一次。修改 SQL 并重新运行，核对排名。",
           "steps": ["Agent 分析", "打开工作区", "人类检查", "编辑 SQL", "筛选或制图", "导出或继续"],
           "imageAlt": "以可编辑 SQL 工作区打开的 Dory Agent Run，包含生成的 Tab 和交接控件"
         },
@@ -497,10 +499,10 @@
           "title": "你的数据始终由你控制",
           "description": "由你决定 Dory 在哪里运行、Agent 可以使用哪些凭据，以及哪个 AI Provider 会接收上下文。",
           "items": [
-            { "title": "强制只读 SQL", "description": "Agent SQL 会经过只读校验；生产环境仍应使用数据库只读凭据作为最终边界。" },
+            { "title": "只读查询源数据库", "description": "只读 SQL 工具可以在 Dory 中保存标签页和结果，不会修改源数据。连接生产库时请使用只读数据库账号。" },
             { "title": "本地或自托管", "description": "可在 Agent 旁、Desktop、本地 Headless 容器或自己的 Dory Web 部署中运行。" },
             { "title": "自带模型", "description": "选择组织级 AI Provider、模型、Endpoint，或自托管的兼容服务。" },
-            { "title": "分级权限与审计", "description": "分离 read、write 与 AI Scope，并保留 Agent Run 和 SQL 执行轨迹。" }
+            { "title": "分级权限与审计", "description": "写入 Dory 工作区需要相应权限。你可以在 Agent Runs 中查看执行过的查询和操作。" }
           ],
           "providerNote": "启用第三方 AI Provider 后，Prompt、Schema 上下文、SQL、结果或相关元数据可能会按照该 Provider 的条款与隐私政策进行处理。"
         },
@@ -509,7 +511,7 @@
           "title": "构建你的第一个数据 Agent",
           "description": "连接一个数据库、检查 Schema、运行只读分析，然后在 Dory 中打开完成的工作。",
           "primary": "开始使用",
-          "secondary": "查看 MCP 文档"
+          "secondary": "连接自部署的 Dory"
         }
       },
       "workspace": {
@@ -945,7 +947,7 @@
     "title": "下载 Dory",
     "description": "下载适合你设备的最新 {product}，通过 Homebrew 安装，或前往 GitHub 查看完整发布归档。",
     "latestVersion": "最新版本",
-    "tip": "如果你希望系统自动判断设备平台，也可以使用自动识别下载页。",
+    "tip": "让 Dory 自动选择适合这台设备的安装包。安装后，试着<client>编写第一条 SQL</client> 或<agents>接入你的 AI Agent</agents>。",
     "autoDetect": "打开自动识别下载页",
     "homebrewTitle": "通过 Homebrew 安装",
     "homebrewDescription": "如果你更习惯在 macOS 终端里安装，可以直接使用 Dory 的 Homebrew cask。",

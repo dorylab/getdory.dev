@@ -215,7 +215,7 @@ export default async function BlogPostPage({
           </div>
         </article>
       </main>
-      <FooterSection locale={locale} />
+      <FooterSection locale={locale} availableLocales={blogSlug ? getBlogLocales(blogSlug) : locales} />
     </MarketingLayout>
   );
 }

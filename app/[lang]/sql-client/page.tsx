@@ -1,7 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import type { StaticImageData } from "next/image";
 import { getTranslations } from "next-intl/server";
 
 import { buttonVariants } from "@/components/landing/variants";
@@ -27,6 +26,8 @@ import LargeResultSetPreview from "@/public/large-resultset-2.png";
 type PageProps = { params: Promise<{ lang: string }> };
 type TextItem = { title: string; description: string };
 
+const sampleQuery = "SELECT i, i % 10 AS bucket FROM range(1000000) AS t(i);";
+
 const aiWorkflowItems = [
   { key: "ask", image: AskPreview },
   { key: "actions", image: ActionsPreview },
@@ -47,42 +48,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: { title, description, images: [image] },
     twitter: { card: "summary_large_image", title, description, images: [image.url] },
   };
-}
-
-function ProductFrame({
-  src,
-  alt,
-  className,
-  width = 3024,
-  height = 1730,
-  priority = false,
-}: {
-  src: StaticImageData | string;
-  alt: string;
-  className?: string;
-  width?: number;
-  height?: number;
-  priority?: boolean;
-}) {
-  return (
-    <div
-      className={cn(
-        "overflow-hidden rounded-[20px] border border-black/10 bg-[#11100f] p-1.5 shadow-[0_28px_90px_rgba(16,16,15,0.16)] dark:border-white/12 dark:shadow-[0_28px_90px_rgba(0,0,0,0.42)]",
-        className,
-      )}
-    >
-      <Image
-        src={src}
-        alt={alt}
-        width={width}
-        height={height}
-        priority={priority}
-        unoptimized
-        sizes="(max-width: 768px) 100vw, (max-width: 1280px) 90vw, 1280px"
-        className="h-auto w-full rounded-[15px]"
-      />
-    </div>
-  );
 }
 
 export default async function SqlClientPage({ params }: PageProps) {
@@ -116,25 +81,28 @@ export default async function SqlClientPage({ params }: PageProps) {
                 {t("agentHome.humans.description")}
               </p>
             </div>
-            <ProductFrame
-              src={HeroPreview}
-              alt={t("agentHome.hero.imageAlt")}
-              priority
-              className="relative mt-10 md:mt-12"
-            />
+            <div className="relative mt-10 overflow-hidden rounded-[20px] border border-black/10 bg-[#11100f] p-1.5 shadow-[0_28px_90px_rgba(16,16,15,0.16)] md:mt-12 dark:border-white/12 dark:shadow-[0_28px_90px_rgba(0,0,0,0.42)]">
+              <Image
+                src={HeroPreview}
+                alt={t("agentHome.hero.imageAlt")}
+                preload
+                sizes="(max-width: 639px) calc(100vw - 46px), (max-width: 1279px) 93vw, 1186px"
+                className="h-auto w-full rounded-[15px]"
+              />
+            </div>
           </header>
 
           <section className="border-b border-dory-line py-16 md:py-24">
             <div className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center lg:gap-12">
               <div>
-                <h3
+                <h2
                   className={cn(
                     "max-w-xl text-[clamp(2rem,3vw,2.75rem)] leading-[1.1] font-medium tracking-[-0.03em] text-balance",
                     isCjk && "text-[clamp(1.875rem,2.8vw,2.5rem)] leading-[1.16] tracking-[-0.025em]",
                   )}
                 >
                   {t("agentHome.humans.workspace.completionTitle")}
-                </h3>
+                </h2>
                 <p className="mt-4 max-w-xl text-base leading-7 text-pretty text-dory-muted">
                   {t("agentHome.humans.workspace.completionDescription")}
                 </p>
@@ -146,7 +114,7 @@ export default async function SqlClientPage({ params }: PageProps) {
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <div>
-                        <h4 className="text-sm font-medium tracking-[-0.01em]">{item.title}</h4>
+                        <h3 className="text-sm font-medium tracking-[-0.01em]">{item.title}</h3>
                         <p className="mt-1.5 text-sm leading-6 text-dory-muted">{item.description}</p>
                       </div>
                     </article>
@@ -157,7 +125,6 @@ export default async function SqlClientPage({ params }: PageProps) {
               <PaintedProductFrame
                 src={AutoCompletePreview}
                 alt={t("agentHome.humans.workspace.completionImageAlt")}
-                priority
                 sizes="(max-width: 1023px) calc(100vw - 72px), 700px"
               />
             </div>
@@ -178,7 +145,10 @@ export default async function SqlClientPage({ params }: PageProps) {
                   {t("agentHome.humans.results.title")}
                 </h2>
                 <p className="mt-4 max-w-xl text-base leading-7 text-pretty text-dory-muted">
-                  {t("agentHome.humans.results.description")}
+                  {t.rich("agentHome.humans.results.description", {
+                    query: sampleQuery,
+                    code: (text) => <code className="block font-mono text-sm select-all">{text}</code>,
+                  })}
                 </p>
 
                 <div className="mt-8 border-t border-dory-line">
@@ -442,7 +412,9 @@ export default async function SqlClientPage({ params }: PageProps) {
                   {t("agentHome.humans.cta.title")}
                 </h2>
                 <p className="mt-7 max-w-2xl text-base leading-7 text-[#171615]/62 md:text-lg md:leading-8 dark:text-[#f7f1e8]/62">
-                  {t("agentHome.humans.cta.description")}
+                  {t.rich("agentHome.humans.cta.description", {
+                    agents: (text) => <Link href="/for-agents" className="underline decoration-current/40 underline-offset-4 hover:decoration-current">{text}</Link>,
+                  })}
                 </p>
               </div>
 

@@ -42,7 +42,7 @@ Un buen cliente de bases de datos debe hacer más que abrir un connection string
 
 ## 1. Dory
 
-[Dory](https://getdory.dev/) es un espacio de trabajo de datos AI-native y un cliente de bases de datos creado para SQL, exploración de schema, resultados, gráficos y análisis asistido por IA en un solo flujo.
+Dory es un espacio de trabajo de datos AI-native y un [cliente de bases de datos](/es/sql-client) creado para SQL, exploración de schema, resultados, gráficos y análisis asistido por IA en un solo flujo.
 
 Dory soporta ClickHouse, PostgreSQL, Neon, MySQL, MariaDB, SQL Server, Oracle, SQLite, DuckDB, MotherDuck y configuraciones de bases de datos cloud. Después de crear una conexión, puedes navegar bases y schemas en Explorer, escribir SQL en SQL Console, inspeccionar tablas de resultados, crear gráficos, guardar consultas reutilizables y pedir ayuda a la IA con contexto de schema.
 
