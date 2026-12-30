@@ -299,7 +299,8 @@ async function getRemoteReleaseNotes(locale: Language): Promise<BlogPost[]> {
   try {
     const files = await fetchReleaseNoteIndex();
 
-    return Promise.all(
+    // Keep local posts available if a release body fails after the index loads.
+    return await Promise.all(
       files
         .filter(
           (item) =>

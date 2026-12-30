@@ -66,7 +66,7 @@
         "imageAlt": "Dory のコマース分析用ナレッジ。GitHub、Google Drive、Notion エクスポートの各フォルダーと、純収益の定義および計算用 SQL が表示されています。"
       },
       "agent": "いつものエージェントを接続。",
-      "agentText": "MCP でスキーマを調べ、読み取り専用の SQL を実行できます。クエリや結果、実行履歴は Dory の Agent Runs で確認できます。",
+      "agentText": "MCP 経由でスキーマを調べ、読み取り専用の SQL を実行できます。Dory の Agent Runs で<agents>エージェントのクエリと結果を確認</agents>できます。",
       "guide": "MCP を設定",
       "stack": "データベースを接続。",
       "clickhouse": "ClickHouse の機能を見る",
@@ -115,17 +115,17 @@
       },
       "humans": {
         "label": "SQL クライアント",
-        "title": "AI 搭載の SQL クライアント",
-        "description": "データベースの閲覧、SQL の作成、クエリ結果の管理に加え、AI を使ってデータを探索し、クエリを最適化して分析を完了できます。",
+        "title": "大規模データ向け SQL クライアント",
+        "description": "PostgreSQL、MySQL、DuckDB などに接続。入力中にテーブル名や列名の候補が表示され、取得した行をそのまま絞り込んだりグラフにしたりできます。",
         "cta": {
           "label": "次のクエリを始める準備はできましたか？",
           "title": "次のクエリを Dory で始めよう。",
-          "description": "Dory をダウンロードして実際のデータベースで作業するか、GitHub でオープンソースプロジェクトをご覧ください。",
+          "description": "同じワークスペースで自分の SQL を書いたり、<agents>エージェントが実行したクエリを確認</agents>したりできます。",
           "download": "Dory をダウンロード",
           "github": "GitHub で見る"
         },
-        "metaTitle": "Dory SQL クライアント — AI 搭載のデータベースワークスペース",
-        "metaDescription": "Dory でデータベースを参照し、SQL を作成・保存し、クエリ履歴を開き直し、完全な ResultSet の確認、チャート作成、エクスポート、Agent との引き継ぎを行えます。",
+        "metaTitle": "PostgreSQL、MySQL、DuckDB 対応の SQL クライアント Dory",
+        "metaDescription": "PostgreSQL、MySQL、DuckDB などのスキーマに合わせて SQL を補完。クエリを再実行せずに、数百万行の結果を絞り込み、並べ替え、グラフ化できます。",
         "workspace": {
           "completionTitle": "コンテキストを理解する SQL エディター",
           "completionDescription": "Dory は Monaco Editor、ANTLR4 ベースのパーサー、接続先のライブメタデータ、方言を意識した言語サポートを組み合わせています。固定の単語リストではなく、記述中のステートメントに合わせて候補が変化します。",
@@ -177,21 +177,21 @@
         },
         "results": {
           "label": "Result Set Engine",
-          "title": "数百万行でも、滑らかに探索",
-          "description": "数百万行をクエリした後も、高速なフィルター、並べ替え、検索、分析を続けられます。Dory は DuckDB と Parquet で高性能な結果レイヤーを構築し、大規模な ResultSet をローカルデータのように滑らかに閲覧できます。",
+          "title": "一度のクエリで 100 万行を分析",
+          "description": "ローカルの DuckDB に接続し、行数の上限を No limit に設定して、次の SQL を実行します。<code>{query}</code>",
           "imageAlt": "高速な閲覧、フィルター、行操作に対応した Dory の永続的な大規模 ResultSet",
           "features": [
             {
-              "title": "大規模な結果セットの閲覧",
-              "description": "数百万行のクエリ結果を読み込み、全データの描画を待たずに滑らかなスクロールと素早い移動を維持します。"
+              "title": "結果全体を閲覧",
+              "description": "100 万行が返ります。各行には ID と 0 から 9 までの bucket があります。スクロールして確認したり、どちらの列でも並べ替えたりできます。"
             },
             {
-              "title": "結果全体のフィルター、検索、並べ替え",
-              "description": "SQL を再実行せず、結果セット上で直接フィルター、検索、並べ替え、追加分析を行えます。"
+              "title": "SQL を再実行せずに絞り込む",
+              "description": "bucket = 7 で絞り込むと 10 万行が表示されます。フィルターを解除すると 100 万行に戻ります。対象は元のクエリが返した行だけです。"
             },
             {
-              "title": "結果を永続化し、いつでも再開",
-              "description": "クエリ結果は自動保存され、タブを閉じたり履歴を開き直したりしても分析を続けられます。"
+              "title": "保存した結果を開き直す",
+              "description": "Dory は結果を Parquet に保存し、DuckDB で処理します。履歴から開けば、元のデータベースに再度問い合わせずに分析を続けられます。"
             }
           ]
         },
@@ -391,10 +391,12 @@
       },
       "agents": {
         "label": "For Agents",
+        "metaTitle": "Codex と Claude Code 向けのデータベース MCP",
+        "metaDescription": "Dory MCP で Codex や Claude Code をデータベースに接続。読み取り専用の SQL を実行し、Agent Runs で結果を確認して、ワークスペースでクエリを編集できます。",
         "hero": {
-          "title": "AI エージェントのために作られたデータワークスペース",
-          "description": "AI エージェントに、永続的なデータベースアクセス、構造化された成果物、そしてデータを考察する場所を提供します。",
-          "primaryCta": "Dory MCP をインストール",
+          "title": "エージェントが実行した SQL を確認",
+          "description": "Dory MCP で Codex や Claude Code を接続。エージェントがスキーマを調べて読み取り専用の SQL を実行したら、Dory で結果を確認できます。",
+          "primaryCta": "デスクトップで MCP を設定",
           "secondaryCta": "Agent Runs を見る",
           "runBadge": "完了した Agent Run",
           "imageAlt": "接続、スキーマ探索、SQL、ResultSet、知見を表示する Dory Agent Run の詳細画面",
@@ -402,8 +404,8 @@
         },
         "context": {
           "eyebrow": "ワークスペース文脈を持つ MCP",
-          "title": "接続だけでなく、文脈をエージェントへ。",
-          "description": "一般的な MCP は SQL を実行して行を返します。Dory は現在の作業、スキーマ、保存済みの知識、結果の参照を同じワークスペースに保ちます。",
+          "title": "具体的な質問から始める",
+          "description": "「6 月の注文で、返金を引いた純売上高が最も高い顧客の上位 100 名は？」と尋ねてみましょう。Dory はスキーマ、SQL、結果を 1 件の Agent Run にまとめます。",
           "temporaryLabel": "一時的なデータベース MCP",
           "temporaryResult": "行を返して文脈を失う",
           "doryLabel": "Dory Workspace Context",
@@ -418,8 +420,8 @@
         },
         "artifacts": {
           "eyebrow": "第一級の出力",
-          "title": "ResultSet は第一級の AI 成果物です",
-          "description": "エージェントは答えを返すだけではありません。確認、再利用、可視化、エクスポートができる構造化されたデータ成果物を作成します。",
+          "title": "結果と SQL を一緒に保存",
+          "description": "6 月の注文ごとに返金額を合計し、各注文の金額から差し引いて、顧客を純売上高の順に並べます。保存した結果を開けば、順位を計算した SQL も確認できます。",
           "transientLabel": "一般的な MCP",
           "lostLabel": "失われる",
           "files": [
@@ -430,13 +432,13 @@
             { "title": "metadata / lineage", "description": "生成元の SQL、接続、Run への追跡情報。" }
           ],
           "createdBy": "Agent が作成",
-          "exampleMeta": "上位 100 顧客 · 1,000 万件の注文を分析",
+          "exampleMeta": "例 · 6 月の純売上高で上位 100 名の顧客",
           "actions": ["Dory で開く", "フィルター", "チャート", "エクスポート", "分析を継続"]
         },
         "runs": {
           "eyebrow": "永続的な Run 履歴",
           "title": "すべての Agent Run に、確認可能な履歴が残ります。",
-          "description": "Run は実行ステップ、失敗や中間の試行、生成 SQL、ResultSet 参照、最終的な知見をひとつの読みやすい記録にまとめます。",
+          "description": "Agent Runs を開くと、顧客ランキングから注文テーブルと返金テーブルまでさかのぼり、各クエリや途中の結果、失敗した処理を確認できます。",
           "features": [
             "スキーマ探索とツール呼び出しを追跡",
             "失敗と中間の SQL 試行を確認",
@@ -447,8 +449,8 @@
         },
         "handoff": {
           "eyebrow": "人との引き継ぎ",
-          "title": "Agent の推論から、人との共同作業へ",
-          "description": "Agent と人が、同じ SQL、ResultSet、Run の文脈を開きます。人は推論を確認し、クエリを編集し、次の分析を続けられます。",
+          "title": "返金の集計方法を確認",
+          "description": "<client>SQL クライアント</client>でクエリを開きます。1 件の注文に返金が 2 回あっても、注文金額が二重に計上されていないか確認します。SQL を修正して再実行し、順位を確かめましょう。",
           "steps": ["Agent の分析", "ワークスペースを開く", "人が確認", "SQL を編集", "フィルター / チャートを調整", "エクスポートまたは継続"],
           "imageAlt": "Agent が生成した SQL と ResultSet を人が確認できる Dory ワークスペース"
         },
@@ -488,10 +490,10 @@
           "title": "データはあなたの管理下に",
           "description": "エージェントのデータアクセス、モデルプロバイダー、実行環境を、明確な境界の中で選択できます。",
           "items": [
-            { "title": "読み取り専用 SQL の強制", "description": "Agent の SQL は読み取り専用として検証され、実行は有界です。データベース側でも読み取り専用アカウントを推奨します。" },
+            { "title": "読み取り専用のクエリ", "description": "読み取り専用 SQL ツールは元のデータを変更せず、タブや結果を Dory に保存できます。本番環境では読み取り専用のデータベースアカウントをお使いください。" },
             { "title": "ローカルまたはヘッドレス", "description": "Dory Desktop の近く、スタンドアロン CLI、または自分で管理する環境で実行できます。" },
             { "title": "AI プロバイダーを選択", "description": "自分の AI プロバイダーとモデルを使い、組織の要件に合わせられます。" },
-            { "title": "独立した制御境界", "description": "データベース権限、Dory の実行、AI プロバイダーの監査を別々のレイヤーとして管理できます。" }
+            { "title": "独立した制御境界", "description": "Dory のワークスペースへの書き込みには対応する権限が必要です。実行したクエリや操作は Agent Runs で確認できます。" }
           ],
           "providerNote": "第三者の AI プロバイダーを有効にした場合、そのプロバイダーのデータ処理、保持、トレーニングに関するポリシーが適用されます。"
         },
@@ -500,7 +502,7 @@
           "title": "最初のデータエージェントを作る",
           "description": "Dory MCP を接続し、エージェントにデータベース探索、分析、確認可能な作業の保存を任せましょう。",
           "primary": "始める",
-          "secondary": "MCP ドキュメントを見る"
+          "secondary": "セルフホスト版の Dory に接続"
         }
       },
       "workspace": {
@@ -936,7 +938,7 @@
     "title": "ダウンロード",
     "description": "ご使用のマシン用の最新の{product}ビルドをダウンロードするか、Homebrew 経由でインストールするか、GitHub で完全なリリース アーカイブを開きます。",
     "latestVersion": "最新バージョン",
-    "tip": "代わりに素早いハンドオフが必要ですか?自動検出ページを使用して、Dory にこのデバイスに最適なインストーラーを選択させます。",
+    "tip": "この端末に合うインストーラーを自動で選べます。インストール後は<client>最初の SQL を書く</client>か、<agents>AI エージェントを接続</agents>してみましょう。",
     "autoDetect": "自動検出ダウンロードを開く",
     "homebrewTitle": "Homebrew 経由でインストールする",
     "homebrewDescription": "macOS にターミナルをインストールしたいですか? Dory Cask を使用して、Homebrew に合わせて更新を維持してください。",

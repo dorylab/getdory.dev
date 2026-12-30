@@ -15,7 +15,7 @@ Agents are now entering that workflow. They can understand a question, explore a
 
 That is the problem Dory is built to solve.
 
-Dory is an AI-native SQL client for humans and agents. It works as an everyday SQL workspace for developers, analysts, and data engineers, while also serving as a database work layer for agents such as Codex CLI and Claude Code through MCP.
+Dory is an [AI-native SQL client](/sql-client) for humans and agents. It works as an everyday SQL workspace for developers, analysts, and data engineers, while also serving as a database work layer for agents such as Codex CLI and Claude Code through MCP.
 
 Unlike a plain database MCP server, Dory does more than execute a query and return the output. It turns agent activity into a real, editable SQL workspace. A human can open the SQL tabs created by an agent, inspect the exact statements and ResultSets, review filters and charts, correct a query, and continue from the same context.
 
@@ -27,7 +27,7 @@ We need to know which tables an agent used, how it interpreted the columns, what
 
 When that process exists only in a chat transcript, people are forced to copy content between an agent, a database tool, and a document. Execution context is easily lost, results drift away from the SQL that produced them, and the next person has to reconstruct the analysis from scratch.
 
-Dory organizes this work in an Agent Run: a durable context for a database task that can contain connection context, schema exploration, SQL tabs, query results, charts, Saved Queries, and an execution timeline. An agent can begin there, and a human can open the same workspace and take over at any point.
+Dory organizes this work in an [Agent Run](/for-agents): a durable context for a database task that can contain connection context, schema exploration, SQL tabs, query results, charts, Saved Queries, and an execution timeline. An agent can begin there, and a human can open the same workspace and take over at any point.
 
 The output is no longer a message that cannot be continued. It is a piece of work that can be inspected, edited, and reused.
 

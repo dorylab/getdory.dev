@@ -79,7 +79,7 @@ El renderizado virtualizado puede hacer más fluido el desplazamiento por una ta
 
 Filtrar u ordenar millones de filas en la memoria del navegador seguiría siendo lento y consumiría muchos recursos.
 
-Por eso Dory ejecuta estas operaciones mediante DuckDB.
+Por eso el [cliente SQL de Dory](/es/sql-client) ejecuta estas operaciones mediante DuckDB.
 
 Cuando filtras, buscas u ordenas un resultado grande, Dory no transfiere primero todo el conjunto de datos al navegador. DuckDB ejecuta la operación directamente sobre el ResultSet respaldado por Parquet, y Dory devuelve únicamente la página de datos necesaria para la vista actual.
 

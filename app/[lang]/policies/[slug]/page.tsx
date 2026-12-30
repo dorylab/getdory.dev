@@ -134,7 +134,7 @@ export default async function PolicyPage({
           </div>
         </article>
       </main>
-      <FooterSection locale={locale} />
+      <FooterSection locale={locale} availableLocales={[defaultLanguage]} />
     </MarketingLayout>
   );
 }

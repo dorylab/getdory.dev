@@ -1,5 +1,6 @@
 import { defineI18nUI } from 'fumadocs-ui/i18n';
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import Image from 'next/image';
 
 import Github from '@/components/logos/github';
 import { docsHref, docsSplit, siteHref } from '@/lib/docs-url';
@@ -100,9 +101,11 @@ export function baseOptions(locale: string, docs = false): BaseLayoutProps {
       url: productHref(localePrefix || '/'),
       title: (
         <span className="flex items-center gap-2 font-semibold">
-          <img
+          <Image
             src="/logo.png"
             alt="Dory"
+            width={32}
+            height={32}
             className="h-8 w-8 object-contain"
           />
           Dory

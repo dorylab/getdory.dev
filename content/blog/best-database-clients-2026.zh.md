@@ -42,7 +42,7 @@ description: "对比 2026 年值得关注的数据库客户端与 SQL GUI 工具
 
 ## 1. Dory
 
-[Dory](https://getdory.dev/) 是一个 AI 原生数据工作区，也是一个面向 SQL、schema 探索、结果分析、图表和 AI 辅助分析的数据库客户端。
+Dory 是一个 AI 原生数据工作区，也是一个面向 SQL、schema 探索、结果分析、图表和 AI 辅助分析的[数据库客户端](/zh/sql-client)。
 
 Dory 支持 ClickHouse、PostgreSQL、Neon、MySQL、MariaDB、SQL Server、Oracle、SQLite、DuckDB、MotherDuck 和云数据库配置。创建连接后，你可以在 Explorer 中浏览数据库和 schema，在 SQL Console 中写 SQL，查看结果表，创建图表，保存可复用查询，并让 AI 基于 schema 上下文提供帮助。
 

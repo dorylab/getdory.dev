@@ -28,7 +28,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import type { StaticImageData } from "next/image";
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 
 import { buttonVariants } from "@/components/landing/variants";
@@ -57,12 +57,14 @@ function ProductFrame({
   src,
   alt,
   className,
-  priority = false,
+  preload = false,
+  sizes = "(max-width: 639px) calc(100vw - 46px), (max-width: 1319px) 93vw, 1226px",
 }: {
   src: StaticImageData | string;
   alt: string;
   className?: string;
-  priority?: boolean;
+  preload?: boolean;
+  sizes?: string;
 }) {
   return (
     <div
@@ -76,9 +78,8 @@ function ProductFrame({
         alt={alt}
         width={3024}
         height={1730}
-        priority={priority}
-        unoptimized
-        sizes="(max-width: 768px) 100vw, (max-width: 1280px) 92vw, 1280px"
+        preload={preload}
+        sizes={sizes}
         className="h-auto w-full rounded-[15px]"
       />
     </div>
@@ -102,7 +103,7 @@ function SectionHeading({
 }: {
   eyebrow: string;
   title: string;
-  description: string;
+  description: ReactNode;
   className?: string;
 }) {
   return (
@@ -162,7 +163,7 @@ export default async function ForAgentsPage({ params }: PageProps) {
               </div>
               <div className="flex flex-col gap-3 lg:items-stretch lg:pb-2">
                 <Link
-                  href={docsLinkHref(lang, "/docs/agents/mcp-setup")}
+                  href={docsLinkHref(lang, "/docs/agents/mcp-setup#desktop-mcp")}
                   className={cn(buttonVariants(), "min-h-11 justify-between gap-3 px-4 motion-reduce:transition-none")}
                 >
                   {t("agentHome.agents.hero.primaryCta")}
@@ -189,7 +190,7 @@ export default async function ForAgentsPage({ params }: PageProps) {
               <ProductFrame
                 src="/images/agent-runs/agent-run-detail.png"
                 alt={t("agentHome.agents.hero.imageAlt")}
-                priority
+                preload
               />
               <div className="mt-4 flex flex-col gap-2 text-sm text-dory-muted sm:flex-row sm:items-center sm:justify-between">
                 <p>{t("agentHome.agents.hero.imageCaption")}</p>
@@ -239,7 +240,7 @@ export default async function ForAgentsPage({ params }: PageProps) {
                   </p>
                   <Workflow className="size-5 text-[#d9c48b]" />
                 </div>
-                <div className="mt-8 grid items-stretch gap-3 lg:grid-cols-[132px_20px_minmax(0,1fr)_20px_132px]">
+                <div className="mt-8 grid items-stretch gap-3 lg:grid-cols-[max-content_20px_minmax(0,1fr)_20px_max-content] xl:grid-cols-[132px_20px_minmax(0,1fr)_20px_132px]">
                   <div className="flex min-h-14 items-center justify-center gap-2 border border-white/12 bg-white/[0.035] px-4 text-sm font-medium">
                     <Bot className="size-4" />
                     Agent
@@ -257,7 +258,7 @@ export default async function ForAgentsPage({ params }: PageProps) {
                       {contextItems.map((item, index) => {
                         const ContextIcon = contextIcons[index] ?? FileStack;
                         return (
-                          <div key={item.title} className="min-h-24 bg-[#171615] p-3.5">
+                          <div key={item.title} className="min-h-24 bg-[#171615] p-3.5 lg:max-xl:px-2">
                             <ContextIcon className="size-4 text-[#9f9a91]" />
                             <h3 className="mt-4 text-sm font-medium">{item.title}</h3>
                             <p className="mt-1 text-xs leading-5 text-[#9f9a91]">{item.description}</p>
@@ -384,7 +385,11 @@ export default async function ForAgentsPage({ params }: PageProps) {
                   ))}
                 </div>
               </div>
-              <ProductFrame src="/images/agent-runs/agent-runs-list.png" alt={t("agentHome.agents.runs.imageAlt")} />
+              <ProductFrame
+                src="/images/agent-runs/agent-runs-list.png"
+                alt={t("agentHome.agents.runs.imageAlt")}
+                sizes="(max-width: 1023px) 93vw, (max-width: 1319px) 57vw, 750px"
+              />
             </div>
           </section>
 
@@ -392,7 +397,9 @@ export default async function ForAgentsPage({ params }: PageProps) {
             <SectionHeading
               eyebrow={t("agentHome.agents.handoff.eyebrow")}
               title={t("agentHome.agents.handoff.title")}
-              description={t("agentHome.agents.handoff.description")}
+              description={t.rich("agentHome.agents.handoff.description", {
+                client: (text) => <Link href="/sql-client" className="underline decoration-current/40 underline-offset-4 hover:decoration-current">{text}</Link>,
+              })}
             />
 
             <ol className="mt-10 grid border-y border-dory-line sm:grid-cols-2 lg:grid-cols-6">
@@ -562,7 +569,7 @@ export default async function ForAgentsPage({ params }: PageProps) {
                     <ArrowRight className="size-4" />
                   </Link>
                   <Link
-                    href={docsLinkHref(lang, "/docs/agents/mcp-setup")}
+                    href={docsLinkHref(lang, "/docs/agents/mcp-setup#hosted-dory-bridge")}
                     className="inline-flex min-h-12 items-center justify-between gap-3 border border-white/16 px-4 text-sm font-medium text-[#f7f1e8] transition-colors hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f7f1e8] motion-reduce:transition-none"
                   >
                     {t("agentHome.agents.cta.secondary")}

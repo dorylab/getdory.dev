@@ -13,7 +13,7 @@ const images = {
   home: { size: workspaceSize, version: 'sql-workspace-v5' },
   download: { size: workspaceSize, version: 'desktop-download-v2' },
   blog: { size: standardSize, version: '' },
-  'for-agents': { size: standardSize, version: '20260807-agent-workspace' }
+  'for-agents': { size: standardSize, version: 'database-mcp-v1' }
 } satisfies Record<MarketingOgPage, { size: typeof standardSize; version: string }>;
 
 const homeTitles: Partial<Record<Language, string>> = {
@@ -67,8 +67,8 @@ export async function getMarketingOgContent(
     const t = await getTranslations({ locale: lang, namespace: 'landing' });
 
     return {
-      title: t('agentHome.agents.hero.title'),
-      description: t('agentHome.agents.hero.description'),
+      title: t('agentHome.agents.metaTitle'),
+      description: t('agentHome.agents.metaDescription'),
       site: siteName,
       label: 'For Agents',
       tone: 'default' as const

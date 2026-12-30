@@ -42,7 +42,7 @@ A strong database client should do more than open a connection string. Before ch
 
 ## 1. Dory
 
-[Dory](https://getdory.dev/) is an AI-native data workspace and database client built for SQL, schema exploration, results, charts, and AI-assisted analysis in one workflow.
+Dory is an AI-native data workspace and [database client](/sql-client) built for SQL, schema exploration, results, charts, and AI-assisted analysis in one workflow.
 
 Dory supports ClickHouse, PostgreSQL, Neon, MySQL, MariaDB, SQL Server, Oracle, SQLite, DuckDB, MotherDuck, and cloud database setups. After creating a connection, you can browse databases and schemas in Explorer, write SQL in SQL Console, inspect result tables, create charts, save reusable queries, and ask AI for help with schema context.
 

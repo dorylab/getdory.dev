@@ -15,7 +15,7 @@ Ahora los agentes también están entrando en ese flujo de trabajo. Pueden compr
 
 Ese es el problema que Dory quiere resolver.
 
-Dory es un cliente SQL AI-native para personas y agentes. Funciona como espacio de trabajo SQL cotidiano para desarrolladores, analistas e ingenieros de datos, y también como capa de trabajo con bases de datos para agentes como Codex CLI y Claude Code a través de MCP.
+Dory es un [cliente SQL AI-native](/es/sql-client) para personas y agentes. Funciona como espacio de trabajo SQL cotidiano para desarrolladores, analistas e ingenieros de datos, y también como capa de trabajo con bases de datos para agentes como Codex CLI y Claude Code a través de MCP.
 
 A diferencia de un servidor MCP de bases de datos convencional, Dory no se limita a ejecutar una consulta y devolver su resultado. Convierte la actividad del agente en un espacio de trabajo SQL real y editable. Una persona puede abrir las pestañas SQL creadas por el agente, examinar las sentencias y los ResultSets exactos, revisar filtros y gráficos, corregir una consulta y continuar desde el mismo contexto.
 
@@ -27,7 +27,7 @@ Necesitamos saber qué tablas utilizó el agente, cómo interpretó las columnas
 
 Cuando todo ese proceso existe únicamente en un historial de chat, las personas se ven obligadas a copiar contenido entre el agente, una herramienta de base de datos y un documento. El contexto de ejecución se pierde con facilidad, los resultados se separan del SQL que los generó y la siguiente persona tiene que reconstruir el análisis desde cero.
 
-Dory organiza este trabajo en un Agent Run: un contexto persistente para una tarea de base de datos que puede incluir la conexión, la exploración del esquema, pestañas SQL, resultados, gráficos, Saved Queries y una línea de tiempo de ejecución. Un agente puede empezar allí y una persona puede abrir el mismo espacio de trabajo y tomar el control en cualquier momento.
+Dory organiza este trabajo en un [Agent Run](/es/for-agents): un contexto persistente para una tarea de base de datos que puede incluir la conexión, la exploración del esquema, pestañas SQL, resultados, gráficos, Saved Queries y una línea de tiempo de ejecución. Un agente puede empezar allí y una persona puede abrir el mismo espacio de trabajo y tomar el control en cualquier momento.
 
 El resultado deja de ser un mensaje sin continuidad. Se convierte en un trabajo que se puede inspeccionar, editar y reutilizar.
 

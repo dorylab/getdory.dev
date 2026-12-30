@@ -10,6 +10,7 @@ interface FooterProps {
   className?: string;
   locale?: string;
   docs?: boolean;
+  availableLocales?: Language[];
 }
 
 type FooterColumn = {
@@ -82,7 +83,12 @@ const footerColumns: FooterColumn[] = [
   },
 ];
 
-export default async function FooterSection({ className, locale: localeProp, docs = false }: FooterProps) {
+export default async function FooterSection({
+  className,
+  locale: localeProp,
+  docs = false,
+  availableLocales,
+}: FooterProps) {
   const requestedLocale = localeProp ?? await getLocale();
   const locale = locales.includes(requestedLocale as Language)
     ? (requestedLocale as Language)
@@ -136,12 +142,14 @@ export default async function FooterSection({ className, locale: localeProp, doc
 
           <div className="flex flex-wrap items-center gap-2 sm:justify-end">
             <a href="https://siftfox.com/tool/dory" target="_blank">
-              <img src="https://siftfox.com/badges/live-light.svg" alt="Live on SiftFox" width="168" height="56" />
+              <img src="https://siftfox.com/badges/live-light.svg" alt="Live on SiftFox" width="168" height="56" loading="lazy" />
             </a>
             <a href="https://newtoolsweekly.com/tool/dory" target="_blank" title="Ranked on NewToolsWeekly">
-              <img src="https://newtoolsweekly.com/badge/ranked-light.svg" alt="Ranked on NewToolsWeekly" width="258" height="56" />
+              <img src="https://newtoolsweekly.com/badge/ranked-light.svg" alt="Ranked on NewToolsWeekly" width="258" height="56" loading="lazy" />
             </a>
-            {isI18nEnabled ? <LanguageSwitcher onDocsHost={docs && docsSplit} /> : null}
+            {isI18nEnabled ? (
+              <LanguageSwitcher onDocsHost={docs && docsSplit} availableLocales={availableLocales} />
+            ) : null}
           </div>
         </div>
       </div>

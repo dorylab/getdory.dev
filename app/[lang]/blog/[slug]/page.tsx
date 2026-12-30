@@ -113,7 +113,7 @@ export default async function BlogPostPage({
           </div>
         </article>
       </main>
-      <FooterSection locale={locale} />
+      <FooterSection locale={locale} availableLocales={getBlogLocales(slug)} />
     </MarketingLayout>
   );
 }

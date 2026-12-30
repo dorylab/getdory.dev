@@ -13,6 +13,7 @@ import { DownloadCommandBar } from "@/components/landing/download-command-bar";
 import { buttonVariants } from "@/components/landing/variants";
 import { MarketingLayout } from "@/components/marketing-layout";
 import FooterSection from "@/components/sections/footer";
+import { Link } from "@/i18n/navigation";
 import { getLatestReleaseDownloads } from "@/lib/github-release";
 import { generateMarketingMetadata } from "@/lib/marketing-og";
 import { cn } from "@/lib/utils";
@@ -210,7 +211,12 @@ export default async function DownloadPage({
           </section>
 
           <section className="grid gap-4 border-t border-slate-950/10 pt-5 text-sm text-slate-600 md:grid-cols-[1fr_auto] md:items-center dark:border-white/12 dark:text-slate-300">
-            <p className="max-w-2xl leading-6">{t("tip")}</p>
+            <p className="max-w-2xl leading-6">
+              {t.rich("tip", {
+                client: (text) => <Link href="/sql-client" className="underline decoration-current/40 underline-offset-4 hover:decoration-current">{text}</Link>,
+                agents: (text) => <Link href="/for-agents" className="underline decoration-current/40 underline-offset-4 hover:decoration-current">{text}</Link>,
+              })}
+            </p>
             <a
               href="/download/redirect"
               className={cn(buttonVariants({ variant: "secondary" }), "gap-2")}

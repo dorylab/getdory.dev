@@ -79,7 +79,7 @@ Virtualized rendering can make scrolling through a large table smoother, but ren
 
 Filtering or sorting millions of rows in browser memory would still be slow and resource-intensive.
 
-Dory therefore runs these operations through DuckDB.
+That’s why [Dory’s SQL client](/sql-client) runs these operations through DuckDB.
 
 When you filter, search, or sort a large result, Dory does not first transfer the entire dataset into the browser. DuckDB performs the operation directly against the Parquet-backed result set, and Dory returns only the page of data required by the current view.
 

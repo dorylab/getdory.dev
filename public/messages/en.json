@@ -306,7 +306,7 @@
         "imageAlt": "Dory’s commerce knowledge base with GitHub, Google Drive, and Notion export folders open beside the net revenue definition and SQL."
       },
       "agent": "Bring the agent you already use.",
-      "agentText": "Connect through MCP to explore schemas and run read-only SQL. Open Agent Runs in Dory to review the queries, results, and execution history.",
+      "agentText": "Connect through MCP to explore schemas and run read-only SQL. Open Agent Runs to <agents>review your agent’s queries and results</agents> in Dory.",
       "guide": "Set up MCP",
       "stack": "Connect your database.",
       "clickhouse": "Explore ClickHouse features",
@@ -355,17 +355,17 @@
       },
       "humans": {
         "label": "SQL Client",
-        "title": "AI-enhanced SQL client",
-        "description": "Browse databases, write SQL, manage query results, and use AI to explore data, optimize queries, and complete analyses.",
+        "title": "SQL client for large datasets",
+        "description": "Connect to PostgreSQL, MySQL, DuckDB and more. Get column suggestions as you type, then filter and chart your results.",
         "cta": {
           "label": "Ready for the next query?",
           "title": "Start your next query with Dory.",
-          "description": "Download Dory to work with your real database, or explore the open-source project on GitHub.",
+          "description": "Write your own SQL or <agents>review the queries your agent ran</agents> in the same workspace.",
           "download": "Download Dory",
           "github": "View on GitHub"
         },
-        "metaTitle": "Dory SQL Client — AI-assisted database workspace",
-        "metaDescription": "Browse databases, write and save SQL, reopen query history, inspect complete result sets, create charts, export data, and continue agent work in Dory.",
+        "metaTitle": "Dory SQL Client for PostgreSQL, MySQL and DuckDB",
+        "metaDescription": "Write SQL with schema-aware autocomplete for PostgreSQL, MySQL, DuckDB and more. Filter, sort and chart millions of returned rows without rerunning the query.",
         "workspace": {
           "completionTitle": "A context-aware SQL editor",
           "completionDescription": "Dory combines Monaco Editor with an ANTLR4-powered parser, live connection metadata, and dialect-aware language support. Suggestions adapt to the statement you are writing instead of coming from a static keyword list.",
@@ -417,21 +417,21 @@
         },
         "results": {
           "label": "Result Set Engine",
-          "title": "Millions of rows, still smooth to explore",
-          "description": "After querying millions of rows, you can still filter, sort, search, and analyze quickly. Dory uses DuckDB and Parquet to build a high-performance results layer, making large Result Sets feel as fluid to browse as local data.",
+          "title": "Explore a million rows with one query",
+          "description": "On a local DuckDB connection, select No limit and run this sample query. <code>{query}</code>",
           "imageAlt": "A persistent large Result Set in Dory with fast browsing, filtering, and row actions",
           "features": [
             {
-              "title": "Browse large result sets",
-              "description": "Load millions of query-result rows with smooth scrolling and fast navigation, without waiting for the full dataset to render."
+              "title": "Browse the full result",
+              "description": "You’ll get one million rows. Each row has an ID and a bucket from 0 to 9. Scroll through the rows or sort by either column."
             },
             {
-              "title": "Filter, search, and sort the full result",
-              "description": "Work directly on the result set to filter, search, sort, and continue analyzing without rerunning SQL."
+              "title": "Filter without rerunning SQL",
+              "description": "Filter for bucket = 7 to see 100,000 rows. Clear the filter to see all one million again. Filters only apply to the rows your query returned."
             },
             {
-              "title": "Persistent results, ready to resume",
-              "description": "Query results are saved automatically, so you can close the tab or reopen history and continue analyzing."
+              "title": "Reopen the saved result",
+              "description": "Dory saves the rows in Parquet and uses DuckDB to query them. Reopen the result from history to keep working without querying the source again."
             }
           ]
         },
@@ -631,10 +631,12 @@
       },
       "agents": {
         "label": "For Agents",
+        "metaTitle": "Database MCP for Codex and Claude Code",
+        "metaDescription": "Connect Codex or Claude Code to your database with Dory MCP. Run read-only SQL, inspect results in Agent Runs and reopen the query in an editable workspace.",
         "hero": {
-          "title": "The data workspace built for AI agents",
-          "description": "Give AI agents persistent database access, structured artifacts, and a place to reason about data.",
-          "primaryCta": "Install Dory MCP",
+          "title": "Review the SQL your agent runs",
+          "description": "Connect Codex or Claude Code through Dory MCP. Inspect schemas, run read-only SQL and check the results in Dory.",
+          "primaryCta": "Set up Desktop MCP",
           "secondaryCta": "See Agent Runs",
           "runBadge": "Completed Agent Run",
           "imageAlt": "Dory Agent Run detail with findings, execution steps, result sets, and an Open Workspace action",
@@ -642,8 +644,8 @@
         },
         "context": {
           "eyebrow": "MCP with workspace context",
-          "title": "Give agents context, not just connections.",
-          "description": "A database connection is only the beginning. Dory gives every task an active work context that keeps schema, SQL, results, and reusable workspace state together.",
+          "title": "Ask your agent about net revenue",
+          "description": "Ask your agent, “Which 100 customers generated the most net revenue on June orders after refunds?” Dory keeps the schema, SQL and results together in one Agent Run.",
           "temporaryLabel": "Temporary database MCP",
           "temporaryResult": "Rows return to chat. Context ends here.",
           "doryLabel": "Dory agent workflow",
@@ -676,8 +678,8 @@
         },
         "artifacts": {
           "eyebrow": "First-class outputs",
-          "title": "Result Sets are first-class AI artifacts",
-          "description": "Agents do not just return answers. Every useful query can create a durable ResultSet that stays attached to its SQL, execution context, and workspace.",
+          "title": "Keep the result with its SQL",
+          "description": "For each June order, sum its refunds and subtract that amount from the order total. Then rank customers by net revenue. Open the saved result to see the query behind the ranking.",
           "transientLabel": "The usual MCP response",
           "lostLabel": "Lost after the chat",
           "files": [
@@ -703,13 +705,13 @@
             }
           ],
           "createdBy": "Created by Agent",
-          "exampleMeta": "Top 100 customers · analyzed 10M orders",
+          "exampleMeta": "Example · Top 100 customers by net revenue in June",
           "actions": ["Open in Dory", "Filter", "Chart", "Export", "Continue analysis", "Inspect metadata"]
         },
         "runs": {
           "eyebrow": "Persistent run history",
           "title": "Every agent run leaves an inspectable trail.",
-          "description": "Queries, result references, findings, execution steps, and failures stay together as a readable run—not buried in an agent transcript.",
+          "description": "Open Agent Runs to trace the ranking back to the orders and refunds tables. Review the queries, intermediate results and any failed attempts.",
           "features": [
             "Review every query, failure, and intermediate attempt",
             "Open generated findings and ResultSet references",
@@ -720,8 +722,8 @@
         },
         "handoff": {
           "eyebrow": "Human handoff",
-          "title": "From Agent reasoning to human collaboration",
-          "description": "Agents work faster when people can inspect the same context. Open the generated workspace to verify the SQL, adjust the analysis, and deliver the result.",
+          "title": "Check how refunds were counted",
+          "description": "Open the query in the <client>SQL client</client>. If an order has two refunds, check that its value was counted only once. Edit the SQL and rerun it to verify the ranking.",
           "steps": ["Agent analysis", "Open workspace", "Human review", "Edit SQL", "Filter or chart", "Export or continue"],
           "imageAlt": "Dory Agent Run opened as an editable SQL workspace with generated tabs and handoff controls"
         },
@@ -795,8 +797,8 @@
           "description": "Choose where Dory runs, which credentials an agent can use, and which AI provider—if any—receives context.",
           "items": [
             {
-              "title": "Read-only SQL enforcement",
-              "description": "Agent SQL is validated as read-only. Use read-only database credentials as the final production boundary."
+              "title": "Read-only database queries",
+              "description": "The read-only SQL tool can save tabs and results in Dory without changing source data. Use a read-only database account for production."
             },
             {
               "title": "Local or self-hosted",
@@ -808,7 +810,7 @@
             },
             {
               "title": "Scoped access and audit",
-              "description": "Separate read, write, and AI scopes, then retain the Agent Run and SQL execution trail."
+              "description": "Writing to the Dory workspace requires the appropriate permissions. Review the queries and actions in Agent Runs."
             }
           ],
           "providerNote": "When you enable a third-party AI provider, prompts, schema context, SQL, results, or related metadata may be processed under that provider’s terms and privacy policy."
@@ -818,7 +820,7 @@
           "title": "Build your first data agent",
           "description": "Connect one database, inspect its schema, run a read-only analysis, and open the finished work in Dory.",
           "primary": "Get Started",
-          "secondary": "View MCP Docs"
+          "secondary": "Connect self-hosted Dory"
         }
       },
       "workspace": {
@@ -1254,7 +1256,7 @@
     "title": "Download Dory",
     "description": "Download the latest {product} build for your machine, install via Homebrew, or open the full release archive on GitHub.",
     "latestVersion": "Latest version",
-    "tip": "Need a quick handoff instead? Use the auto-detect page and let Dory choose the best installer for this device.",
+    "tip": "Let Dory pick the installer for this device. Once installed, <client>write your first query</client> or <agents>connect your AI agent</agents>.",
     "autoDetect": "Open auto-detect download",
     "homebrewTitle": "Install via Homebrew",
     "homebrewDescription": "Prefer a terminal install on macOS? Use the Dory cask and keep updates aligned with Homebrew.",

@@ -15,7 +15,7 @@ SQL 客户端曾经完全属于人：人连接数据库、阅读 Schema、编写
 
 这正是 Dory 想解决的问题。
 
-Dory 是一款面向人和 Agent 的 AI-native SQL Client。它既可以作为开发者、数据分析师和数据工程师日常使用的 SQL 工作区，也可以通过 MCP 成为 Codex CLI、Claude Code 等 Agent 的数据库工作层。
+Dory 是一款面向人和 Agent 的 [AI-native SQL Client](/zh/sql-client)。它既可以作为开发者、数据分析师和数据工程师日常使用的 SQL 工作区，也可以通过 MCP 成为 Codex CLI、Claude Code 等 Agent 的数据库工作层。
 
 与普通数据库 MCP 不同，Dory 不只负责“执行查询并返回结果”。它会把 Agent 完成的数据库工作保存为一个真实、可编辑的 SQL Workspace：人可以打开 Agent 创建的 SQL 标签页，查看实际执行过的语句和 ResultSet，检查过滤条件与图表，修正查询，然后从同一个上下文继续工作。
 
@@ -27,7 +27,7 @@ Dory 是一款面向人和 Agent 的 AI-native SQL Client。它既可以作为�
 
 如果这些过程只存在于聊天记录里，人就不得不在 Agent、数据库工具和文档之间反复复制内容。执行上下文容易丢失，结果与 SQL 逐渐分离，后续接手的人也很难准确还原分析过程。
 
-Dory 将这些内容组织在 Agent Run 中。Agent Run 是一次数据库工作的持续上下文，其中可以包含连接信息、Schema 探索过程、SQL 标签页、查询结果、图表、Saved Queries 和执行记录。Agent 可以从这里开始工作，人也可以随时打开同一个工作区接手。
+Dory 将这些内容组织在 [Agent Run](/zh/for-agents) 中。Agent Run 是一次数据库工作的持续上下文，其中可以包含连接信息、Schema 探索过程、SQL 标签页、查询结果、图表、Saved Queries 和执行记录。Agent 可以从这里开始工作，人也可以随时打开同一个工作区接手。
 
 这意味着 Agent 的产出不再是一条无法延续的消息，而是一份可以检查、修改和复用的工作成果。
 

@@ -137,7 +137,13 @@ export default async function Page({ params }: PageProps) {
         <section className="handoff-section handoff-split">
           <div>
             <h2>{t('agent')}</h2>
-            <p>{t('agentText')}</p>
+            <p>
+              {t.rich('agentText', {
+                agents: (text) => (
+                  <Link href="/for-agents" className="underline decoration-current/40 underline-offset-4 hover:decoration-current">{text}</Link>
+                ),
+              })}
+            </p>
           </div>
           <div className="handoff-agent-links">
             {['Codex CLI', 'Claude Code'].map((agent) => (
