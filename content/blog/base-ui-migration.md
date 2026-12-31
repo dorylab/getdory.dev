@@ -99,7 +99,7 @@ Radix UI can do this too, typically through separate event handlers. With Base U
 
 Another feature we like is [multiple triggers](https://base-ui.com/react/components/dialog#multiple-triggers).
 
-Take editing a connection. You can start on the connections page or from a context menu in the sidebar. In the future, we’d like you to be able to go straight from a failed connection message to the editor.
+Take editing a connection. On the connections page, you can click the edit button on a connection card or right-click the card and choose Edit. In the future, we’d like you to be able to go straight from a failed connection message to the editor.
 
 Typically, we’d keep shared state for the connection being edited and whether the dialog was open, then pass functions around to the components that needed them.
 

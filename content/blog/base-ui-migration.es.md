@@ -99,7 +99,7 @@ Radix UI también permite hacerlo, normalmente mediante manejadores de eventos s
 
 Otra función que nos gusta es la posibilidad de asociar [varios disparadores](https://base-ui.com/react/components/dialog#multiple-triggers) a un diálogo.
 
-Pensemos en la edición de una conexión. Puedes empezar desde la página de conexiones o desde el menú contextual de la barra lateral. En el futuro nos gustaría que también pudieras abrir el editor directamente desde un mensaje de error de conexión.
+Pensemos en la edición de una conexión. En la página de conexiones puedes usar el botón de edición de una tarjeta o hacer clic derecho sobre ella y elegir la opción de editar. En el futuro nos gustaría que también pudieras abrir el editor directamente desde un mensaje de error de conexión.
 
 Antes solíamos compartir el estado que indicaba qué conexión se estaba editando y si el diálogo estaba abierto. Luego pasábamos las funciones correspondientes a cada componente que las necesitaba.
 
