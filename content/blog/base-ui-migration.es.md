@@ -1,60 +1,203 @@
 ---
-title: "Pulsa Esc dos veces: cómo migramos Dory a Base UI"
-description: "Una prueba de teclado nos llevó a revisar el foco, los formularios de los plugins, el desplazamiento de las pestañas SQL y los cambios de tema en Dory."
+title: "De Radix UI a Base UI: por qué elegimos una nueva base para la interfaz de Dory"
+description: "Cambiamos 362 archivos y Dory se ve casi igual. Los selectores con búsqueda, los formularios de conexión y los plugins explican por qué valió la pena."
+category: "Engineering"
+cover: "/images/blog/base-ui-cover.png"
 ---
 
-# Pulsa Esc dos veces: cómo migramos Dory a Base UI
+# De Radix UI a Base UI: por qué elegimos una nueva base para la interfaz de Dory
 
-Una de nuestras pruebas de plugins empieza en el botón **Edit**. Pulsa Intro para abrir el cuadro de diálogo **Notes**, elige **Pinned** y vuelve a desplegar la lista. Ahora pulsa Esc dos veces.
+![Maqueta de papel de una interfaz de base de datos con una tabla, un menú y un interruptor distribuidos en capas.](/images/blog/base-ui-cover.png)
 
-La primera pulsación cierra la lista y devuelve el foco al selector que muestra **Pinned**. La segunda cierra el cuadro de diálogo y devuelve el foco a **Edit**. Si pulsas Intro otra vez, el diálogo debería volver a abrirse.
+Hace poco migramos los componentes del espacio de trabajo de Dory y de la interfaz de los plugins de Radix UI a Base UI.
 
-![Tres capturas de la prueba del plugin de Dory. Al pulsar Esc una vez, el contorno azul vuelve a Pinned. Al pulsar de nuevo, vuelve a Edit.](/images/blog/base-ui-escape.png)
+[El cambio](https://github.com/dorylab/dory/pull/486) afectó a **362 archivos**. Añadimos 9.005 líneas de código y eliminamos 11.354.
 
-Una prueba que solo comprobara si el diálogo se cerró pasaría por alto ese último detalle. Si el foco se pierde en la página, la pantalla se ve casi igual. Te das cuenta al pulsar la siguiente tecla, cuando ya estás buscando el ratón.
+Lo curioso es que, si pones las dos versiones de Dory una al lado de la otra, quizá te cueste encontrar las diferencias.
 
-En [Dory v0.46.0](https://github.com/dorylab/dory/releases/tag/v0.46.0) migramos a Base UI tanto el espacio de trabajo compartido por las versiones web y de escritorio como los controles de los plugins. Conservamos la capa de componentes de shadcn/ui y sustituimos las primitivas de Radix por las de Base UI. Durante la migración nos hicimos una pregunta una y otra vez. **¿Puedes seguir con lo que ibas a hacer a continuación?**
+¿Por qué dedicar tanto esfuerzo a un cambio que apenas se ve?
 
-## ¿Qué recibe el plugin cuando eliges Pinned?
+La respuesta tiene mucho que ver con el futuro que imaginamos para Dory.
 
-En la captura se lee `Pinned`. El plugin recibe `v:pinned`. Al elegir `All`, el formulario debe incluir el campo `filter` con una cadena vacía. Si el campo desaparece, el plugin ya no puede distinguir entre borrar el filtro y omitir el campo en el envío.
+## Cada vez nos importa más la interfaz
 
-Esta es una de las razones por las que elegimos Base UI. Se encarga de la selección, la navegación con el teclado y la posición de la lista desplegable. Nosotros podemos dar a los controles el estilo de Dory y decidir qué eventos reciben los desarrolladores de plugins.
+Desde el primer día quisimos crear un [cliente de bases de datos](/es/sql-client) que fuera tan agradable de usar como de ver.
 
-En el [componente Select de Dory](https://github.com/dorylab/dory/blob/v0.46.0/packages/app-ui/src/controls.tsx) mantenemos un `<select>` nativo oculto para la selección única si el plugin proporciona `name` u `onChange`. Cuando cambia la selección, escribimos el valor original en ese elemento y emitimos un evento `change` que se propaga por el DOM. Los plugins existentes pueden seguir leyendo `event.currentTarget.value` y enviando formularios como siempre.
+Los clientes de bases de datos ocupan un lugar curioso en la jornada de quien desarrolla software. Puedes abrir uno cada mañana, pasar horas en él y seguir usando la misma herramienta durante años. Al probar los clientes más populares, nos llamó la atención lo despacio que parecía haber evolucionado la experiencia de uso diario.
 
-La [prueba en el navegador](https://github.com/dorylab/dory/blob/v0.46.0/packages/app-ui/test/controls.browser.mjs) comprueba por separado la etiqueta visible, el elemento que emitió el evento y el contenido de `FormData`. La etiqueta puede verse perfecta aunque fallen las otras dos comprobaciones.
+Pensamos que Dory podía hacerlo mejor.
 
-## El selector oculto en la barra de pestañas SQL
+A medida que crecía el proyecto, dedicábamos más tiempo a preguntas muy concretas. ¿Cómo debería responder un menú al teclado? ¿Adónde debería volver el foco al cerrar un diálogo? Si hay varias ventanas superpuestas, ¿cuál debería cerrar Esc primero? ¿Cómo podemos hacer que la respuesta sea la misma en los plugins de distintas bases de datos?
 
-En el [espacio de trabajo SQL](/es/sql-client) puedes arrastrar una pestaña para cambiarla de sitio, activarla con Intro o la barra espaciadora y abrir su menú con el botón derecho. Las tres acciones se realizan sobre el mismo elemento.
+![En la prueba del plugin, al pulsar Esc una vez el foco vuelve a Pinned. Al pulsar de nuevo, vuelve a Edit.](/images/blog/base-ui-escape.png)
 
-Antes usábamos `asChild` de Radix para que la propia pestaña abriera el menú. Con la [propiedad `render` de Base UI](https://base-ui.com/react/handbook/composition) pasamos ese elemento directamente al disparador. Hemos omitido los manejadores de teclado y arrastre para mostrar la estructura.
+Las capturas son de una de nuestras [pruebas de plugins](https://github.com/dorylab/dory/blob/v0.46.0/packages/app-ui/test/controls.browser.mjs). Al pulsar Esc una vez, la lista se cierra y el foco vuelve al selector que muestra **Pinned**. Al pulsar de nuevo, se cierra el diálogo y el foco vuelve a **Edit**. Basta con pulsar Intro para abrirlo otra vez.
+
+Por separado, pocos de estos detalles merecerían una línea en las notas de la versión. Juntos determinan lo cómodo que resulta trabajar con una herramienta al final de una jornada larga.
+
+Esas preguntas nos llevaron a revisar las bibliotecas sobre las que habíamos construido la interfaz de Dory.
+
+## ¿Por qué Base UI?
+
+Estábamos muy contentos con la combinación de shadcn/ui y Radix UI. Nos daba libertad para diseñar Dory como queríamos y nos ahorraba el trabajo de implementar muchas interacciones básicas.
+
+Conservamos la capa de componentes de shadcn/ui y sustituimos las primitivas de Radix UI por las de Base UI.
+
+Algunos miembros del [equipo de Base UI](https://base-ui.com/react/overview/about) participaron en el desarrollo de Radix UI. Tras años creando componentes de bajo nivel para React, tuvieron la oportunidad de replantearse sus API. En julio de 2026, [shadcn/ui eligió Base UI como opción predeterminada para proyectos nuevos](https://ui.shadcn.com/docs/changelog/2026-07-base-ui-default) y mantuvo el soporte para Radix UI.
+
+Cuatro decisiones de diseño terminaron de convencernos.
+
+### 01. Un catálogo más completo de componentes básicos
+
+Si has desarrollado una aplicación de cierta complejidad con Radix UI, quizá te hayas hecho la misma pregunta que nosotros.
+
+**¿Dónde está el combobox?**
+
+Los selectores con búsqueda están entre los controles que más usamos en Dory. Sirven para cambiar de conexión, encontrar una tabla, elegir una columna, configurar un gráfico o mencionar un objeto de la base de datos en una conversación con la IA.
+
+Antes solíamos combinar un Popover con un componente Command y coordinar por nuestra cuenta el texto de búsqueda, la selección y la opción resaltada con el teclado.
+
+Base UI incluye [Combobox](https://base-ui.com/react/components/combobox) y [Autocomplete](https://base-ui.com/react/components/autocomplete). Combobox admite la selección múltiple y las búsquedas asíncronas, y se puede integrar con listas virtualizadas.
+
+Es especialmente útil en un cliente de bases de datos. Un desplegable de una web puede tener una docena de opciones. En Dory puede haber miles de tablas y decenas de miles de columnas.
+
+Imagina que escribes `order` y pulsas dos veces la flecha hacia abajo para resaltar `order_items`. Llega otra tanda de resultados y la lista cambia de orden. ¿Debería seguir resaltada la misma tabla o la misma posición? Si la mayoría de las filas todavía no se han renderizado, ¿hasta dónde debería desplazarse la lista al pulsar la flecha otra vez?
+
+Un selector aparentemente sencillo exige resolver muchas cuestiones. Nos alegra poder delegar más de ese trabajo en una biblioteca especializada.
+
+### 02. Saber por qué se cierra un diálogo
+
+Una de las cosas que más nos gustan de Base UI es que nos dice **por qué cambió el estado de un componente**.
+
+Antes solíamos escribir algo así para registrar si un diálogo estaba abierto.
 
 ```tsx
-<ContextMenuTrigger
-  render={<div role="tab" tabIndex={0} aria-selected={isActive} />}
->
-  {title}
-</ContextMenuTrigger>
+onOpenChange={(open) => {
+  setOpen(open);
+}}
 ```
 
-Al revisar el código era fácil identificar el menú. Había otra dependencia que solo se hacía evidente al llenar la ventana de consultas y abrir una pestaña más. ¿Qué elemento debía desplazarse para que la nueva pestaña quedara a la vista?
+Imagina que llevas unos minutos configurando el túnel SSH, los certificados TLS y los parámetros de una conexión. Se te escapa el ratón y haces clic fuera del diálogo. Queremos proteger ese trabajo y, a la vez, permitirte cerrar la ventana cuando quieras.
 
-El código anterior buscaba `[data-radix-scroll-area-viewport]` entre los antepasados de la fila de pestañas. Si no lo encontraba, usaba el elemento padre. Tras cambiar el componente, el padre podía seguir ahí aunque el desplazamiento correspondiera a otro elemento.
+Con el componente [Dialog de Base UI](https://base-ui.com/react/components/dialog) podemos expresar esa regla en una sola función.
 
-Ahora, el componente `ScrollArea` de Dory entrega a la barra una referencia directa al contenedor desplazable mediante `viewportRef`. Al añadir una pestaña, calculamos la posición a partir de su borde derecho y del ancho visible del contenedor. Al recuperar el espacio de trabajo, si la pestaña activa ya se ve entera, dejamos la barra donde estaba.
+```tsx
+onOpenChange={(open, details) => {
+  if (!open && dirty && details.reason === "outside-press") {
+    details.cancel();
+    return;
+  }
+  setOpen(open);
+}}
+```
 
-## ¿Qué pasa con tu borrador al cambiar de tema?
+Aquí `dirty` indica que hay cambios sin guardar. Hacer clic fuera, pulsar Esc y usar el botón de cierre generan motivos distintos, `outside-press`, `escape-key` y `close-press`. En este ejemplo solo bloqueamos el primero.
 
-El azul sigue siendo el color predeterminado de Dory. Los temas verde y ámbar también tienen una variante compacta. La barra lateral, los indicadores de foco y los colores predeterminados de los gráficos siguen la paleta. Los colores que hayas elegido para un gráfico se conservan.
+Radix UI también permite hacerlo, normalmente mediante manejadores de eventos separados. Con Base UI podemos leer en un solo lugar todas las reglas de cierre. Eso nos resulta muy útil en un espacio de trabajo tan complejo como Dory.
 
-Cada plugin se ejecuta en su propio iframe, así que los cambios de fuente y color del espacio de trabajo no se heredan automáticamente. Recargar el iframe permitiría leer el nuevo tema, pero podría borrar lo que acabas de escribir.
+### 03. Un diálogo con varios puntos de entrada
 
-Por eso el espacio de trabajo [envía al plugin abierto los valores de tema permitidos](https://github.com/dorylab/dory/blob/v0.46.0/apps/web/lib/apps/theme.ts), incluidos colores, tipografía y espaciado. El plugin los aplica sin recargarse. Hasta un menú que ya está abierto puede cambiar de color.
+Otra función que nos gusta es la posibilidad de asociar [varios disparadores](https://base-ui.com/react/components/dialog#multiple-triggers) a un diálogo.
 
-Ejecutamos la misma [prueba de temas](https://github.com/dorylab/dory/blob/v0.46.0/packages/app-ui/test/theme.browser.mjs) en Chromium, Firefox y WebKit. La prueba escribe `Keep this draft` en un campo, activa la vista compacta, abre un menú y cambia al modo oscuro. Tras comprobar el fondo del menú y el color de la opción resaltada, pulsa Esc y vuelve a leer el campo.
+Pensemos en la edición de una conexión. Puedes empezar desde la página de conexiones o desde el menú contextual de la barra lateral. En el futuro nos gustaría que también pudieras abrir el editor directamente desde un mensaje de error de conexión.
 
-El texto sigue ahí. Puedes seguir escribiendo.
+Antes solíamos compartir el estado que indicaba qué conexión se estaba editando y si el diálogo estaba abierto. Luego pasábamos las funciones correspondientes a cada componente que las necesitaba.
 
-[Consulta el código de la migración a Base UI y los resultados de las pruebas en GitHub](https://github.com/dorylab/dory/pull/486)
+Con Base UI podemos crear una referencia compartida para el diálogo y especificar que cada disparador le pasará el identificador de la conexión como cadena de texto.
+
+```tsx
+import { Dialog } from "@base-ui/react/dialog";
+
+const editDialog = Dialog.createHandle<string>();
+```
+
+Los botones pueden estar en distintas partes de la aplicación y usar la misma referencia. Cada uno envía su propio identificador mediante `payload`.
+
+```tsx
+<Dialog.Trigger handle={editDialog} payload={connection.id}>
+  Edit Connection
+</Dialog.Trigger>
+```
+
+Solo tenemos que definir el diálogo una vez. Aquí `ConnectionForm` representa nuestro formulario de conexión.
+
+```tsx
+<Dialog.Root handle={editDialog}>
+  {({ payload }) => (
+    <Dialog.Portal>
+      <Dialog.Backdrop />
+      <Dialog.Popup>
+        <Dialog.Title>Edit Connection</Dialog.Title>
+        {payload !== undefined && <ConnectionForm id={payload} />}
+        <Dialog.Close>Close</Dialog.Close>
+      </Dialog.Popup>
+    </Dialog.Portal>
+  )}
+</Dialog.Root>
+```
+
+Los botones pueden vivir en componentes de React completamente independientes. Abras el editor desde donde lo abras, el formulario recibe el identificador de la conexión elegida.
+
+En una aplicación con unas pocas páginas, esto podría parecer una ventaja menor. Resulta muy natural en un espacio de trabajo lleno de barras de herramientas, paneles laterales, menús contextuales, acciones rápidas y módulos independientes.
+
+Esa es la dirección en la que avanza Dory.
+
+### 04. Crear nuestros propios componentes sobre Base UI
+
+Este es el punto que más nos importa.
+
+Base UI es una [biblioteca de componentes sin estilos predefinidos](https://base-ui.com/react/overview/about). Podemos elegir el diseño y cómo aplicar los estilos. También podemos acceder a cada parte de un componente, combinarla con otras o sustituirla. Herramientas como [`render`, `useRender` y `mergeProps`](https://base-ui.com/react/utils/use-render) nos permiten seguir los mismos patrones para desarrollar nuestros propios componentes.
+
+A medida que crece Dory, necesitamos más controles específicos para trabajar con bases de datos. Queremos reunirlos poco a poco en un sistema de diseño propio.
+
+- `ConnectionPicker` para cambiar de conexión
+- `DatabasePicker` para elegir una base de datos
+- `TablePicker` para buscar una tabla
+- `ColumnPicker` para seleccionar columnas
+- `SQLPreview` para revisar una consulta SQL
+- `ResultSet` para explorar los resultados de una consulta
+
+Pensemos en `TablePicker`. En la consola SQL podría ser un botón compacto en la barra de herramientas. En una conversación con la IA, una etiqueta con el nombre de la tabla. En el asistente de importación, un campo de formulario completo.
+
+El aspecto cambia, pero buscar, seleccionar, navegar con el teclado y recuperar el foco debería resultar igual de familiar en los tres lugares. Al corregir un problema de navegación en el selector, todas las pantallas que lo utilizan se benefician.
+
+**Queremos que Base UI sea la base de ese sistema de diseño y que cada componente nuevo de Dory aproveche las decisiones que ya tomamos sobre cómo interactuar con él.**
+
+## Preparar Dory para un ecosistema de plugins más amplio
+
+Últimamente también hemos estado trabajando en el App Center de Dory. A medida que incorporemos más fuentes de datos y aplicaciones de terceros, cada base de datos podrá tener una interfaz propia y aprovechar las funciones comunes de Dory.
+
+¿Cómo conseguimos que los plugins de distintos autores se sientan parte de un mismo producto?
+
+Queremos que quien cree un plugin pueda usar directamente las tablas, los selectores, los menús, los diálogos y los componentes especializados de Dory. Así podrá centrarse en lo que hace especial a esa base de datos y en cómo sacarle el máximo partido.
+
+Dory ya debería haberse ocupado del modo oscuro, el diseño compacto, la navegación con el teclado y la gestión del foco.
+
+Por eso decidimos unificar ahora los componentes básicos. Resolver estas cuestiones cuando decenas de plugins ya tengan sus propias implementaciones sería mucho más costoso.
+
+## Qué más cambió en la interfaz de Dory
+
+Aprovechamos la migración para revisar la interfaz existente. Desde [Dory v0.46.0](https://github.com/dorylab/dory/releases/tag/v0.46.0) puedes ver los resultados en el espacio de trabajo.
+
+- Unificamos los componentes básicos de las versiones web y de escritorio y de los plugins.
+- Revisamos los 11 temas en modo claro y oscuro.
+- Armonizamos los colores, los radios de las esquinas y el espaciado en las vistas compactas.
+- Mejoramos el resaltado de búsqueda, la navegación por los menús con el teclado y la recuperación del foco al cerrar diálogos.
+- Los plugins abiertos se sincronizan en tiempo real con la paleta y las fuentes del espacio de trabajo.
+- Los gráficos conservan los colores que elegiste manualmente al cambiar de tema.
+
+Añadimos un paso a nuestra [prueba de temas](https://github.com/dorylab/dory/blob/v0.46.0/packages/app-ui/test/theme.browser.mjs). La prueba escribe `Keep this draft` en un campo del plugin, activa la vista compacta, abre un menú y cambia al modo oscuro. Después de comprobar los colores del menú, vuelve al campo para asegurarse de que el texto sigue ahí.
+
+La mayoría de la gente nunca se fijará en algunos de estos detalles. Creemos que merecen el esfuerzo.
+
+## ¿Recomendamos hacer la migración?
+
+Si tu proyecto ya usa Radix UI, creemos que en la mayoría de los casos puedes seguir usándolo.
+
+En Dory pensamos en los próximos años. Queremos ofrecer más bases de datos, análisis más complejos, una interacción más profunda con la IA y un ecosistema de plugins cada vez más amplio.
+
+Base UI nos ofrece más componentes, un control más preciso de las interacciones y formas flexibles de combinar las piezas para crear nuestro propio sistema de diseño. Es una base sobre la que queremos seguir construyendo Dory.
+
+Siempre hemos creído que una buena herramienta de desarrollo debe ser potente y seguir siendo agradable de usar después de horas de trabajo.
+
+Si vas a pasar ocho horas al día con un programa, lo mínimo que podemos hacer es dedicar un poco más de tiempo a cada detalle.

@@ -17,6 +17,7 @@ import {
   resolveBlogCategory,
 } from "@/lib/blog";
 import { docsLinkHref } from "@/lib/docs-url";
+import { getBlogPostOgImage } from "@/lib/blog-og";
 import { defaultLanguage, locales, type Language } from "@/lib/i18n";
 import { getDocAlternates, source } from "@/lib/source";
 import { Link } from "@/i18n/navigation";
@@ -41,17 +42,6 @@ function normalizeReleaseNoteSlug(slug: string) {
 
 function getBlogPostPath(slug: string, lang: Language) {
   return lang === defaultLanguage ? `/blog/${slug}` : `/${lang}/blog/${slug}`;
-}
-
-function getBlogPostOgImage(slug: string, lang: Language) {
-  const localeSegment = lang === defaultLanguage ? "" : `/${lang}`;
-
-  return {
-    url: `/og${localeSegment}/blog/${slug}/image.png`,
-    width: 1200,
-    height: 630,
-    alt: "Dory blog post preview",
-  };
 }
 
 export function generateStaticParams() {
@@ -114,7 +104,7 @@ export async function generateMetadata({
     ? getBlogPostPath(blogSlug, canonicalLocale)
     : undefined;
   const image = blogSlug
-    ? getBlogPostOgImage(blogSlug, canonicalLocale)
+    ? getBlogPostOgImage(blogSlug, canonicalLocale, post)
     : undefined;
 
   return {

@@ -11,6 +11,7 @@ import {
   getBlogSlugs,
   resolveBlogCategory,
 } from "@/lib/blog";
+import { getBlogPostOgImage } from "@/lib/blog-og";
 import { defaultLanguage, locales, type Language } from "@/lib/i18n";
 
 function resolveLanguage(lang: string): Language {
@@ -19,17 +20,6 @@ function resolveLanguage(lang: string): Language {
 
 function getBlogPostPath(slug: string, lang: Language) {
   return lang === defaultLanguage ? `/blog/${slug}` : `/${lang}/blog/${slug}`;
-}
-
-function getBlogPostOgImage(slug: string, lang: Language) {
-  const localeSegment = lang === defaultLanguage ? "" : `/${lang}`;
-
-  return {
-    url: `/og${localeSegment}/blog/${slug}/image.png`,
-    width: 1200,
-    height: 630,
-    alt: "Dory blog post preview",
-  };
 }
 
 export function generateStaticParams() {
@@ -58,7 +48,7 @@ export async function generateMetadata({
     ? locale
     : defaultLanguage;
   const path = getBlogPostPath(slug, canonicalLocale);
-  const image = getBlogPostOgImage(slug, canonicalLocale);
+  const image = getBlogPostOgImage(slug, canonicalLocale, post);
 
   return {
     title: post.title,
